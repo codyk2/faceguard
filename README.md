@@ -86,7 +86,11 @@ Problems hit while setting up, and their fixes:
 10. **Face selection bug** — raw SCRFD boxes for faces cut off at the image edge extend past it and beat the centred subject on LFW crops. Fixed by ranking faces by image-clipped area weighted toward the centre.
 
 
-Solo project: Cody Kandarian — model selection, environment, preprocessing, backend, frontend, data, evaluation, report.
+Split 50/50; modality and model choices and end-to-end testing were joint.
+
+| Member | Responsibilities |
+|---|---|
+| Cody Kandarian | Verification (ArcFace) integration; face detection, alignment and main-face selection; FastAPI backend and SQLite storage; environment and dependency fixes; LFW data, seed enrollment and verification evaluation; GitHub repository |
 
 ## Citations
 
