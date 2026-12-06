@@ -11,3 +11,6 @@ frontend/dist/
 report/*.pdf
 !report/milestone1.pdf
 .gstack/
+!report/milestone2.pdf
+!report/demo_script.pdf
+!report/consent_forms.pdf

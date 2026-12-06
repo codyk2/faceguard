@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FaceGuard Milestone 2 Demo Script</title>
+<style>
+  @page { size: Letter; margin: 0.7in 0.8in; }
+  * { color: #000; }
+  body { font: 12pt/1.5 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; background: #fff; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; }
+  .sub { font-size: 11pt; margin: 0 0 14pt; }
+  h2 { font-size: 15pt; margin: 20pt 0 8pt; padding-bottom: 3pt; border-bottom: 2px solid #000; }
+  .scene { page-break-inside: avoid; margin: 0 0 14pt; }
+  .scene h3 { font-size: 12.5pt; margin: 0 0 5pt; }
+  .scene h3 span { font-weight: 400; }
+  .do { font-size: 10.5pt; font-style: italic; margin: 0 0 6pt 0; padding-left: 10pt; border-left: 1px solid #000; }
+  .do b { font-style: normal; }
+  .line { display: grid; grid-template-columns: 1.45in 1fr; gap: 10pt; margin: 0 0 7pt; }
+  .who { font-weight: 800; font-size: 10.5pt; letter-spacing: 0.04em; text-transform: uppercase; padding-top: 2pt; }
+  .say { font-size: 13pt; line-height: 1.5; }
+  .say ul { margin: 2pt 0 0; padding-left: 18pt; }
+  .say li { margin-bottom: 2pt; }
+  .box { border: 1.5px solid #000; padding: 8pt 12pt; margin: 6pt 0 12pt; font-size: 11pt; page-break-inside: avoid; }
+  .box ul { margin: 4pt 0 0; padding-left: 18pt; } .box li { margin-bottom: 2pt; }
+  .note { font-size: 10.5pt; margin: 2pt 0 8pt 1.6in; }
+  table { border-collapse: collapse; width: 100%; font-size: 11pt; }
+  td { border: 1px solid #000; padding: 4pt 8pt; vertical-align: top; }
+</style>
+</head>
+<body>
+
+<h1>FaceGuard: Milestone 2 Demo Script</h1>
+<p class="sub">Cody Kandarian and Raleigh Tognela · about 4 minutes · App: http://localhost:5173</p>
+
+<table>
+  <tr><td style="width:50%"><b>Cody Kandarian</b> (about 2.5 min)<br>Intro, enrollment, two attacks that fail, a real login that works</td>
+      <td><b>Raleigh Tognela</b> (about 1.5 min)<br>How the models work, results, what is left to do</td></tr>
+</table>
+
+<div class="box">
+  <b>Before recording</b>
+  <ul>
+    <li>Both servers running. Open http://localhost:5173 in Chrome, full screen.</li>
+    <li>Identities tab: delete the old "Cody Kandarian" entry so enrollment can be shown on camera.</li>
+    <li>Phone ready: selfie open full-screen, and the head-turn video paused at the start.</li>
+    <li>Record with Cmd+Shift+5, then "Record Entire Screen", microphone on.</li>
+  </ul>
+  <i>Italic lines with a bar are actions. Bold names show who speaks.</i>
+</div>
+
+<h2>Part 1: Live demo</h2>
+
+<div class="scene">
+  <h3>1. Intro <span>(15 s)</span></h3>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"This is FaceGuard, our face login with deepfake and spoof protection. To log in you have to be the enrolled person, the image has to look real, and you have to prove you're live by following random head movements."</div></div>
+</div>
+
+<div class="scene">
+  <h3>2. Enrollment <span>(30 s)</span></h3>
+  <p class="do"><b>Do:</b> Enroll tab. Type "Cody Kandarian". Click Webcam, then Capture photo 4 times. Click Enroll.</p>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"First I enroll. I take four webcam photos. Each one is checked for a face and screened by the deepfake detector, and the system stores the average of their face embeddings as my template. Four images used, none rejected."</div></div>
+</div>
+
+<div class="scene">
+  <h3>3. A fake fails: photo on a phone <span>(30 s)</span></h3>
+  <p class="do"><b>Do:</b> Log in tab. Pick "Cody Kandarian". Tick Test mode and set Attempt type to "L1: photo on a screen". Click Start face login and hold the phone selfie up to the camera. Tilt it when the prompts appear.</p>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"Now an attacker holds up a photo of me on a phone. The face matches me, so identity alone would let them in. But the app asks for a random sequence of head turns, and a flat photo can't turn its head."</div></div>
+  <p class="do"><b>Do:</b> Point at the result.</p>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"Rejected: liveness failed. The similarity is high and the photo even scores as real, so liveness is what stopped it. The chart shows the head angle never crossed the 20-degree line."</div></div>
+</div>
+
+<div class="scene">
+  <h3>4. A fake fails: replayed video <span>(30 s)</span></h3>
+  <p class="do"><b>Do:</b> Set Attempt type to "L2: replayed video". Click Start face login, then immediately play the head-turn video to the camera.</p>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"A harder attack: a video of me actually turning my head. It has real movement, but the challenge is random and timed, so the recording has to make the right moves in the right order while each prompt is on screen."</div></div>
+  <p class="do"><b>Do:</b> Point at the result.</p>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"Rejected again: the steps didn't happen when they were asked for."</div></div>
+  <p class="note"><b>If the replay gets through:</b> keep it in and say, "This one got through. That's the known weakness: a recording matches a random challenge about 1 time in 15. We cover it in our remaining work."</p>
+</div>
+
+<div class="scene">
+  <h3>5. My real face works <span>(30 s)</span></h3>
+  <p class="do"><b>Do:</b> Set Attempt type to "Genuine: live person". Put the phone away. Click Start face login and follow the prompts.</p>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"Now me, live. I look straight, then follow the prompts."</div></div>
+  <p class="do"><b>Do:</b> Point at the result and the signed-in view. Click Log out at the end.</p>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"Accepted. Similarity is well above the 0.35 threshold in every frame, the fake probability is low, and both head-turn steps passed in order and on time. I'm signed in. Log out."</div></div>
+</div>
+
+<div class="scene">
+  <h3>6. Optional: a deepfake image is rejected <span>(15 s)</span></h3>
+  <p class="do"><b>Do:</b> Verify tab. Pick any identity and upload a face-swap image from data/fakes/fake/ (a file starting with "insight_").</p>
+  <div class="line"><div class="who">Cody Kandarian</div><div class="say">"And this is the deepfake detector on its own: a face-swap image is rejected as fake with a probability above 90%. Raleigh will explain how it all works."</div></div>
+</div>
+
+<h2>Part 2: How it works and what's left</h2>
+
+<div class="scene">
+  <h3>7. The models <span>(60 s)</span></h3>
+  <div class="line"><div class="who">Raleigh Tognela</div><div class="say">"Under the hood there are three models working on every login frame."</div></div>
+  <div class="line"><div class="who">Raleigh Tognela</div><div class="say">"First, <b>SCRFD</b> finds the face, and <b>ArcFace</b>, a ResNet-50 from InsightFace, turns it into a 512-number embedding. We compare it to the enrolled template with cosine similarity, and every frame must score at least 0.35, so the person can't change partway through."</div></div>
+  <div class="line"><div class="who">Raleigh Tognela</div><div class="say">"Second, the <b>deepfake detector</b> is a Vision Transformer, ViT-B/16. The downloaded version scored at chance on the DeepFakeFace benchmark, so we fine-tuned it on 1,500 real and fake pairs, which raised its accuracy score from 0.55 to 0.95. It checks the three most front-facing frames, and anything at 0.90 or above is rejected as fake."</div></div>
+  <div class="line"><div class="who">Raleigh Tognela</div><div class="say">"Third, <b>liveness</b>. InsightFace's 3D landmark model estimates which way the head is pointing. The server gives two random steps, like 'turn left, then look up'. Each must happen in order, past 20 degrees for a turn or 15 for up and down, while its prompt is on screen. Completely still frames are rejected."</div></div>
+  <div class="line"><div class="who">Raleigh Tognela</div><div class="say">"In our tests no photo attack got through: zero out of 60 simulated. Replayed video is the weak spot: a real recording of Cody passed liveness 31 times out of 450 tries, about 7%."</div></div>
+</div>
+
+<div class="scene">
+  <h3>8. What's left <span>(30 s)</span></h3>
+  <div class="line"><div class="who">Raleigh Tognela</div><div class="say">"Here's what we still have to do:
+    <ul>
+      <li>Close the replay gap with three-step challenges and a detector that spots phone and monitor screens.</li>
+      <li>Add blink detection as a second liveness signal.</li>
+      <li>Measure how often real users are wrongly rejected, since the 0.90 fake threshold is close to where some real photos score.</li>
+      <li>Test Level 3 attacks: deepfake video fed through a virtual camera.</li>
+      <li>Finish the full report with all our physical attack results.</li>
+    </ul>
+    Thanks."</div></div>
+</div>
+
+<div class="box">
+  <b>Canvas submission checklist</b>
+  <ul>
+    <li>GitHub link: https://github.com/codyk2/faceguard</li>
+    <li>This demo video, or screenshots of enrollment, a successful login and a rejected fake</li>
+    <li>Models and citations: ArcFace (Deng et al., CVPR 2019); SCRFD (Guo et al., ICLR 2022); ViT (Dosovitskiy et al., ICLR 2021); Deep-Fake-Detector-v2 (Hugging Face); InsightFace buffalo_l with 1k3d68; DeepFakeFace (Song et al., 2023)</li>
+    <li>Signed consent forms from Cody and Raleigh</li>
+    <li>Brief update on remaining tasks (scene 8)</li>
+  </ul>
+</div>
+
+</body>
+</html>

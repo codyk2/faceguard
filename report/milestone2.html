@@ -46,12 +46,13 @@
   <li><code>POST /api/login</code> runs the models on every frame and decides, in this order: <code>NO_FACE</code> (fewer than half the frames contain a usable face) → <code>REJECT_FAKE</code> → <code>REJECT_MISMATCH</code> (the <i>worst</i> frame's cosine similarity is below T<sub>SIM</sub> = 0.35, so the person cannot change mid-challenge) → <code>REJECT_LIVENESS</code> → <code>ACCEPT</code>.</li>
   <li>On ACCEPT the server issues a session token; the page shows "Welcome, <i>name</i>" and a Log out button (<code>GET /api/me</code>, <code>POST /api/logout</code>). Sessions are in memory, which is enough for a prototype but not production authentication.</li>
 </ol>
-<p>The result card shows the real scores for every attempt: mean and worst-frame similarity against T<sub>SIM</sub>, P(fake) against T<sub>FAKE</sub>, a checklist of the liveness steps with the peak angle reached, a chart of yaw and pitch over the frames, the best frame with its face box, and timings. Analysis of a 12-frame login takes about 2.1 s on an Apple M-series laptop (ArcFace and pose on CPU, ViT on MPS).</p>
+<p>The result card shows the real scores for every attempt: mean and worst-frame similarity against T<sub>SIM</sub>, P(fake) against T<sub>FAKE</sub>, a checklist of the liveness steps with the peak angle reached, a chart of yaw and pitch over the frames, the best frame with its face box, and timings. Analysis of a 12-frame login takes about 2.0 s on an Apple M-series laptop (ArcFace and pose on CPU, ViT on MPS).</p>
 
-<div class="todo"><b>TODO (screenshots):</b> Figure 1a, a real webcam login by a group member that ends in <b>ACCEPT</b> (signed-in view), and Figure 1b, the result card with the liveness chart. Save as <code>report/screenshots/login_accept.png</code> and <code>login_result.png</code>.</div>
+<figure><img src="figures/liveness_traces.png" alt="Head pose traces"><figcaption>Figure 1. Left: a real webcam login by Cody (challenge <i>look down, then turn left</i>). Each step crosses its threshold (dotted lines) inside its prompt window (shaded): ACCEPT with worst-frame similarity 0.515 and P(fake) 0.15. Right: the 15.7 s phone video of Cody turning his head, used for the replay attack in Section 4.2. The demo video shows enrollment, a successful login and rejected attacks in the app.</figcaption></figure>
+
 
 <h2>2. Deepfake detection in the login</h2>
-<p>The fine-tuned ViT-B/16 detector from Milestone 1 (ROC AUC 0.95 on held-out DeepFakeFace) now runs inside every login and enrollment. To keep a login fast it runs on the <b>three most frontal frames</b> of the sequence, and the login uses the <b>maximum</b> P(fake), so one suspicious frame is enough to reject. The threshold stays at the LFW-calibrated T<sub>FAKE</sub> = 0.90. In the attack simulations (Section 4) the detector produced real predictions on every attempt: mean P(fake) was 0.35–0.67 on re-photographed LFW faces, and it rejected 1–5 of every 20 replayed photos as fake on its own. Because LFW news photos already score close to the threshold, taking the maximum over three frames also raises the false-rejection risk for genuine users, which we will measure on webcam logins.</p>
+<p>The fine-tuned ViT-B/16 detector from Milestone 1 (ROC AUC 0.95 on held-out DeepFakeFace) now runs inside every login and enrollment. To keep a login fast it runs on the <b>three most frontal frames</b> of the sequence, and the login uses the <b>maximum</b> P(fake), so one suspicious frame is enough to reject. The threshold stays at the LFW-calibrated T<sub>FAKE</sub> = 0.90. On real webcam logins it gave P(fake) 0.15–0.34 (all below the threshold), and 0.09 at most on frames from Cody's phone video. In the attack simulations (Section 4) it produced real predictions on every attempt: mean P(fake) was 0.35–0.67 on re-photographed LFW faces, and it rejected 1–5 of every 20 replayed photos as fake on its own. Because LFW news photos already score close to the threshold, taking the maximum over three frames also raises the false-rejection risk for genuine users, which we will keep measuring as more people log in.</p>
 
 <h2>3. Liveness challenge (progress)</h2>
 <h3>How it works</h3>
@@ -60,7 +61,7 @@
 <p><b>Passive check.</b> The mean grey-level change between consecutive aligned face crops must be at least 1.5 (out of 255). This rejects a perfectly still photo or a frozen video frame.</p>
 <p>Because the steps are random, a recording made in advance contains the right moves in the right order only by chance: with 10 possible challenges, a recording with one fixed sequence of turns matches about 1 in 10.</p>
 
-<div class="callout"><b>Status.</b> Working end to end: pose estimation, the random challenge, the step checker, the timing windows and the static-frame check, with 42 new unit and API tests (81 backend tests in total, all passing). Not done yet: blink detection, a texture-based passive check for screens and paper, and three-step challenges.</div>
+<div class="callout"><b>Status.</b> Working end to end: pose estimation, the random challenge, the step checker, the timing windows and the static-frame check, with 42 new unit and API tests (81 backend tests in total, all passing). For usability the prompts were slowed from 1.8 s to 3 s per step after the first webcam trials. Not done yet: blink detection, a texture-based passive check for screens and paper, and three-step challenges.</div>
 
 <h2>4. Level 1 and Level 2 attacks: first results</h2>
 <p><b>Level 1</b> is a photo of the enrolled person (printed, or shown on a phone screen). <b>Level 2</b> is a replayed video of the enrolled person. We tested both in two ways: a reproducible simulation on LFW photos (<code>make attack-sim</code>), and physical attempts at the webcam, labelled in the app's test mode and summarised with <code>make attack-report</code>.</p>
@@ -72,22 +73,31 @@
   <tr><td>L1 hand-held</td><td>Photo with ±3° wobble, ±3% scale, sensor noise</td><td class="ok">0</td><td>17</td><td>3</td><td>0/20</td></tr>
   <tr><td>L1 tilt</td><td>Photo tilted up to ±30° to imitate the requested turn</td><td class="ok">0</td><td>17</td><td>3</td><td>0/20</td></tr>
   <tr><td>L2 replay (synced)</td><td>Recording with a left then right turn, started exactly with the prompts</td><td class="ok">0</td><td>15</td><td>5</td><td>0/20</td></tr>
-  <tr><td>L2 replay (unsynced)</td><td>Same recording, started 0–2 s late</td><td class="bad">2</td><td>13</td><td>5</td><td>2/20</td></tr>
+  <tr><td>L2 replay (unsynced)</td><td>Same recording, started 0–2.4 s late</td><td class="ok">0</td><td>15</td><td>5</td><td>0/20</td></tr>
 </table>
 <p><b>Findings.</b></p>
 <ul>
   <li><b>No Level 1 attack passed.</b> Tilting a flat photo cannot fake a head turn: tilting it 30° about its vertical axis moves the estimated yaw by only 4.7° (8.3° at 45°), far below the 20° threshold. A hand-held photo moves enough to pass the static check (frame change 8.8), so the head-turn challenge, not the motion check, is what stops it.</li>
-  <li><b>Level 2 replay is the weak point, as expected.</b> Every simulated recording passes liveness on the one challenge that matches its moves (turn left, then turn right), and 2 of 20 random replays were accepted. That is the designed 1-in-10 rate. The timing windows are wide enough that a replay started up to 2 s late still passes, so on their own they do not reduce this rate.</li>
+  <li><b>Level 2 replay is the weak point, as expected.</b> Each simulated recording contains only one ordering of moves (turn left, then turn right), so it can pass at most 1 of the 10 challenges; with the timing windows it passes that one only when playback starts 1.2 s or more after the prompts. None of the 40 random replays passed, but a better recording does much better (Section 4.2).</li>
 </ul>
 
 <h3>4.2 Physical attacks at the webcam</h3>
-<div class="todo"><b>TODO (group members, about 20 minutes):</b> In <i>Test mode</i>, run 10 attempts of each type and label each one: genuine logins; L1 photo of the enrolled person on a phone screen (held still, then tilted with the prompts); L2 phone video of the enrolled person doing head turns, played to the webcam. Printed photos are covered by the simulation only (Section 4.1). Then run <code>make attack-report</code> and paste <code>report/attack_results.md</code> here, with one screenshot of a rejected attack.</div>
+<table>
+  <tr><th>Test</th><th>How</th><th>Attempts</th><th>Result</th></tr>
+  <tr><td>Genuine login</td><td>Cody, live at the laptop webcam, enrolled from webcam</td><td>4</td><td class="ok">4 ACCEPT</td></tr>
+  <tr><td>Impostor</td><td>Cody's face claiming to be George W Bush</td><td>2</td><td class="ok">2 REJECT_MISMATCH</td></tr>
+  <tr><td>L2 replay of a real video</td><td>Frames of Cody's 15.7 s head-turn phone video fed into the login at every start time (0.3 s steps) against all 10 challenges</td><td>280</td><td><span class="bad">30 ACCEPT</span> (10.7%); 170 REJECT_LIVENESS; 80 REJECT_MISMATCH</td></tr>
+  <tr><td>L1 photo on a phone screen, L2 video on a phone screen</td><td>Held up to the webcam</td><td colspan="2">Shown in the demo video</td></tr>
+</table>
+<p>Genuine logins passed with worst-frame similarity 0.48–0.57 and P(fake) at most 0.34; the impostor scored −0.08 at worst. The replay test feeds the recording's frames straight into the login, which is stronger than holding a phone up to the camera because there is no screen glare or moiré. It passed liveness <b>37 of 280 times (13.2%)</b>: only challenges whose moves occur in the video in the right order and at the right moments (for example <i>look up, then turn left</i>: 11 of 28 start times). It never passed a <i>look down</i> step, because the video only looks 10° down. When it did pass, 7 of the 37 were still rejected because the most extreme head turns (±80°) pushed the worst-frame similarity below 0.35, and the fake detector scored every frame as real (P(fake) ≤ 0.09).</p>
+<div class="callout"><b>Trade-off found.</b> The same video passed liveness 6.9% of the time with the original 1.8 s steps and 13.2% with the slower 3 s steps we adopted so users could keep up. Longer windows make the challenge easier for people and for recordings alike, which is why the next step is more, shorter steps plus a screen detector rather than longer windows.</div>
+
 
 <h2>5. Limitations and next steps</h2>
 <ul>
-  <li><b>Replay with luck or skill:</b> about 1 in 10 two-step challenges is passed by a recording that has the right moves. Next: three-step challenges (24 orders) with tighter windows, and a passive screen detector (moiré patterns, screen edges, reflections) that also helps against phone-screen photos.</li>
+  <li><b>Replay with luck or skill:</b> a real recording containing several head moves passed 13% of challenges (11% full accepts). Next: three-step challenges (24 orders) with tighter windows, and a passive screen detector (moiré patterns, screen edges, reflections) that also helps against phone-screen photos.</li>
   <li><b>Deepfake video injection</b> (Level 3, a virtual camera feeding generated video) bypasses the physical camera entirely; it is out of scope for this milestone.</li>
-  <li><b>False rejections:</b> taking the maximum P(fake) over three frames at T<sub>FAKE</sub> = 0.90 may reject some genuine users; the webcam tests will tell.</li>
+  <li><b>False rejections:</b> taking the maximum P(fake) over three frames at T<sub>FAKE</sub> = 0.90 did not reject any of the 4 genuine webcam logins (max 0.34), but more users and lighting conditions are needed.</li>
   <li><b>Sessions and challenges are in memory</b> and are lost when the server restarts.</li>
 </ul>
 

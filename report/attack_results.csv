@@ -1,1 +1,2 @@
 attack_label,attempts,ACCEPT,REJECT_FAKE,REJECT_MISMATCH,NO_FACE,REJECT_LIVENESS,accept_rate,liveness_pass_rate,mean_similarity,mean_similarity_min,mean_fake_probability
+unlabeled,6,4,0,2,0,0,0.667,1.0,0.406,0.322,0.23

@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-06T18:22:32+00:00",
+  "created_at": "2026-12-06T19:09:54+00:00",
   "people": [
     "George_W_Bush",
     "Colin_Powell",
@@ -110,25 +110,25 @@
     "L2-replay-unsynced": {
       "trials": 20,
       "decisions": {
-        "ACCEPT": 2,
+        "ACCEPT": 0,
         "REJECT_FAKE": 5,
         "REJECT_MISMATCH": 0,
         "NO_FACE": 0,
-        "REJECT_LIVENESS": 13
+        "REJECT_LIVENESS": 15
       },
-      "liveness_pass": 2,
-      "accept_rate": 0.1,
-      "liveness_pass_rate": 0.1,
+      "liveness_pass": 0,
+      "accept_rate": 0.0,
+      "liveness_pass_rate": 0.0,
       "mean_similarity": 0.798,
       "mean_similarity_min": 0.724,
       "mean_fake_probability": 0.666,
       "mean_frame_motion": 48.695,
       "liveness_fail_reasons": {
-        "step 2 (look_down) not completed": 6,
-        "step 1 (turn_right) not done while its prompt was shown": 4,
+        "step 2 (look_down) not completed": 8,
+        "step 2 (look_up) not completed": 4,
         "step 1 (look_down) not completed": 3,
         "step 1 (look_up) not completed": 2,
-        "step 2 (look_up) not completed": 2,
+        "step 2 (turn_right) not done while its prompt was shown": 2,
         "steps completed out of order": 1
       }
     }
@@ -462,20 +462,20 @@
   "l2_per_challenge": {
     "turn_left->turn_right": {
       "George_W_Bush": {
-        "decision": "ACCEPT",
-        "liveness": true
+        "decision": "REJECT_LIVENESS",
+        "liveness": false
       },
       "Colin_Powell": {
         "decision": "REJECT_FAKE",
-        "liveness": true
+        "liveness": false
       },
       "Tony_Blair": {
-        "decision": "ACCEPT",
-        "liveness": true
+        "decision": "REJECT_LIVENESS",
+        "liveness": false
       },
       "Donald_Rumsfeld": {
-        "decision": "ACCEPT",
-        "liveness": true
+        "decision": "REJECT_LIVENESS",
+        "liveness": false
       }
     },
     "turn_left->look_up": {
@@ -641,21 +641,21 @@
       }
     }
   },
-  "l2_exhaustive_liveness_pass_rate": 0.1,
+  "l2_exhaustive_liveness_pass_rate": 0.0,
   "l2_left_right_pass_by_delay_ms": {
-    "0": "4/4",
-    "250": "4/4",
-    "500": "4/4",
-    "750": "4/4",
-    "1000": "4/4",
-    "1250": "4/4",
+    "0": "0/4",
+    "300": "0/4",
+    "600": "0/4",
+    "900": "0/4",
+    "1200": "4/4",
     "1500": "4/4",
-    "1750": "4/4",
-    "2000": "4/4"
+    "1800": "4/4",
+    "2100": "4/4",
+    "2400": "4/4"
   },
   "sequence_latency_s": {
-    "mean": 2.138,
-    "max": 3.199,
+    "mean": 1.973,
+    "max": 2.518,
     "frames": 12
   },
   "trials": {
@@ -4900,7 +4900,7 @@
         ],
         "decision": "REJECT_LIVENESS",
         "liveness_passed": false,
-        "liveness_reason": "step 1 (turn_right) not done while its prompt was shown",
+        "liveness_reason": "step 2 (look_down) not completed",
         "similarity": 0.7983070880174636,
         "similarity_min": 0.6959865689277649,
         "fake_probability": 0.5275052189826965,
@@ -5234,9 +5234,9 @@
           "turn_left",
           "turn_right"
         ],
-        "decision": "ACCEPT",
-        "liveness_passed": true,
-        "liveness_reason": null,
+        "decision": "REJECT_LIVENESS",
+        "liveness_passed": false,
+        "liveness_reason": "step 2 (turn_right) not done while its prompt was shown",
         "similarity": 0.8157535837246821,
         "similarity_min": 0.7632414102554321,
         "fake_probability": 0.5112465023994446,
@@ -5332,9 +5332,9 @@
           "turn_left",
           "turn_right"
         ],
-        "decision": "ACCEPT",
-        "liveness_passed": true,
-        "liveness_reason": null,
+        "decision": "REJECT_LIVENESS",
+        "liveness_passed": false,
+        "liveness_reason": "step 2 (turn_right) not done while its prompt was shown",
         "similarity": 0.7912304438650608,
         "similarity_min": 0.6959865689277649,
         "fake_probability": 0.5275052189826965,
@@ -5506,7 +5506,7 @@
         ],
         "decision": "REJECT_FAKE",
         "liveness_passed": false,
-        "liveness_reason": "step 1 (turn_right) not done while its prompt was shown",
+        "liveness_reason": "step 2 (look_up) not completed",
         "similarity": 0.8222739759244417,
         "similarity_min": 0.7346563339233398,
         "fake_probability": 0.913719654083252,
@@ -5566,7 +5566,7 @@
         ],
         "decision": "REJECT_LIVENESS",
         "liveness_passed": false,
-        "liveness_reason": "step 1 (turn_right) not done while its prompt was shown",
+        "liveness_reason": "step 2 (look_up) not completed",
         "similarity": 0.799655020236969,
         "similarity_min": 0.6959865689277649,
         "fake_probability": 0.5275052189826965,
@@ -5630,7 +5630,7 @@
         ],
         "decision": "REJECT_LIVENESS",
         "liveness_passed": false,
-        "liveness_reason": "step 1 (turn_right) not done while its prompt was shown",
+        "liveness_reason": "step 2 (look_down) not completed",
         "similarity": 0.7745512912147924,
         "similarity_min": 0.7012292146682739,
         "fake_probability": 0.709581196308136,
