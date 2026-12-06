@@ -58,10 +58,10 @@ class Settings(BaseModel):
     login_fake_frames: int = int(os.getenv("FACEGUARD_LOGIN_FAKE_FRAMES", 3))  # ViT on N most frontal
     login_min_frames: int = 3
     challenge_ttl_s: float = float(os.getenv("FACEGUARD_CHALLENGE_TTL_S", 30.0))
-    challenge_hold_frontal_s: float = 1.0
-    challenge_step_seconds: float = 1.8
-    challenge_capture_interval_ms: int = 250
-    challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 24))
+    challenge_hold_frontal_s: float = float(os.getenv("FACEGUARD_CHALLENGE_HOLD_S", 1.5))
+    challenge_step_seconds: float = float(os.getenv("FACEGUARD_CHALLENGE_STEP_S", 3.0))  # time per prompt
+    challenge_capture_interval_ms: int = 300
+    challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 28))
     session_ttl_s: float = float(os.getenv("FACEGUARD_SESSION_TTL_S", 8 * 3600))
 
 

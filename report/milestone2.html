@@ -41,8 +41,8 @@
 <h2>1. Login with face verification and real scores</h2>
 <p>The new <b>Log in</b> page is the app's default view. The flow is:</p>
 <ol>
-  <li>The user picks who they are; the browser requests a challenge (<code>POST /api/login/challenge</code>). The server returns two random steps from <i>turn left</i>, <i>turn right</i>, <i>look up</i>, <i>look down</i> (at least one a left/right turn), a schedule (1.0 s looking straight, then 1.8 s per step), and a single-use challenge id that expires after 30 s.</li>
-  <li>The page shows the prompts over the live camera and captures a frame every 250 ms (about 15 frames).</li>
+  <li>The user picks who they are; the browser requests a challenge (<code>POST /api/login/challenge</code>). The server returns two random steps from <i>turn left</i>, <i>turn right</i>, <i>look up</i>, <i>look down</i> (at least one a left/right turn), a schedule (1.5 s looking straight, then 3.0 s per step), and a single-use challenge id that expires after 30 s.</li>
+  <li>The page shows the prompts over the live camera and captures a frame every 300 ms (about 26 frames).</li>
   <li><code>POST /api/login</code> runs the models on every frame and decides, in this order: <code>NO_FACE</code> (fewer than half the frames contain a usable face) → <code>REJECT_FAKE</code> → <code>REJECT_MISMATCH</code> (the <i>worst</i> frame's cosine similarity is below T<sub>SIM</sub> = 0.35, so the person cannot change mid-challenge) → <code>REJECT_LIVENESS</code> → <code>ACCEPT</code>.</li>
   <li>On ACCEPT the server issues a session token; the page shows "Welcome, <i>name</i>" and a Log out button (<code>GET /api/me</code>, <code>POST /api/logout</code>). Sessions are in memory, which is enough for a prototype but not production authentication.</li>
 </ol>
@@ -56,7 +56,7 @@
 <h2>3. Liveness challenge (progress)</h2>
 <h3>How it works</h3>
 <p><b>Head pose.</b> The face detector already returns a box and five landmarks for every frame. For liveness we added InsightFace's 3D landmark model (<code>1k3d68</code>, part of the same <code>buffalo_l</code> pack) to estimate head pitch and yaw in degrees. We checked its sign convention on 399 LFW faces: estimated yaw follows the nose's offset from the eye midpoint (correlation 0.88), and flipping an image horizontally negates yaw (−0.998) while leaving pitch unchanged (0.996).</p>
-<p><b>Active check.</b> The user must start facing the camera (|yaw| &lt; 12° in one of the first three frames). Each step must then be reached in the issued order: yaw ≥ +20° for <i>turn left</i>, ≤ −20° for <i>turn right</i>, pitch ≥ +15° for <i>look up</i>, ≤ −15° for <i>look down</i>. Each step must also happen while its prompt is on screen (from 0.3 s before to 0.8 s after its 1.8 s window).</p>
+<p><b>Active check.</b> The user must start facing the camera (|yaw| &lt; 12° in one of the first three frames). Each step must then be reached in the issued order: yaw ≥ +20° for <i>turn left</i>, ≤ −20° for <i>turn right</i>, pitch ≥ +15° for <i>look up</i>, ≤ −15° for <i>look down</i>. Each step must also happen while its prompt is on screen (from 0.3 s before to 0.8 s after its 3.0 s window).</p>
 <p><b>Passive check.</b> The mean grey-level change between consecutive aligned face crops must be at least 1.5 (out of 255). This rejects a perfectly still photo or a frozen video frame.</p>
 <p>Because the steps are random, a recording made in advance contains the right moves in the right order only by chance: with 10 possible challenges, a recording with one fixed sequence of turns matches about 1 in 10.</p>
 

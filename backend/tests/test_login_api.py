@@ -33,8 +33,18 @@ def _challenge(client, iid):
     return r.json()
 
 
-def _frames(steps, person="alice", extra=(), n_frontal=3, n_per_step=3):
-    """Frontal frames, then each step's pose held for n_per_step frames, then frontal."""
+def _frames(steps, person="alice", extra=(), n_frontal=None, n_per_step=None):
+    """Frontal frames, then each step's pose held for n_per_step frames, then frontal.
+
+    Defaults follow the configured challenge schedule (frames every capture_interval_ms), so
+    each step's pose falls inside its prompt window.
+    """
+    from app.config import settings as cfg
+    iv = cfg.challenge_capture_interval_ms / 1000.0
+    if n_frontal is None:
+        n_frontal = round(cfg.challenge_hold_frontal_s / iv)
+    if n_per_step is None:
+        n_per_step = round(cfg.challenge_step_seconds / iv) - 1
     poses = [""] * n_frontal
     for s in steps:
         poses += [""] + [POSE[s]] * n_per_step
@@ -49,7 +59,9 @@ def _login(client, ch, frames, identity_id=None, label="unlabeled", ts=True):
         "attack_label": label,
     }
     if ts:
-        data["timestamps_ms"] = json.dumps([i * 250 for i in range(len(frames))])
+        from app.config import settings as cfg
+        iv = cfg.challenge_capture_interval_ms
+        data["timestamps_ms"] = json.dumps([i * iv for i in range(len(frames))])
     files = [("frames", (f"frame{i:02d}.jpg", b, "image/jpeg")) for i, b in enumerate(frames)]
     return client.post("/api/login", data=data, files=files)
 
