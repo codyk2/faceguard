@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import type { HealthResponse } from "./api";
 import { client, IS_MOCK } from "./client";
+import { useSession } from "./lib/session";
 import { useIdentities } from "./lib/useIdentities";
 import Enroll from "./pages/Enroll";
 import Identities from "./pages/Identities";
+import Login from "./pages/Login";
 import Verify from "./pages/Verify";
 
-type View = "enroll" | "verify" | "identities";
+type View = "login" | "enroll" | "verify" | "identities";
 const VIEWS: { id: View; label: string }[] = [
+  { id: "login", label: "Log in" },
   { id: "enroll", label: "Enroll" },
   { id: "verify", label: "Verify" },
   { id: "identities", label: "Identities" },
@@ -15,7 +18,7 @@ const VIEWS: { id: View; label: string }[] = [
 
 function viewFromHash(): View {
   const h = window.location.hash.replace(/^#\/?/, "");
-  return VIEWS.some((v) => v.id === h) ? (h as View) : "verify";
+  return VIEWS.some((v) => v.id === h) ? (h as View) : "login";
 }
 
 type Health = { state: "checking" } | { state: "online"; data: HealthResponse } | { state: "offline"; error: string };
@@ -67,6 +70,7 @@ export default function App() {
   const [view, setView] = useState<View>(viewFromHash);
   const health = useHealth();
   const identities = useIdentities();
+  const session = useSession();
   const { reload: reloadIdentities } = identities;
 
   // Refetch identities when the backend comes back after being offline.
@@ -119,6 +123,14 @@ export default function App() {
             ))}
           </nav>
           <div className="topbar-right">
+            {session.info && (
+              <button type="button" className="user-chip" onClick={() => go("login")} title="Signed in with face login">
+                <span className="user-avatar" aria-hidden="true">
+                  {session.info.name.charAt(0).toUpperCase()}
+                </span>
+                <span className="user-name">{session.info.name}</span>
+              </button>
+            )}
             {IS_MOCK && <span className="mock-tag" title="VITE_MOCK=1: responses come from src/mock.ts">mock</span>}
             <HealthIndicator health={health} />
           </div>
@@ -133,6 +145,7 @@ export default function App() {
       )}
 
       <main className="main">
+        {view === "login" && <Login identities={identities} session={session} onGoEnroll={() => go("enroll")} />}
         {view === "enroll" && <Enroll onEnrolled={() => void identities.reload()} />}
         {view === "verify" && <Verify identities={identities} onGoEnroll={() => go("enroll")} />}
         {view === "identities" && <Identities identities={identities} onGoEnroll={() => go("enroll")} />}

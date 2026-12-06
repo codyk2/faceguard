@@ -10,3 +10,4 @@ frontend/dist/
 *.db
 report/*.pdf
 !report/milestone1.pdf
+.gstack/

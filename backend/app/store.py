@@ -1,4 +1,6 @@
-"""SQLite persistence for enrolled identities and their per-image embeddings.
+"""SQLite persistence for enrolled identities, their per-image embeddings, and the log of
+login attempts (Milestone 2). Attempt frames are written as JPEG files under
+`attempts_dir/<attempt_id>/frameNN.jpg` (default: <db dir>/attempts, i.e. data/attempts).
 
 A new connection is opened per call, so a single Store instance is safe to share
 across uvicorn's threadpool. The template is computed on read with
@@ -6,6 +8,7 @@ interfaces.make_template (cheap: a handful of 512-d vectors per identity).
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -32,7 +35,34 @@ CREATE TABLE IF NOT EXISTS embeddings (
     created_at  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_embeddings_identity ON embeddings(identity_id);
+CREATE TABLE IF NOT EXISTS attempts (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at       TEXT NOT NULL,
+    identity_id      INTEGER,            -- no FK: keep the log if the identity is deleted
+    name             TEXT,
+    attack_label     TEXT NOT NULL,
+    decision         TEXT NOT NULL,
+    similarity       REAL,
+    similarity_min   REAL,
+    fake_probability REAL,
+    liveness_passed  INTEGER NOT NULL,
+    liveness_reason  TEXT,
+    frames_received  INTEGER NOT NULL,
+    frames_with_face INTEGER,
+    challenge_id     TEXT,
+    steps_json       TEXT,               -- challenge steps, in order
+    liveness_json    TEXT,               -- full LivenessResult (yaw/pitch traces, steps, motion)
+    timestamps_json  TEXT,
+    frames_dir       TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_attempts_label ON attempts(attack_label);
 """
+
+ATTEMPT_FIELDS = (
+    "attempt_id", "created_at", "identity_id", "name", "attack_label", "decision",
+    "similarity", "similarity_min", "fake_probability", "liveness_passed",
+    "liveness_reason", "frames_received",
+)
 
 
 class DuplicateNameError(Exception):
@@ -55,9 +85,12 @@ def _from_blob(blob: bytes) -> np.ndarray:
 
 
 class Store:
-    def __init__(self, db_path: Path | str | None = None) -> None:
+    def __init__(self, db_path: Path | str | None = None,
+                 attempts_dir: Path | str | None = None) -> None:
         self.db_path = Path(db_path) if db_path is not None else Path(config.DB_PATH)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.attempts_dir = (Path(attempts_dir) if attempts_dir is not None
+                             else self.db_path.parent / "attempts")
         with self._connect() as conn:
             conn.executescript(_SCHEMA)
 
@@ -147,3 +180,95 @@ class Store:
         if not embs:
             return None
         return make_template(embs)
+
+    # ---- login attempts (Milestone 2) ---------------------------------------
+    def create_attempt(
+        self,
+        *,
+        identity_id: int | None,
+        name: str | None,
+        attack_label: str,
+        decision: str,
+        similarity: float | None,
+        similarity_min: float | None,
+        fake_probability: float | None,
+        liveness_passed: bool,
+        liveness_reason: str | None,
+        frames_received: int,
+        frames_with_face: int | None = None,
+        challenge_id: str | None = None,
+        steps: list[str] | None = None,
+        liveness: dict | None = None,
+        timestamps_ms: list[float] | None = None,
+        frames: list[bytes] | None = None,
+    ) -> dict:
+        """Insert one attempt (and save its frames). Returns the AttemptRecord fields."""
+        now = _now()
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
+                INSERT INTO attempts (created_at, identity_id, name, attack_label, decision,
+                    similarity, similarity_min, fake_probability, liveness_passed,
+                    liveness_reason, frames_received, frames_with_face, challenge_id,
+                    steps_json, liveness_json, timestamps_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (now, identity_id, name, attack_label, decision, similarity, similarity_min,
+                 fake_probability, int(bool(liveness_passed)), liveness_reason,
+                 frames_received, frames_with_face, challenge_id,
+                 json.dumps(steps) if steps is not None else None,
+                 json.dumps(liveness) if liveness is not None else None,
+                 json.dumps(timestamps_ms) if timestamps_ms is not None else None),
+            )
+            attempt_id = cur.lastrowid
+        if frames:
+            d = self.attempts_dir / str(attempt_id)
+            d.mkdir(parents=True, exist_ok=True)
+            for i, data in enumerate(frames):
+                (d / f"frame{i:02d}.jpg").write_bytes(data)
+            with self._connect() as conn:
+                conn.execute("UPDATE attempts SET frames_dir = ? WHERE id = ?", (str(d), attempt_id))
+        return self.get_attempt(attempt_id)
+
+    @staticmethod
+    def _attempt_row(r: sqlite3.Row, full: bool = False) -> dict:
+        out = {
+            "attempt_id": r["id"],
+            "created_at": datetime.fromisoformat(r["created_at"]),
+            "identity_id": r["identity_id"],
+            "name": r["name"],
+            "attack_label": r["attack_label"],
+            "decision": r["decision"],
+            "similarity": r["similarity"],
+            "similarity_min": r["similarity_min"],
+            "fake_probability": r["fake_probability"],
+            "liveness_passed": bool(r["liveness_passed"]),
+            "liveness_reason": r["liveness_reason"],
+            "frames_received": r["frames_received"],
+        }
+        if full:
+            out.update(
+                frames_with_face=r["frames_with_face"],
+                challenge_id=r["challenge_id"],
+                steps=json.loads(r["steps_json"]) if r["steps_json"] else None,
+                liveness=json.loads(r["liveness_json"]) if r["liveness_json"] else None,
+                timestamps_ms=json.loads(r["timestamps_json"]) if r["timestamps_json"] else None,
+                frames_dir=r["frames_dir"],
+            )
+        return out
+
+    def get_attempt(self, attempt_id: int, full: bool = False) -> dict | None:
+        with self._connect() as conn:
+            r = conn.execute("SELECT * FROM attempts WHERE id = ?", (attempt_id,)).fetchone()
+        return None if r is None else self._attempt_row(r, full)
+
+    def list_attempts(self, limit: int | None = 50, full: bool = False) -> list[dict]:
+        """Newest first. limit=None -> all."""
+        sql = "SELECT * FROM attempts ORDER BY id DESC"
+        params: tuple = ()
+        if limit is not None:
+            sql += " LIMIT ?"
+            params = (int(limit),)
+        with self._connect() as conn:
+            rows = conn.execute(sql, params).fetchall()
+        return [self._attempt_row(r, full) for r in rows]

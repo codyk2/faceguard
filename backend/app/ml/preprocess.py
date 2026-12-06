@@ -21,6 +21,9 @@ from app.schemas import FaceBox
 
 MULTI_FACE_WARNING = "multiple faces detected; using the largest, most central one"
 INSIGHTFACE_PROVIDERS = ["CPUExecutionProvider"]  # CoreML is flaky with these ONNX graphs
+# Sign flips from InsightFace's raw pose to the FaceGuard convention (see head_pose()).
+YAW_SIGN = 1.0
+PITCH_SIGN = 1.0
 
 
 def decode_image(image_bytes: bytes) -> np.ndarray:
@@ -69,12 +72,44 @@ class FacePreprocessor:
             name=self.cfg.insightface_pack,
             root=str(MODEL_DIR),
             providers=providers or INSIGHTFACE_PROVIDERS,
-            allowed_modules=["detection", "recognition"],
+            # landmark_3d_68 (1k3d68.onnx) gives head pose for the login liveness challenge.
+            allowed_modules=["detection", "recognition", "landmark_3d_68"],
         )
         self.app.prepare(ctx_id=-1, det_size=(self.cfg.det_size, self.cfg.det_size))
         self.det_model = self.app.det_model
         self.rec_model = self.app.models["recognition"]
+        self.pose_model = self.app.models.get("landmark_3d_68")
         self.device = "cpu"
+
+    def head_pose(self, img_bgr: np.ndarray, face: "DetectedFace") -> tuple[float, float]:
+        """(yaw, pitch) in degrees for an already-detected face, in the FaceGuard convention.
+
+        Convention (schemas.LivenessResult): yaw + = the user turned their head to THEIR
+        left; pitch + = looking up. Frames are unmirrored camera images, so a user turning
+        to their left moves their nose toward the IMAGE RIGHT of the eye midpoint.
+
+        Verified empirically on 399 random LFW faces (InsightFace pose = (pitch, yaw, roll)):
+          * raw yaw vs. nose offset from the eye midpoint (SCRFD keypoints, + = image
+            right, / inter-ocular distance): corr = +0.88, e.g. nose_dx +0.49 -> yaw +46,
+            nose_dx -0.64 -> yaw -40. So raw yaw is already + for "user turned to their
+            left": no flip. A horizontal flip of the image negates yaw (corr -0.998).
+          * raw pitch vs. (nose_y - eye_y) / (mouth_y - eye_y): corr = -0.74; faces whose
+            nose projects high toward the eyes (head tilted back) average +8.8 deg, low
+            noses -11.2 deg. So raw pitch is + for looking up: no flip. Pitch is unchanged
+            by a horizontal flip (corr +0.996).
+          * also checked visually on the insightface 't1' group photo (faces looking toward
+            image left get negative yaw); tests/test_ml_models.py pins the convention.
+        """
+        if self.pose_model is None:
+            raise RuntimeError("landmark_3d_68 model not loaded (1k3d68.onnx missing)")
+        from insightface.app.common import Face
+
+        b = face.face_box
+        f = Face(bbox=np.array([b.x1, b.y1, b.x2, b.y2], dtype=np.float32),
+                 kps=face.kps, det_score=b.score)
+        self.pose_model.get(img_bgr, f)
+        pitch, yaw, _roll = (float(v) for v in f["pose"])
+        return YAW_SIGN * yaw, PITCH_SIGN * pitch
 
     def detect(self, img_bgr: np.ndarray) -> DetectedFace:
         from insightface.utils import face_align

@@ -1,4 +1,4 @@
-.PHONY: setup backend frontend dev test test-models inference-test data seed evaluate train-detector
+.PHONY: setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report
 
 setup:
 	cd backend && uv sync
@@ -37,3 +37,11 @@ train-detector:
 	cd backend && uv run python ../scripts/train_detector.py crops
 	cd backend && uv run python ../scripts/train_detector.py train --epochs 4 --degrade strong --out detector-dff-ft-lowres
 	cd backend && uv run python ../scripts/train_detector.py eval
+
+# Milestone 2: simulated presentation attacks on the login liveness challenge (no server)
+attack-sim:
+	cd backend && uv run python ../scripts/attack_sim.py
+
+# Milestone 2: summarise logged login attempts (data/faceguard.db `attempts`) by attack_label
+attack-report:
+	cd backend && uv run python ../scripts/attack_report.py

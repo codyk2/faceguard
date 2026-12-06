@@ -41,5 +41,28 @@ class Settings(BaseModel):
     enroll_min_images: int = 1  # API accepts 1+, UI asks for 3-5
     enroll_max_images: int = 10
 
+    # ---- Milestone 2: login + liveness (app/ml/liveness.py, app/ml/login.py, app/api/login.py)
+    # Head-pose thresholds, degrees. yaw + = user's left, pitch + = looking up.
+    liveness_yaw_deg: float = float(os.getenv("FACEGUARD_LIVENESS_YAW_DEG", 20.0))
+    liveness_pitch_deg: float = float(os.getenv("FACEGUARD_LIVENESS_PITCH_DEG", 15.0))
+    liveness_frontal_deg: float = float(os.getenv("FACEGUARD_LIVENESS_FRONTAL_DEG", 12.0))
+    liveness_frontal_frames: int = int(os.getenv("FACEGUARD_LIVENESS_FRONTAL_FRAMES", 3))
+    # Mean abs grey-level change (0-255) between consecutive aligned 112x112 face crops;
+    # below this the sequence is treated as a static photo.
+    liveness_min_motion: float = float(os.getenv("FACEGUARD_LIVENESS_MIN_MOTION", 1.5))
+    # Each step must happen while its prompt is shown (+/- these margins, seconds).
+    liveness_window_early_s: float = float(os.getenv("FACEGUARD_LIVENESS_WINDOW_EARLY_S", 0.3))
+    liveness_window_late_s: float = float(os.getenv("FACEGUARD_LIVENESS_WINDOW_LATE_S", 0.8))
+    # Fewer frames with a face than this fraction of the frames received -> NO_FACE.
+    login_min_face_fraction: float = float(os.getenv("FACEGUARD_LOGIN_MIN_FACE_FRACTION", 0.5))
+    login_fake_frames: int = int(os.getenv("FACEGUARD_LOGIN_FAKE_FRAMES", 3))  # ViT on N most frontal
+    login_min_frames: int = 3
+    challenge_ttl_s: float = float(os.getenv("FACEGUARD_CHALLENGE_TTL_S", 30.0))
+    challenge_hold_frontal_s: float = 1.0
+    challenge_step_seconds: float = 1.8
+    challenge_capture_interval_ms: int = 250
+    challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 24))
+    session_ttl_s: float = float(os.getenv("FACEGUARD_SESSION_TTL_S", 8 * 3600))
+
 
 settings = Settings()

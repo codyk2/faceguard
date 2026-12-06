@@ -10,6 +10,10 @@ Fake pipeline steering (markers searched anywhere in the uploaded bytes):
   - b"FG:PERSON=<id>;"    -> embedding seeded by <id>; same id => similarity ~1, different => ~0
   - otherwise the embedding is seeded by sha256 of the whole file, so re-uploading the
     exact same real photo verifies as ACCEPT and any other photo as REJECT_MISMATCH.
+  - b"FG:YAW=<deg>;" / b"FG:PITCH=<deg>;" -> head pose for analyze_sequence (default 0,
+    i.e. frontal). yaw + = user's left, pitch + = looking up.
+  - analyze_sequence frame motion: between consecutive frames with a face, 0 if the bytes
+    are identical, else FAKE_MOTION; so N copies of one frame look like a static photo.
 """
 from __future__ import annotations
 
@@ -20,12 +24,23 @@ import numpy as np
 from fastapi import Request
 
 from app.config import settings
-from app.ml.interfaces import FaceAnalysis, NoFaceError, Pipeline, VerifyResult
+from app.ml.interfaces import (
+    FaceAnalysis,
+    FrameAnalysis,
+    NoFaceError,
+    Pipeline,
+    SequenceAnalysis,
+    VerifyResult,
+    most_frontal,
+)
 from app.schemas import Decision, FaceBox
 from app.store import Store
 
 _IMAGE_MAGIC = (b"\xff\xd8\xff", b"\x89PNG", b"GIF87a", b"GIF89a", b"BM")
 _PERSON_RE = re.compile(rb"FG:PERSON=([A-Za-z0-9_\-]+)")
+_YAW_RE = re.compile(rb"FG:YAW=(-?[0-9.]+);")
+_PITCH_RE = re.compile(rb"FG:PITCH=(-?[0-9.]+);")
+FAKE_MOTION = 10.0
 
 
 def _looks_like_image(data: bytes) -> bool:
@@ -80,6 +95,38 @@ class FakePipeline:
         return VerifyResult(
             decision=decision, similarity=sim, fake_probability=a.fake_probability,
             face_box=a.face_box, warnings=list(a.warnings), timings_ms=dict(a.timings_ms),
+        )
+
+    def analyze_sequence(self, frames: list[bytes], n_fake: int = 3) -> SequenceAnalysis:
+        out: list[FrameAnalysis] = []
+        for i, data in enumerate(frames):
+            try:
+                a = self.analyze(data)
+            except NoFaceError as e:
+                out.append(FrameAnalysis(index=i, has_face=False, warnings=[str(e)]))
+                continue
+            except ValueError as e:
+                raise ValueError(f"frame {i}: {e}") from e
+            y, p = _YAW_RE.search(data), _PITCH_RE.search(data)
+            out.append(FrameAnalysis(
+                index=i, has_face=True, embedding=a.embedding,
+                yaw=float(y.group(1)) if y else 0.0, pitch=float(p.group(1)) if p else 0.0,
+                face_box=a.face_box, fake_probability=a.fake_probability,
+                warnings=list(a.warnings),
+            ))
+        idx = most_frontal(out, n_fake)
+        for f in out:  # only the frontal frames are "scored", as in the real pipeline
+            if f.index not in idx:
+                f.fake_probability = None
+        probs = [out[i].fake_probability for i in idx]
+        face_bytes = [frames[f.index] for f in out if f.has_face]
+        motion = (
+            None if len(face_bytes) < 2 else
+            float(np.mean([0.0 if a == b else FAKE_MOTION for a, b in zip(face_bytes, face_bytes[1:])]))
+        )
+        return SequenceAnalysis(
+            frames=out, fake_probability=max(probs) if probs else None, fake_frames=idx,
+            frame_motion=motion, timings_ms={"total": 1.0},
         )
 
 

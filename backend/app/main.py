@@ -15,6 +15,8 @@ from pathlib import Path  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
+from app.api.login import LoginState  # noqa: E402
+from app.api.login import router as login_router  # noqa: E402
 from app.api.routes import router  # noqa: E402
 from app.ml.interfaces import Pipeline  # noqa: E402
 from app.store import Store  # noqa: E402
@@ -30,6 +32,7 @@ def create_app(db_path: Path | str | None = None, pipeline: Pipeline | None = No
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.store = Store(db_path)
+        app.state.login = LoginState()  # in-memory challenges + sessions
         if pipeline is not None:
             app.state.pipeline = pipeline
         elif _use_fake():
@@ -52,6 +55,7 @@ def create_app(db_path: Path | str | None = None, pipeline: Pipeline | None = No
         allow_headers=["*"],
     )
     app.include_router(router, prefix="/api")
+    app.include_router(login_router, prefix="/api")
     return app
 
 

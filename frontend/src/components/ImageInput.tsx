@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { describeCameraError, useCamera } from "../lib/camera";
 import { makeImageItem, type ImageItem } from "../lib/images";
 
 interface Props {
@@ -171,85 +172,29 @@ function CameraCapture({
   disabled: boolean;
   onCapture: (files: { blob: Blob; label: string }[]) => void;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  const { videoRef, status, error, start, captureFrame } = useCamera();
   const shots = useRef(0);
 
   useEffect(() => {
-    let stream: MediaStream | null = null;
-    let cancelled = false;
+    void start();
+  }, [start]);
 
-    if (!navigator.mediaDevices?.getUserMedia) {
-      setError("Camera is not available in this browser (a secure context such as localhost is required).");
-      return;
-    }
-    navigator.mediaDevices
-      .getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" }, audio: false })
-      .then((s) => {
-        if (cancelled) {
-          s.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        stream = s;
-        const video = videoRef.current;
-        if (video) {
-          video.srcObject = s;
-          video.play().catch(() => undefined);
-        }
-      })
-      .catch((e: unknown) => {
-        if (cancelled) return;
-        const name = e instanceof DOMException ? e.name : "";
-        setError(
-          name === "NotAllowedError"
-            ? "Camera permission was denied. Allow access in the browser, or upload a file instead."
-            : name === "NotFoundError"
-              ? "No camera was found on this device."
-              : "Could not start the camera.",
-        );
-      });
-
-    return () => {
-      cancelled = true;
-      stream?.getTracks().forEach((t) => t.stop());
-    };
-  }, []);
-
-  const capture = () => {
-    const video = videoRef.current;
-    if (!video || !video.videoWidth) return;
-    const canvas = document.createElement("canvas");
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        shots.current += 1;
-        const file = new File([blob], `webcam-${shots.current}.jpg`, { type: "image/jpeg" });
-        onCapture([{ blob: file, label: file.name }]);
-      },
-      "image/jpeg",
-      0.92,
-    );
+  const capture = async () => {
+    const blob = await captureFrame({ quality: 0.92 });
+    if (!blob) return;
+    shots.current += 1;
+    const file = new File([blob], `webcam-${shots.current}.jpg`, { type: "image/jpeg" });
+    onCapture([{ blob: file, label: file.name }]);
   };
 
-  if (error) return <div className="camera camera-error">{error}</div>;
+  if (error) return <div className="camera camera-error">{describeCameraError(error.kind, "upload a file instead")}</div>;
 
+  const ready = status === "ready";
   return (
     <div className="camera">
-      <video
-        ref={videoRef}
-        playsInline
-        muted
-        onLoadedMetadata={() => setReady(true)}
-        aria-label="Webcam preview"
-      />
+      <video ref={videoRef} playsInline muted aria-label="Webcam preview" />
       {!ready && <div className="camera-status muted">Starting camera…</div>}
-      <button type="button" className="btn btn-secondary camera-shoot" onClick={capture} disabled={!ready || disabled}>
+      <button type="button" className="btn btn-secondary camera-shoot" onClick={() => void capture()} disabled={!ready || disabled}>
         Capture photo
       </button>
     </div>
