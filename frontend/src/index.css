@@ -1,80 +1,49 @@
-/* FaceGuard UI. Plain CSS, light + dark via prefers-color-scheme. */
+/* FaceGuard UI. Plain CSS, light only: white, Apple-style system font (SF Pro on macOS). */
 
 :root {
-  color-scheme: light dark;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
 
-  --bg: #f5f6f8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --border: #e1e4e9;
-  --border-strong: #c9ced6;
-  --text: #16191f;
-  --text-2: #5b6370;
-  --text-3: #8a919c;
+  --surface-2: #f5f5f7;
+  --border: #e8e8ed;
+  --border-strong: #d2d2d7;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
 
-  --accent: #2f5bd3;
-  --accent-hover: #264bb3;
-  --accent-soft: #e8eefc;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-soft: #e8f2fd;
   --on-accent: #ffffff;
 
-  --ok: #1f8a4c;
-  --ok-soft: #e5f4eb;
-  --ok-border: #b5dfc5;
-  --bad: #c62f2f;
-  --bad-soft: #fbe9e9;
-  --bad-border: #f0bcbc;
-  --warn: #b25e09;
-  --warn-soft: #fcf0e2;
-  --warn-border: #efd0a6;
-  --neutral: #5b6370;
-  --neutral-soft: #eef0f3;
-  --neutral-border: #d5d9df;
+  --ok: #248a3d;
+  --ok-soft: #eaf6ec;
+  --ok-border: #bfe3c7;
+  --bad: #d70015;
+  --bad-soft: #fdecee;
+  --bad-border: #f5c2c7;
+  --warn: #b64400;
+  --warn-soft: #fff4e5;
+  --warn-border: #f7d4a8;
+  --neutral: #6e6e73;
+  --neutral-soft: #f5f5f7;
+  --neutral-border: #d2d2d7;
 
-  --radius: 10px;
-  --radius-sm: 6px;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
 
   font-family: var(--font);
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
   color: var(--text);
   background: var(--bg);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1115;
-    --surface: #171a20;
-    --surface-2: #1e222a;
-    --border: #2a2f38;
-    --border-strong: #3a404b;
-    --text: #e8eaee;
-    --text-2: #a3aab5;
-    --text-3: #747c88;
-
-    --accent: #6b8ff0;
-    --accent-hover: #86a3f3;
-    --accent-soft: #1e2a47;
-    --on-accent: #0f1115;
-
-    --ok: #4cc27f;
-    --ok-soft: #14291d;
-    --ok-border: #255238;
-    --bad: #f07171;
-    --bad-soft: #2e1717;
-    --bad-border: #5c2a2a;
-    --warn: #e9a14f;
-    --warn-soft: #2d2113;
-    --warn-border: #5a4022;
-    --neutral: #a3aab5;
-    --neutral-soft: #20242c;
-    --neutral-border: #3a404b;
-
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  }
 }
 
 * {
@@ -218,7 +187,7 @@ code {
 }
 
 .mock-tag {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -277,7 +246,7 @@ code {
 }
 
 .health-device {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 12px;
   padding-left: 8px;
   border-left: 1px solid currentColor;
@@ -782,7 +751,7 @@ select:focus {
 
 .probe figcaption {
   margin-top: 6px;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11.5px;
 }
 
@@ -811,7 +780,7 @@ select:focus {
   left: -2.5px;
   top: -20px;
   padding: 0 5px;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11px;
   line-height: 18px;
   border-radius: 3px 3px 0 0;
@@ -852,7 +821,7 @@ select:focus {
 }
 
 .score-value {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 20px;
   font-weight: 600;
 }
@@ -902,7 +871,7 @@ select:focus {
   position: absolute;
   top: -24px;
   transform: translateX(-50%);
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11px;
   color: var(--text-2);
   white-space: nowrap;
@@ -953,7 +922,7 @@ select:focus {
 
 .timings dd {
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1171,7 +1140,7 @@ select:focus {
   position: absolute;
   left: 8px;
   top: 34px;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 10.5px;
   padding: 1px 6px;
   border-radius: 4px;
@@ -1280,7 +1249,7 @@ select:focus {
 
 .muted-light {
   color: #c9ced6;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-weight: 500;
 }
 
@@ -1288,7 +1257,7 @@ select:focus {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--mono);
+  font-family: var(--font);
   letter-spacing: 0.05em;
 }
 
@@ -1355,7 +1324,7 @@ select:focus {
   align-items: center;
   max-width: 360px;
   margin: 0 auto;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 12px;
   color: #c9ced6;
 }
@@ -1464,7 +1433,7 @@ select:focus {
 }
 .signed-in-scores dd {
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-weight: 600;
 }
 
@@ -1497,7 +1466,7 @@ select:focus {
   color: var(--text-3);
 }
 .frame-stats strong {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 15px;
 }
 
@@ -1557,7 +1526,7 @@ select:focus {
 
 .check-meta {
   text-align: right;
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 12px;
 }
 
@@ -1625,7 +1594,7 @@ select:focus {
 }
 
 .chart-band-label {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11px;
   fill: var(--text-2);
 }
@@ -1646,7 +1615,7 @@ select:focus {
 }
 
 .chart-tick {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 10.5px;
   fill: var(--text-3);
 }
@@ -1687,7 +1656,7 @@ select:focus {
   stroke-width: 1.5;
 }
 .chart-marker text {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 10.5px;
   font-weight: 700;
   fill: var(--ok);
@@ -1745,7 +1714,7 @@ select:focus {
   color: var(--accent);
 }
 .decision-chip {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11px;
 }
 .decision-chip-ok {
@@ -1818,4 +1787,63 @@ select:focus {
   .user-name {
     max-width: 90px;
   }
+}
+
+
+/* ---------- Apple-style refinements ---------- */
+
+h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+
+.topbar {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.topbar-inner { max-width: 1440px; height: 52px; }
+.brand { color: var(--text); }
+.brand-name { font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
+
+.tabs { gap: 2px; align-items: center; }
+.tabs button { height: 32px; padding: 0 14px; border-radius: 980px; font-weight: 500; font-size: 14px; }
+.tabs button:hover { background: var(--surface-2); }
+.tabs button.active { background: var(--text); color: #fff; }
+.tabs button.active::after { display: none; }
+.tabs button.active .count { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+.health { background: var(--surface-2); border-color: transparent; font-weight: 500; }
+
+.main { max-width: 1440px; padding: 40px 32px 64px; }
+
+.card { border: 0; box-shadow: none; background: var(--surface-2); padding: 28px; }
+.card .card { background: var(--surface); }
+.placeholder { background: var(--surface-2); border: 0; }
+
+.btn { height: 40px; padding: 0 20px; border-radius: 980px; font-weight: 500; font-size: 15px; }
+.btn-sm { height: 32px; padding: 0 14px; font-size: 13px; }
+
+input[type="text"], select {
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+input[type="text"]:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+}
+
+.segmented { border-radius: 980px; background: #e8e8ed; }
+.segmented button { border-radius: 980px; }
+
+/* ---------- Login: big camera ---------- */
+
+.login-grid { grid-template-columns: minmax(0, 8fr) minmax(380px, 5fr); gap: 32px; }
+.stage { aspect-ratio: 16 / 10; border-radius: 22px; background: #000; }
+.stage-idle { color: var(--text-2); background: #e8e8ed; }
+.stage-idle .small { max-width: 360px; }
+
+@media (max-width: 960px) {
+  .login-grid { grid-template-columns: 1fr; }
+  .main { padding: 24px 16px 48px; }
+  .stage { aspect-ratio: 4 / 3; }
 }
