@@ -37,6 +37,35 @@ class VerifyResult:
     timings_ms: dict[str, float]
 
 
+@dataclass
+class FrameAnalysis:
+    """One frame of a login sequence. has_face=False -> embedding/pose/box are None."""
+    index: int
+    has_face: bool
+    embedding: np.ndarray | None = None       # (512,) L2-normalised
+    yaw: float | None = None                  # degrees, + = user's left
+    pitch: float | None = None                # degrees, + = looking up
+    face_box: FaceBox | None = None
+    fake_probability: float | None = None     # only set on the frames the ViT was run on
+    warnings: list[str] = field(default_factory=list)
+
+
+@dataclass
+class SequenceAnalysis:
+    frames: list[FrameAnalysis]
+    fake_probability: float | None            # max P(fake) over `fake_frames`
+    fake_frames: list[int]                    # indices the ViT was run on (most frontal)
+    frame_motion: float | None                # see ml/liveness.frame_motion
+    timings_ms: dict[str, float] = field(default_factory=dict)
+
+
+def most_frontal(frames: list[FrameAnalysis], k: int) -> list[int]:
+    """Indices of the k frames with a face closest to frontal (smallest |(yaw, pitch)|)."""
+    cands = [f for f in frames if f.has_face and f.yaw is not None]
+    cands.sort(key=lambda f: (f.yaw ** 2 + (f.pitch or 0.0) ** 2, f.index))
+    return [f.index for f in cands[:k]]
+
+
 class Pipeline(Protocol):
     device: str
     verifier_name: str
@@ -47,6 +76,11 @@ class Pipeline(Protocol):
 
     def verify(self, image_bytes: bytes, template: np.ndarray) -> VerifyResult:
         """Full decision against an enrolled template. Never raises NoFaceError (returns NO_FACE)."""
+
+    def analyze_sequence(self, frames: list[bytes], n_fake: int = 3) -> SequenceAnalysis:
+        """Login: detect + embed + head pose on every frame, fake score on the n_fake most
+        frontal ones. Frames without a face are has_face=False (no exception). Raises
+        ValueError(f"frame {i}: ...") if a frame cannot be decoded."""
 
 
 def make_template(embeddings: list[np.ndarray]) -> np.ndarray:
