@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FaceGuard — Milestone 2: Functional Prototype</title>
+<style>
+  @page { size: Letter; margin: 0.8in 0.85in; }
+  body { font: 10.5pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d1f24; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; letter-spacing: -0.01em; }
+  .sub { color: #5b6170; margin: 0 0 14pt; text-align: left; }
+  h2 { font-size: 13pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid #d9dce3; }
+  h2 .pts { float: right; font-weight: 500; color: #5b6170; font-size: 10pt; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.5pt; }
+  th, td { border: 1px solid #d9dce3; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f2f4f7; font-weight: 600; }
+  code { font: 9pt Menlo, monospace; background: #f2f4f7; padding: 0 2pt; border-radius: 2pt; }
+  pre { font: 8.5pt/1.4 Menlo, monospace; background: #f6f7f9; border: 1px solid #e3e5ea; padding: 7pt 9pt; white-space: pre-wrap; margin: 4pt 0 10pt; }
+  figure { margin: 8pt 0 12pt; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #d9dce3; }
+  figcaption { font-size: 9pt; color: #5b6170; margin-top: 3pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .callout { page-break-inside: avoid; background: #f6f7f9; border-left: 3px solid #4a6cf7; padding: 6pt 10pt; margin: 6pt 0 10pt; }
+  .pb { page-break-before: always; }
+  .ft p { font-size: 10pt; line-height: 1.42; margin-bottom: 5pt; }
+  .ft table { font-size: 8.5pt; margin: 2pt 0 6pt; } .ft th, .ft td { padding: 2.5pt 5pt; }
+  .ft .callout { font-size: 9.5pt; padding: 4pt 9pt; margin: 4pt 0 0; } .ft .callout p { font-size: 9.5pt; margin-bottom: 3pt; }
+  ol.refs { padding-left: 16pt; font-size: 9.5pt; } ol.refs li { margin-bottom: 3pt; }
+  .todo { page-break-inside: avoid; background: #fff6d6; border: 1.5px dashed #d9a400; padding: 8pt 10pt; margin: 6pt 0 10pt; font-size: 9.5pt; }
+  .ok { color: #0a7d32; font-weight: 600; } .bad { color: #b42318; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>FaceGuard: Milestone 2, Functional Prototype</h1>
+<p class="sub">Cody Kandarian and Raleigh Tognela · Due December 6, 2026 · Repository: <code>github.com/codyk2/faceguard</code></p>
+
+<div class="callout" style="border-left-color:#1d1f24">
+<b>Submission summary</b>
+<ul style="margin:3pt 0 0;padding-left:16pt">
+  <li><b>GitHub repository (updated):</b> https://github.com/codyk2/faceguard (see the README section "Face login and liveness (Milestone 2)").</li>
+  <li><b>Demo:</b> the accompanying video shows enrollment, a successful login, and rejected photo and video attacks. Figure 1 shows the head-pose traces of a real login.</li>
+  <li><b>Models and citations:</b> SCRFD [2] and ArcFace [1] for detection and verification, a fine-tuned ViT-B/16 [3] for deepfake detection, InsightFace 1k3d68 [4] for head pose (Sections 2–3, References).</li>
+  <li><b>Participants:</b> the only people enrolled and tested are the two authors, using their own faces.</li>
+  <li><b>Remaining tasks:</b> Section 5.</li>
+</ul>
+</div>
+
+<p>Milestone 1 delivered single-photo verification (ArcFace) with a fine-tuned ViT deepfake screen. This milestone turns it into a <b>login</b>: the user claims an identity, follows a random head-movement challenge in front of the webcam, and is signed in only if every frame is the claimed person, the face is judged real, <b>and</b> the head movements match the challenge. Every login attempt is logged, which is how the photo and replay attacks below were measured.</p>
+
+<h2>1. Login with face verification and real scores</h2>
+<p>The new <b>Log in</b> page is the app's default view. The flow is:</p>
+<ol>
+  <li>The user picks who they are; the browser requests a challenge (<code>POST /api/login/challenge</code>). The server returns two random steps from <i>turn left</i>, <i>turn right</i>, <i>look up</i>, <i>look down</i> (at least one a left/right turn), a schedule (1.5 s looking straight, then 3.0 s per step), and a single-use challenge id that expires after 30 s.</li>
+  <li>The page shows the prompts over the live camera and captures a frame every 300 ms (about 26 frames).</li>
+  <li><code>POST /api/login</code> runs the models on every frame and decides, in this order: <code>NO_FACE</code> (fewer than half the frames contain a usable face) → <code>REJECT_FAKE</code> → <code>REJECT_MISMATCH</code> (the <i>worst</i> frame's cosine similarity is below T<sub>SIM</sub> = 0.35, so the person cannot change mid-challenge) → <code>REJECT_LIVENESS</code> → <code>ACCEPT</code>.</li>
+  <li>On ACCEPT the server issues a session token; the page shows "Welcome, <i>name</i>" and a Log out button (<code>GET /api/me</code>, <code>POST /api/logout</code>). Sessions are in memory, which is enough for a prototype but not production authentication.</li>
+</ol>
+<p>The result card shows the real scores for every attempt: mean and worst-frame similarity against T<sub>SIM</sub>, P(fake) against T<sub>FAKE</sub>, a checklist of the liveness steps with the peak angle reached, a chart of yaw and pitch over the frames, the best frame with its face box, and timings. Analysis of a 12-frame login takes about 2.0 s on an Apple M-series laptop (ArcFace and pose on CPU, ViT on MPS).</p>
+
+<figure><img src="figures/liveness_traces.png" alt="Head pose traces"><figcaption>Figure 1. Left: a real webcam login by Cody (challenge <i>look down, then turn left</i>). Each step crosses its threshold (dotted lines) inside its prompt window (shaded): ACCEPT with worst-frame similarity 0.515 and P(fake) 0.15. Right: the 15.7 s phone video of Cody turning his head, used for the replay attack in Section 4.2. The demo video shows enrollment, a successful login and rejected attacks in the app.</figcaption></figure>
+
+
+<h2>2. Deepfake detection in the login</h2>
+<p>The fine-tuned ViT-B/16 detector from Milestone 1 (ROC AUC 0.95 on held-out DeepFakeFace) now runs inside every login and enrollment. To keep a login fast it runs on the <b>three most frontal frames</b> of the sequence, and the login uses the <b>maximum</b> P(fake), so one suspicious frame is enough to reject. The threshold stays at the LFW-calibrated T<sub>FAKE</sub> = 0.90. On real webcam logins it gave P(fake) 0.15–0.34 (all below the threshold), and 0.09 at most on frames from Cody's phone video. In the attack simulations (Section 4) it produced real predictions on every attempt: mean P(fake) was 0.35–0.67 on re-photographed LFW faces, and it rejected 1–5 of every 20 replayed photos as fake on its own. Because LFW news photos already score close to the threshold, taking the maximum over three frames also raises the false-rejection risk for genuine users, which we will keep measuring as more people log in.</p>
+
+<h2>3. Liveness challenge (progress)</h2>
+<h3>How it works</h3>
+<p><b>Head pose.</b> The face detector already returns a box and five landmarks for every frame. For liveness we added InsightFace's 3D landmark model (<code>1k3d68</code>, part of the same <code>buffalo_l</code> pack) to estimate head pitch and yaw in degrees. We checked its sign convention on 399 LFW faces: estimated yaw follows the nose's offset from the eye midpoint (correlation 0.88), and flipping an image horizontally negates yaw (−0.998) while leaving pitch unchanged (0.996).</p>
+<p><b>Active check.</b> The user must start facing the camera (|yaw| &lt; 12° in one of the first three frames). Each step must then be reached in the issued order: yaw ≥ +20° for <i>turn left</i>, ≤ −20° for <i>turn right</i>, pitch ≥ +15° for <i>look up</i>, ≤ −15° for <i>look down</i>. Each step must also happen while its prompt is on screen (from 0.3 s before to 0.8 s after its 3.0 s window).</p>
+<p><b>Passive check.</b> The mean grey-level change between consecutive aligned face crops must be at least 1.5 (out of 255). This rejects a perfectly still photo or a frozen video frame.</p>
+<p>Because the steps are random, a recording made in advance contains the right moves in the right order only by chance: with 10 possible challenges, a recording with one fixed sequence of turns matches about 1 in 10.</p>
+
+<div class="callout"><b>Status.</b> Working end to end: pose estimation, the random challenge, the step checker, the timing windows and the static-frame check, with 42 new unit and API tests (81 backend tests in total, all passing). For usability the prompts were slowed from 1.8 s to 3 s per step after the first webcam trials. Not done yet: blink detection, a texture-based passive check for screens and paper, and three-step challenges.</div>
+
+<h2>4. Level 1 and Level 2 attacks: first results</h2>
+<p><b>Level 1</b> is a photo of the enrolled person (printed, or shown on a phone screen). <b>Level 2</b> is a replayed video of the enrolled person. We tested both in two ways: a reproducible simulation on LFW photos (<code>make attack-sim</code>), and physical attempts at the webcam, labelled in the app's test mode and summarised with <code>make attack-report</code>.</p>
+
+<h3>4.1 Simulated attacks (4 enrolled LFW identities, 20 random challenges each)</h3>
+<table>
+  <tr><th>Scenario</th><th>What it imitates</th><th>ACCEPT</th><th>REJECT_LIVENESS</th><th>REJECT_FAKE</th><th>Liveness passed</th></tr>
+  <tr><td>L1 static</td><td>Photo held perfectly still (12 identical frames)</td><td class="ok">0</td><td>19</td><td>1</td><td>0/20</td></tr>
+  <tr><td>L1 hand-held</td><td>Photo with ±3° wobble, ±3% scale, sensor noise</td><td class="ok">0</td><td>17</td><td>3</td><td>0/20</td></tr>
+  <tr><td>L1 tilt</td><td>Photo tilted up to ±30° to imitate the requested turn</td><td class="ok">0</td><td>17</td><td>3</td><td>0/20</td></tr>
+  <tr><td>L2 replay (synced)</td><td>Recording with a left then right turn, started exactly with the prompts</td><td class="ok">0</td><td>15</td><td>5</td><td>0/20</td></tr>
+  <tr><td>L2 replay (unsynced)</td><td>Same recording, started 0–2.4 s late</td><td class="ok">0</td><td>15</td><td>5</td><td>0/20</td></tr>
+</table>
+<p><b>Findings.</b></p>
+<ul>
+  <li><b>No Level 1 attack passed.</b> Tilting a flat photo cannot fake a head turn: tilting it 30° about its vertical axis moves the estimated yaw by only 4.7° (8.3° at 45°), far below the 20° threshold. A hand-held photo moves enough to pass the static check (frame change 8.8), so the head-turn challenge, not the motion check, is what stops it.</li>
+  <li><b>Level 2 replay is the weak point, as expected.</b> Each simulated recording contains only one ordering of moves (turn left, then turn right), so it can pass at most 1 of the 10 challenges; with the timing windows it passes that one only when playback starts 1.2 s or more after the prompts. None of the 40 random replays passed, but a better recording does much better (Section 4.2).</li>
+</ul>
+
+<h3>4.2 Physical attacks at the webcam</h3>
+<table>
+  <tr><th>Test</th><th>How</th><th>Attempts</th><th>Result</th></tr>
+  <tr><td>Genuine login</td><td>Cody, live at the laptop webcam, enrolled from webcam</td><td>4</td><td class="ok">4 ACCEPT</td></tr>
+  <tr><td>Impostor</td><td>Cody's face claiming to be George W Bush</td><td>2</td><td class="ok">2 REJECT_MISMATCH</td></tr>
+  <tr><td>L2 replay of a real video</td><td>Frames of Cody's 15.7 s head-turn phone video fed into the login at every start time (0.3 s steps) against all 10 challenges</td><td>280</td><td><span class="bad">30 ACCEPT</span> (10.7%); 170 REJECT_LIVENESS; 80 REJECT_MISMATCH</td></tr>
+  <tr><td>L1 photo on a phone screen, L2 video on a phone screen</td><td>Held up to the webcam</td><td colspan="2">Shown in the demo video</td></tr>
+</table>
+<p>Genuine logins passed with worst-frame similarity 0.48–0.57 and P(fake) at most 0.34; the impostor scored −0.08 at worst. The replay test feeds the recording's frames straight into the login, which is stronger than holding a phone up to the camera because there is no screen glare or moiré. It passed liveness <b>37 of 280 times (13.2%)</b>: only challenges whose moves occur in the video in the right order and at the right moments (for example <i>look up, then turn left</i>: 11 of 28 start times). It never passed a <i>look down</i> step, because the video only looks 10° down. When it did pass, 7 of the 37 were still rejected because the most extreme head turns (±80°) pushed the worst-frame similarity below 0.35, and the fake detector scored every frame as real (P(fake) ≤ 0.09).</p>
+<div class="callout"><b>Trade-off found.</b> The same video passed liveness 6.9% of the time with the original 1.8 s steps and 13.2% with the slower 3 s steps we adopted so users could keep up. Longer windows make the challenge easier for people and for recordings alike, which is why the next step is more, shorter steps plus a screen detector rather than longer windows.</div>
+
+
+<h2>5. Limitations and next steps</h2>
+<ul>
+  <li><b>Replay with luck or skill:</b> a real recording containing several head moves passed 13% of challenges (11% full accepts). Next: three-step challenges (24 orders) with tighter windows, and a passive screen detector (moiré patterns, screen edges, reflections) that also helps against phone-screen photos.</li>
+  <li><b>Deepfake video injection</b> (Level 3, a virtual camera feeding generated video) bypasses the physical camera entirely; it is out of scope for this milestone.</li>
+  <li><b>False rejections:</b> taking the maximum P(fake) over three frames at T<sub>FAKE</sub> = 0.90 did not reject any of the 4 genuine webcam logins (max 0.34), but more users and lighting conditions are needed.</li>
+  <li><b>Sessions and challenges are in memory</b> and are lost when the server restarts.</li>
+</ul>
+
+<h2>6. Labor division</h2>
+<p>Split 50/50, as in Milestone 1. The physical attack tests and the report were done together.</p>
+<table>
+  <tr><th style="width:18%">Member</th><th>Milestone 2 responsibilities</th><th style="width:9%">Share</th></tr>
+  <tr><td><b>Cody Kandarian</b></td><td>Head-pose estimation and sign calibration; liveness checker and timing windows; login API, sessions and attempt log; tests; attack simulation</td><td>50%</td></tr>
+  <tr><td><b>Raleigh Tognela</b></td><td>Login page with challenge prompts and webcam capture; result card with liveness chart; test mode and attempt table; deepfake check inside login; attack report</td><td>50%</td></tr>
+</table>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>J. Deng, J. Guo, N. Xue, S. Zafeiriou. ArcFace: Additive Angular Margin Loss for Deep Face Recognition. <i>CVPR</i>, 2019.</li>
+  <li>J. Guo, J. Deng, A. Lattas, S. Zafeiriou. Sample and Computation Redistribution for Efficient Face Detection. <i>ICLR</i>, 2022.</li>
+  <li>A. Dosovitskiy et al. An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale. <i>ICLR</i>, 2021.</li>
+  <li>InsightFace: 2D and 3D Face Analysis Project (buffalo_l model pack, incl. 1k3d68 landmarks). https://github.com/deepinsight/insightface (accessed Dec 6, 2026).</li>
+  <li>G. B. Huang, M. Ramesh, T. Berg, E. Learned-Miller. Labeled Faces in the Wild. UMass Amherst Tech. Rep. 07-49, 2007.</li>
+  <li>H. Song, S. Huang, Y. Dong, W.-W. Tu. Robustness and Generalizability of Deepfake Detection: A Study with Diffusion Models. arXiv:2309.02218, 2023.</li>
+  <li>ISO/IEC 30107-1:2023. Biometric presentation attack detection, Part 1: Framework.</li>
+</ol>
+
+</body>
+</html>

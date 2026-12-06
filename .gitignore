@@ -13,3 +13,4 @@ report/*.pdf
 .gstack/
 !report/milestone2.pdf
 !report/demo_script.pdf
+!report/milestone2_full.pdf

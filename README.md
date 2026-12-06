@@ -85,7 +85,7 @@ The **Log in** tab (the default view) runs a challenge-response login:
 
 **Liveness rules** (`backend/app/ml/liveness.py`): start facing the camera (|yaw| < 12°), then reach each step in order (yaw ±20°, pitch ±15°) while its prompt is on screen (−0.3 s / +0.8 s margin); near-identical frames are rejected as a static photo. Head-pose signs were checked on 399 LFW faces (yaw tracks the nose offset, r = 0.88; a horizontal flip negates yaw, r = −0.998).
 
-**Attack testing:** every login is logged to the `attempts` table with its scores and frames (`data/attempts/`, not in git). *Test mode* on the Log in page labels attempts (genuine, L1 photo, L2 replay) for `make attack-report`. `make attack-sim` replays LFW photos as static, hand-held and tilted photos (Level 1) and as head-turn recordings (Level 2). Results are in `report/milestone2.pdf`.
+**Attack testing:** every login is logged to the `attempts` table with its scores and frames (`data/attempts/`, not in git). *Test mode* on the Log in page labels attempts (genuine, L1 photo, L2 replay) for `make attack-report`. `make attack-sim` replays LFW photos as static, hand-held and tilted photos (Level 1) and as head-turn recordings (Level 2). Results: `report/milestone2.pdf` (one page) and `report/milestone2_full.pdf` (full detail).
 
 ## Dependency notes
 
