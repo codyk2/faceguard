@@ -1,11 +1,12 @@
 # FaceGuard
 
-Face verification with deepfake screening. A person claims an enrolled identity and submits a face photo; the system accepts only if the photo is judged **real** and **matches** the enrolled identity.
+Face login with deepfake screening and a liveness challenge. A person claims an enrolled identity and follows random on-screen head movements in front of the webcam; the system signs them in only if every frame **matches** the enrolled identity, the face is judged **real**, and the head movements match the challenge (**live**).
 
 | Component | Model |
 |---|---|
 | Face detection + alignment | SCRFD-10GF (InsightFace `buffalo_l`) |
 | Verification | ArcFace ResNet50, 512-d embeddings, cosine similarity (InsightFace `buffalo_l`) |
+| Liveness (head pose) | InsightFace `1k3d68` 3D landmarks → yaw/pitch per frame (InsightFace `buffalo_l`) |
 | Fake detection | ViT-B/16 fine-tuned on DeepFakeFace from [`prithivMLmods/Deep-Fake-Detector-v2-Model`](https://huggingface.co/prithivMLmods/Deep-Fake-Detector-v2-Model) (see [Fine-tuned detector](#fine-tuned-detector); without it the app falls back to the base model) |
 | Backend | FastAPI, SQLite |
 | Frontend | React + TypeScript + Vite |
@@ -33,6 +34,8 @@ make dev              # backend :8000 + frontend :5173
 make seed             # (backend running) enroll 10 LFW celebrities
 make test             # fast tests; `make test-models` runs real-model tests
 make evaluate         # FAR/FRR/ROC on LFW pairs, detector metrics on the fake set
+make attack-sim       # simulated L1 photo / L2 replay attacks against the login (writes report/attack_sim.*)
+make attack-report    # summarise logged login attempts by attack label (writes report/attack_results.*)
 ```
 
 Open http://localhost:5173. Frontend without a backend: `cd frontend && npm run dev:mock`.
@@ -69,6 +72,18 @@ make train-detector   # download training pairs, crop faces, train 4 epochs, eva
 End to end through the live API (T_SIM 0.35, T_FAKE 0.90): genuine users 95% ACCEPT, impostors 100% rejected, and DeepFakeFace fakes 47% REJECT_FAKE, 35% REJECT_MISMATCH, 18% NO_FACE. All 40 seed enrollment photos are accepted (22 of 40 with the base detector).
 
 **Limits:** results are in-domain (same generators as training). Deepfakes *of an enrolled person* weren't tested. Choosing `FACEGUARD_T_FAKE=0.87` catches 63% of fakes at about 10% false positives on LFW.
+
+## Face login and liveness
+
+The **Log in** tab (the default view) runs a challenge-response login:
+
+1. `POST /api/login/challenge` returns two random steps from *turn left*, *turn right*, *look up*, *look down* (at least one left/right turn), a schedule (1.5 s looking straight, then 3 s per step) and a single-use challenge id that expires after 30 s.
+2. The page shows the prompts over the live camera and captures a frame every 300 ms.
+3. `POST /api/login` runs detection, ArcFace and head pose on every frame and the ViT on the 3 most frontal frames, then decides: `NO_FACE` → `REJECT_FAKE` (max P(fake) ≥ 0.90) → `REJECT_MISMATCH` (worst-frame cosine < 0.35) → `REJECT_LIVENESS` → `ACCEPT`.
+4. On ACCEPT the server issues a session token (`GET /api/me`, `POST /api/logout`). Sessions and challenges live in memory.
+
+**Liveness rules** (`backend/app/ml/liveness.py`): start facing the camera (|yaw| < 12°), then reach each step in order (yaw ±20°, pitch ±15°) while its prompt is on screen (−0.3 s / +0.8 s margin); near-identical frames are rejected as a static photo. Head-pose signs were checked on 399 LFW faces (yaw tracks the nose offset, r = 0.88; a horizontal flip negates yaw, r = −0.998).
+
 
 ## Dependency notes
 
