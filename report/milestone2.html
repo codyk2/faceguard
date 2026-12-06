@@ -4,52 +4,39 @@
 <meta charset="utf-8">
 <title>FaceGuard — Milestone 2: Functional Prototype</title>
 <style>
-  @page { size: Letter; margin: 0.55in 0.65in; }
-  body { font: 9.6pt/1.38 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d1f24; margin: 0; }
-  h1 { font-size: 16pt; margin: 0 0 1pt; }
-  .sub { color: #5b6170; margin: 0 0 7pt; }
-  h2 { font-size: 10.8pt; margin: 9pt 0 3pt; padding-bottom: 2pt; border-bottom: 1.2px solid #d9dce3; }
-  p { margin: 0 0 4pt; }
-  ul { margin: 0 0 4pt; padding-left: 14pt; } li { margin-bottom: 1.5pt; }
-  table { border-collapse: collapse; width: 100%; margin: 2pt 0 4pt; font-size: 9pt; }
-  th, td { border: 1px solid #d9dce3; padding: 2.5pt 5pt; text-align: left; vertical-align: top; }
-  th { background: #f2f4f7; }
-  code { font: 8.5pt Menlo, monospace; }
-  .refs { font-size: 8.3pt; color: #3a3f4a; }
+  @page { size: Letter; margin: 0.8in 0.9in; }
+  body { font: 11pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1d1f24; margin: 0; }
+  h1 { font-size: 18pt; margin: 0 0 2pt; }
+  .sub { color: #5b6170; margin: 0 0 14pt; }
+  h2 { font-size: 12pt; margin: 14pt 0 4pt; padding-bottom: 2pt; border-bottom: 1.2px solid #d9dce3; }
+  ul { margin: 0; padding-left: 16pt; } li { margin-bottom: 3pt; }
 </style>
 </head>
 <body>
 <h1>FaceGuard: Milestone 2, Functional Prototype</h1>
-<p class="sub">Cody Kandarian and Raleigh Tognela · December 6, 2026 · <b>github.com/codyk2/faceguard</b> · Demo video attached</p>
+<p class="sub">Cody Kandarian and Raleigh Tognela · December 6, 2026<br>GitHub: <b>github.com/codyk2/faceguard</b> · Demo video attached</p>
 
-<h2>1. Face login with real scores</h2>
-<p>The user picks who they are and follows two <b>random head-movement prompts</b> (turn left/right, look up/down; 3 s each) in front of the webcam. Every frame (~26) is checked; the decision order is NO_FACE → REJECT_FAKE (P(fake) ≥ 0.90) → REJECT_MISMATCH (<i>worst-frame</i> cosine &lt; 0.35) → REJECT_LIVENESS → ACCEPT, which signs the user in. The result card shows similarity, P(fake), each liveness step and a head-angle chart. <b>Real webcam results:</b> genuine logins <b>4/4 ACCEPT</b> (worst-frame similarity 0.48–0.57); Cody claiming another identity <b>2/2 REJECT_MISMATCH</b> (similarity −0.08). One login takes about 2 s to analyse.</p>
-
-<h2>2. Deepfake detection, integrated</h2>
-<p>A ViT-B/16 classifier, fine-tuned by us on DeepFakeFace (ROC AUC 0.55 → 0.95), runs on the 3 most frontal frames of every login and enrollment and takes the maximum P(fake). It scored real webcam logins 0.15–0.34 and correctly passes real faces; it alone rejected 1–5 of every 20 simulated photo replays.</p>
-
-<h2>3. Liveness challenge (progress)</h2>
-<p>InsightFace's 3D landmark model gives head yaw and pitch per frame (sign checked on 399 LFW faces, r = 0.88). The user must start facing the camera, then reach each step <b>in order</b> (±20° yaw, ±15° pitch) <b>while its prompt is shown</b>; perfectly still frames are rejected. 81 automated tests pass. Not yet done: blink detection and a screen/print texture detector.</p>
-
-<h2>4. Level 1 and 2 attacks: primary results</h2>
-<table>
-  <tr><th>Attack</th><th>Test</th><th>Got in</th></tr>
-  <tr><td>L1 photo (simulated)</td><td>LFW photos held still, hand-held, and tilted up to ±30° to fake a turn; 60 tries</td><td><b>0 / 60</b></td></tr>
-  <tr><td>L1 photo on a phone</td><td>Cody's selfie held to the webcam</td><td>Rejected (demo video)</td></tr>
-  <tr><td>L2 replay (simulated)</td><td>Recordings of LFW head turns, random challenges and start delays; 40 tries</td><td><b>0 / 40</b></td></tr>
-  <tr><td>L2 replay of a real video</td><td>Cody's 15.7 s head-turn phone video fed into the login at every start time × all 10 challenges; 280 tries</td><td><b>30 / 280 (10.7%)</b></td></tr>
-</table>
-<p><b>Takeaways:</b> a flat photo cannot fake a head turn (tilting it 30° moves the estimated yaw only ~5°). A real video is the weak point: it passes when its moves happen to match the random order and timing. Slowing prompts from 1.8 s to 3 s for usability raised the video's liveness pass rate from 6.9% to 13.2%.</p>
-
-<h2>5. Remaining tasks</h2>
+<h2>Progress</h2>
 <ul>
-  <li>Close the replay gap: 3-step challenges with shorter steps, plus a detector for phone/monitor screens.</li>
-  <li>Add blink detection as a second liveness signal; measure false rejections on more users and lighting.</li>
-  <li>Test Level 3 attacks (deepfake video through a virtual camera) and write the final report.</li>
+  <li><b>Login with face verification:</b> working, with real similarity and fake scores shown on screen. Genuine logins 4/4 accepted; impostor 2/2 rejected.</li>
+  <li><b>Deepfake detection:</b> integrated into every login and enrollment, producing real predictions.</li>
+  <li><b>Liveness challenge:</b> random head-turn prompts checked with head-pose estimation; still photos and wrong movements are rejected.</li>
+  <li><b>Attacks tested:</b> Level 1 (photo) 0/60 got in; Level 2 (replayed video) 30/280 got in (10.7%).</li>
 </ul>
 
-<h2>Models and citations</h2>
-<p class="refs">SCRFD face detector (Guo et al., ICLR 2022) · ArcFace ResNet-50 verification (Deng et al., CVPR 2019) · ViT-B/16 (Dosovitskiy et al., ICLR 2021), from prithivMLmods/Deep-Fake-Detector-v2-Model (Hugging Face), fine-tuned on DeepFakeFace (Song et al., arXiv:2309.02218, 2023) · InsightFace buffalo_l incl. 1k3d68 head pose (github.com/deepinsight/insightface) · LFW (Huang et al., 2007).<br>
-<b>Labor (50/50):</b> Cody: head pose, liveness, login API, tests, attack simulation. Raleigh: login UI and camera flow, liveness chart, deepfake check in login, attack report. Only the two authors' faces were enrolled.</p>
+<h2>Models</h2>
+<ul>
+  <li>Face detection: SCRFD (Guo et al., ICLR 2022)</li>
+  <li>Verification: ArcFace ResNet-50 (Deng et al., CVPR 2019)</li>
+  <li>Deepfake detection: ViT-B/16 (Dosovitskiy et al., ICLR 2021), Deep-Fake-Detector-v2 (Hugging Face), fine-tuned on DeepFakeFace (Song et al., 2023)</li>
+  <li>Liveness head pose: InsightFace 1k3d68 (InsightFace buffalo_l)</li>
+</ul>
+
+<h2>Remaining tasks</h2>
+<ul>
+  <li>Strengthen liveness against video replay (longer challenges, screen detection, blink detection).</li>
+  <li>Test Level 3 deepfake video attacks.</li>
+  <li>Final evaluation and report.</li>
+</ul>
 </body>
 </html>
