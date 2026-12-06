@@ -48,7 +48,7 @@ Thresholds are set in `backend/app/config.py` or with env vars `FACEGUARD_T_SIM`
 - **LFW** — Huang et al., 2007. Real celebrity faces for enrollment and verification. Downloaded from scikit-learn's figshare mirror, SHA-256 verified.
 - **DeepFakeFace (DFF)** — Song et al., arXiv:2309.02218, 2023. [OpenRL/DeepFakeFace](https://huggingface.co/datasets/OpenRL/DeepFakeFace). 300 real (IMDB-WIKI) and 300 fake (100 SD inpainting, 100 InsightFace face swap, 100 SD v1.5 text-to-image), seed 1234. See `data/fakes/SOURCE.md` after download.
 
-Milestone 1 used only public datasets. From Milestone 2, both group members enrolled and tested with their own faces under signed consent forms (`report/consent_forms.pdf`, signed copies are not in git); their webcam images stay in `data/`, which is gitignored.
+Milestone 1 used only public datasets. From Milestone 2, the two group members enrolled and tested with their own faces; their webcam images stay in `data/`, which is gitignored.
 
 ## Fine-tuned detector
 

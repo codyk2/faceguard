@@ -76,5 +76,4 @@
 - [ ] GitHub link: https://github.com/codyk2/faceguard
 - [ ] Demo video (this script), or screenshots of enrollment, a successful login and a rejected fake
 - [ ] Models and citations: ArcFace (Deng et al., CVPR 2019), SCRFD (Guo et al., ICLR 2022), ViT (Dosovitskiy et al., ICLR 2021), Deep-Fake-Detector-v2 (Hugging Face), InsightFace buffalo_l incl. 1k3d68, DeepFakeFace (Song et al., 2023). Already in `report/milestone2.pdf`.
-- [ ] Signed consent forms: Cody and Raleigh
 - [ ] Brief update on remaining tasks (Part 2, step 8, or section 5 of the report)

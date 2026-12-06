@@ -36,6 +36,17 @@
 <h1>FaceGuard: Milestone 2, Functional Prototype</h1>
 <p class="sub">Cody Kandarian and Raleigh Tognela · Due December 6, 2026 · Repository: <code>github.com/codyk2/faceguard</code></p>
 
+<div class="callout" style="border-left-color:#1d1f24">
+<b>Submission summary</b>
+<ul style="margin:3pt 0 0;padding-left:16pt">
+  <li><b>GitHub repository (updated):</b> https://github.com/codyk2/faceguard (see the README section "Face login and liveness (Milestone 2)").</li>
+  <li><b>Demo:</b> the accompanying video shows enrollment, a successful login, and rejected photo and video attacks. Figure 1 shows the head-pose traces of a real login.</li>
+  <li><b>Models and citations:</b> SCRFD [2] and ArcFace [1] for detection and verification, a fine-tuned ViT-B/16 [3] for deepfake detection, InsightFace 1k3d68 [4] for head pose (Sections 2–3, References).</li>
+  <li><b>Participants:</b> the only people enrolled and tested are the two authors, using their own faces.</li>
+  <li><b>Remaining tasks:</b> Section 5.</li>
+</ul>
+</div>
+
 <p>Milestone 1 delivered single-photo verification (ArcFace) with a fine-tuned ViT deepfake screen. This milestone turns it into a <b>login</b>: the user claims an identity, follows a random head-movement challenge in front of the webcam, and is signed in only if every frame is the claimed person, the face is judged real, <b>and</b> the head movements match the challenge. Every login attempt is logged, which is how the photo and replay attacks below were measured.</p>
 
 <h2>1. Login with face verification and real scores</h2>
