@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import type { HealthResponse } from "./api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { UNREACHABLE_MESSAGE, type HealthResponse } from "./api";
+import MockPanel from "./components/MockPanel";
 import { client, IS_MOCK } from "./client";
 import { useSession } from "./lib/session";
 import { useIdentities } from "./lib/useIdentities";
@@ -23,8 +24,9 @@ function viewFromHash(): View {
 
 type Health = { state: "checking" } | { state: "online"; data: HealthResponse } | { state: "offline"; error: string };
 
-function useHealth(intervalMs = 10000): Health {
+function useHealth(intervalMs = 10000): { health: Health; recheck: () => void } {
   const [health, setHealth] = useState<Health>({ state: "checking" });
+  const [nonce, setNonce] = useState(0);
   useEffect(() => {
     let alive = true;
     const check = () =>
@@ -38,8 +40,12 @@ function useHealth(intervalMs = 10000): Health {
       alive = false;
       window.clearInterval(t);
     };
-  }, [intervalMs]);
-  return health;
+  }, [intervalMs, nonce]);
+  const recheck = useCallback(() => {
+    setHealth({ state: "checking" });
+    setNonce((n) => n + 1);
+  }, []);
+  return { health, recheck };
 }
 
 function HealthIndicator({ health }: { health: Health }) {
@@ -68,7 +74,7 @@ function HealthIndicator({ health }: { health: Health }) {
 
 export default function App() {
   const [view, setView] = useState<View>(viewFromHash);
-  const health = useHealth();
+  const { health, recheck } = useHealth();
   const identities = useIdentities();
   const session = useSession();
   const { reload: reloadIdentities } = identities;
@@ -138,9 +144,24 @@ export default function App() {
       </header>
 
       {health.state === "offline" && (
-        <div className="banner" role="status">
-          Cannot reach the backend at <code>/api</code>. Start it on port 8000, or run the UI with{" "}
-          <code>VITE_MOCK=1</code> to use mock data.
+        <div className="banner" role="alert" data-testid="offline-banner">
+          <span>
+            <strong>{UNREACHABLE_MESSAGE}</strong>{" "}
+            <span className="muted">
+              Start it with <code>make backend</code>, or run the UI with
+              <code>npm run dev:mock</code>.
+            </span>
+          </span>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => {
+              recheck();
+              void reloadIdentities();
+            }}
+          >
+            Retry
+          </button>
         </div>
       )}
 
@@ -150,6 +171,7 @@ export default function App() {
         {view === "verify" && <Verify identities={identities} onGoEnroll={() => go("enroll")} />}
         {view === "identities" && <Identities identities={identities} onGoEnroll={() => go("enroll")} />}
       </main>
+      {IS_MOCK && <MockPanel />}
     </div>
   );
 }

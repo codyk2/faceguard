@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { EnrollResponse } from "../api";
 import { client } from "../client";
+import ErrorAlert from "../components/ErrorAlert";
 import ImageInput from "../components/ImageInput";
 import { releaseImageItems, type ImageItem } from "../lib/images";
 
@@ -14,7 +15,7 @@ export default function Enroll({ onEnrolled }: Props) {
   const [name, setName] = useState("");
   const [images, setImages] = useState<ImageItem[]>([]);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
   const [result, setResult] = useState<{ res: EnrollResponse; images: ImageItem[] } | null>(null);
 
   const count = images.length;
@@ -28,8 +29,13 @@ export default function Enroll({ onEnrolled }: Props) {
           : `${count} selected. Good.`;
   const nudgeTone = count === 0 ? "" : count >= 3 && count <= 5 ? "ok" : "warn";
 
-  const submit = async (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
+    void run();
+  };
+
+  const run = async () => {
+    if (busy) return;
     if (!name.trim() || count === 0) return;
     setBusy(true);
     setError(null);
@@ -41,7 +47,7 @@ export default function Enroll({ onEnrolled }: Props) {
       setName("");
       onEnrolled();
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      setError(err);
     } finally {
       setBusy(false);
     }
@@ -76,10 +82,8 @@ export default function Enroll({ onEnrolled }: Props) {
           <div className={`hint ${nudgeTone}`}>{nudge}</div>
         </div>
 
-        {error && (
-          <div className="alert alert-error" role="alert">
-            <strong>Enrollment failed.</strong> {error}
-          </div>
+        {error !== null && (
+          <ErrorAlert title="Enrollment failed." error={error} onRetry={() => void run()} disabled={busy || !name.trim() || count === 0} />
         )}
 
         <div className="actions">
@@ -115,6 +119,14 @@ function EnrollResult({ res, images }: { res: EnrollResponse; images: ImageItem[
           </div>
         </div>
       </div>
+      {res.rejected.length > 0 && (
+        <div className="alert alert-warn" role="status">
+          <strong>
+            {res.rejected.length} photo{res.rejected.length === 1 ? " was" : "s were"} not used.
+          </strong>{" "}
+          {res.rejected.map((r) => `Photo ${r.index + 1}: ${r.reason}`).join("; ")}.
+        </div>
+      )}
       <ul className="enroll-list">
         {images.map((img, i) => {
           const reason = rejected.get(i);

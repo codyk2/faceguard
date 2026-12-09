@@ -1,6 +1,6 @@
 import type { Decision, VerifyResponse } from "../api";
 import { formatPercent } from "../lib/images";
-import { DecisionIcon, ProbeImage, ScoreBar, Timings, type Tone } from "./ResultParts";
+import { DecisionIcon, OutcomeBadge, ProbeImage, ScoreBar, Timings, type Tone } from "./ResultParts";
 
 interface Props {
   result: VerifyResponse;
@@ -11,8 +11,8 @@ interface Props {
 const DECISIONS: Record<Decision, { title: string; detail: string; tone: Tone }> = {
   ACCEPT: { title: "Accepted", detail: "Real face that matches the claimed identity.", tone: "ok" },
   REJECT_FAKE: { title: "Rejected: suspected fake", detail: "The deepfake screen flagged this image.", tone: "bad" },
-  REJECT_MISMATCH: { title: "Rejected: identity mismatch", detail: "The face does not match the enrolled template.", tone: "warn" },
-  NO_FACE: { title: "No face detected", detail: "No usable face was found in the image.", tone: "neutral" },
+  REJECT_MISMATCH: { title: "Rejected: identity mismatch", detail: "The face does not match the enrolled template.", tone: "bad" },
+  NO_FACE: { title: "No face detected", detail: "No usable face was found in the image. Try a clearer, front-facing photo.", tone: "warn" },
   // Only produced by the login flow; listed so the map stays exhaustive over Decision.
   REJECT_LIVENESS: { title: "Rejected: liveness check failed", detail: "The head-movement challenge was not completed.", tone: "bad" },
 };
@@ -26,6 +26,7 @@ export default function ResultCard({ result, imageUrl, identityName }: Props) {
       <div className={`decision decision-${d.tone}`}>
         <DecisionIcon tone={d.tone} />
         <div>
+          <OutcomeBadge decision={result.decision} />
           <div className="decision-code">{result.decision}</div>
           <div className="decision-title">{d.title}</div>
           <div className="decision-detail">

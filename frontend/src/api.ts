@@ -48,46 +48,110 @@ export interface AttemptRecord {
 
 const BASE = "/api";
 
+/** Shown whenever the backend cannot be reached at all. */
+export const UNREACHABLE_MESSAGE = "Can't reach the FaceGuard server (is the backend running on :8000?)";
+
+/**
+ * Every failed call rejects with an ApiError.
+ *  - kind "network": the request never got a usable answer (fetch threw, or the Vite dev proxy
+ *    answered 5xx with no JSON body because nothing is listening on :8000).
+ *  - kind "http": the backend answered with an error status; `message` is its `detail` verbatim
+ *    (a string, or `detail.message` when detail is an object).
+ */
+export class ApiError extends Error {
+  readonly kind: "network" | "http";
+  readonly status: number | null;
+  /** Set on backend 500s ({"detail": "internal error", "request_id": ...}). */
+  readonly requestId: string | null;
+  /** Per-image reasons when an enrollment was rejected outright. */
+  readonly rejected: RejectedImage[];
+
+  constructor(
+    message: string,
+    opts: { kind: "network" | "http"; status?: number | null; requestId?: string | null; rejected?: RejectedImage[] },
+  ) {
+    super(message);
+    this.name = "ApiError";
+    this.kind = opts.kind;
+    this.status = opts.status ?? null;
+    this.requestId = opts.requestId ?? null;
+    this.rejected = opts.rejected ?? [];
+  }
+}
+
+function detailMessage(detail: unknown): string | null {
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) {
+    // FastAPI 422 validation errors: [{loc, msg, type}, ...]
+    const msgs = detail
+      .map((d) => (d && typeof d === "object" && "msg" in d ? String((d as { msg: unknown }).msg) : null))
+      .filter((m): m is string => !!m);
+    return msgs.length ? msgs.join("; ") : JSON.stringify(detail);
+  }
+  if (detail && typeof detail === "object") {
+    const m = (detail as { message?: unknown }).message;
+    return typeof m === "string" ? m : JSON.stringify(detail);
+  }
+  return null;
+}
+
 async function handle<T>(res: Response): Promise<T> {
   if (!res.ok) {
-    let detail = res.statusText;
-    try { detail = (await res.json()).detail ?? detail; } catch { /* not json */ }
-    if (typeof detail === "string") throw new Error(detail);
-    const d = detail as { message?: string; rejected?: RejectedImage[] };
-    if (d && d.message) {
-      const reasons = (d.rejected ?? []).map(r => `image ${r.index + 1}: ${r.reason}`).join("; ");
-      throw new Error(reasons ? `${d.message} (${reasons})` : d.message);
+    let body: unknown = null;
+    try {
+      body = await res.json();
+    } catch {
+      /* not json */
     }
-    throw new Error(JSON.stringify(detail));
+    const b = (body && typeof body === "object" ? body : {}) as { detail?: unknown; request_id?: unknown };
+    const hasDetail = b.detail !== undefined;
+    // The Vite proxy answers 500/502/503/504 with an empty body when the backend is down.
+    if (!hasDetail && res.status >= 500) {
+      throw new ApiError(UNREACHABLE_MESSAGE, { kind: "network", status: res.status });
+    }
+    const d = b.detail as { rejected?: RejectedImage[] } | undefined;
+    throw new ApiError(detailMessage(b.detail) ?? (res.statusText || `HTTP ${res.status}`), {
+      kind: "http",
+      status: res.status,
+      requestId: typeof b.request_id === "string" || typeof b.request_id === "number" ? String(b.request_id) : null,
+      rejected: d && typeof d === "object" && Array.isArray(d.rejected) ? d.rejected : [],
+    });
   }
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
+/** fetch() that turns "could not connect" into an ApiError instead of a bare TypeError. */
+function request(url: string, init?: RequestInit): Promise<Response> {
+  return fetch(url, init).catch(() => {
+    throw new ApiError(UNREACHABLE_MESSAGE, { kind: "network" });
+  });
+}
+
 export const api = {
-  health: () => fetch(`${BASE}/health`).then(handle<HealthResponse>),
-  identities: () => fetch(`${BASE}/identities`).then(handle<Identity[]>),
-  deleteIdentity: (id: number) => fetch(`${BASE}/identities/${id}`, { method: "DELETE" }).then(handle<void>),
+  health: () => request(`${BASE}/health`).then(handle<HealthResponse>),
+  identities: () => request(`${BASE}/identities`).then(handle<Identity[]>),
+  deleteIdentity: (id: number) => request(`${BASE}/identities/${id}`, { method: "DELETE" }).then(handle<void>),
   enroll: (name: string, files: Blob[]) => {
     const fd = new FormData();
     fd.append("name", name);
     files.forEach((f, i) => fd.append("files", f, (f as File).name ?? `img${i}.jpg`));
-    return fetch(`${BASE}/enroll`, { method: "POST", body: fd }).then(handle<EnrollResponse>);
+    return request(`${BASE}/enroll`, { method: "POST", body: fd }).then(handle<EnrollResponse>);
   },
   verify: (identityId: number, file: Blob) => {
     const fd = new FormData();
     fd.append("identity_id", String(identityId));
     fd.append("file", file, (file as File).name ?? "probe.jpg");
-    return fetch(`${BASE}/verify`, { method: "POST", body: fd }).then(handle<VerifyResponse>);
+    return request(`${BASE}/verify`, { method: "POST", body: fd }).then(handle<VerifyResponse>);
   },
   detect: (file: Blob) => {
     const fd = new FormData();
     fd.append("file", file, (file as File).name ?? "probe.jpg");
-    return fetch(`${BASE}/detect`, { method: "POST", body: fd }).then(handle<DetectResponse>);
+    return request(`${BASE}/detect`, { method: "POST", body: fd }).then(handle<DetectResponse>);
   },
   loginChallenge: (identityId: number) => {
     const fd = new FormData();
     fd.append("identity_id", String(identityId));
-    return fetch(`${BASE}/login/challenge`, { method: "POST", body: fd }).then(handle<ChallengeResponse>);
+    return request(`${BASE}/login/challenge`, { method: "POST", body: fd }).then(handle<ChallengeResponse>);
   },
   login: (challengeId: string, identityId: number, frames: Blob[], timestampsMs: number[], attackLabel: AttackLabel = "unlabeled") => {
     const fd = new FormData();
@@ -96,9 +160,9 @@ export const api = {
     frames.forEach((f, i) => fd.append("frames", f, `frame${String(i).padStart(2, "0")}.jpg`));
     fd.append("timestamps_ms", JSON.stringify(timestampsMs));
     fd.append("attack_label", attackLabel);
-    return fetch(`${BASE}/login`, { method: "POST", body: fd }).then(handle<LoginResponse>);
+    return request(`${BASE}/login`, { method: "POST", body: fd }).then(handle<LoginResponse>);
   },
-  me: (token: string) => fetch(`${BASE}/me`, { headers: { Authorization: `Bearer ${token}` } }).then(handle<SessionInfo>),
-  logout: (token: string) => fetch(`${BASE}/logout`, { method: "POST", headers: { Authorization: `Bearer ${token}` } }).then(handle<void>),
-  attempts: (limit = 50) => fetch(`${BASE}/attempts?limit=${limit}`).then(handle<AttemptRecord[]>),
+  me: (token: string) => request(`${BASE}/me`, { headers: { Authorization: `Bearer ${token}` } }).then(handle<SessionInfo>),
+  logout: (token: string) => request(`${BASE}/logout`, { method: "POST", headers: { Authorization: `Bearer ${token}` } }).then(handle<void>),
+  attempts: (limit = 50) => request(`${BASE}/attempts?limit=${limit}`).then(handle<AttemptRecord[]>),
 };
