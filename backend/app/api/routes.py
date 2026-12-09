@@ -1,10 +1,11 @@
 """HTTP endpoints (DESIGN.md section 4). Depends only on schemas, interfaces, store, config."""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 
 from app.api.deps import get_pipeline, get_store
+from app.api.uploads import clean_name, read_image_upload
 from app.config import settings
 from app.ml.interfaces import NoFaceError, Pipeline
 from app.schemas import (
@@ -25,11 +26,27 @@ def _thresholds() -> Thresholds:
     return Thresholds(t_sim=settings.t_sim, t_fake=settings.t_fake)
 
 
-@router.get("/health", response_model=HealthResponse)
-def health(pipeline: Pipeline = Depends(get_pipeline)) -> HealthResponse:
-    return HealthResponse(
+class HealthStatus(HealthResponse):
+    """status is "ok", or "degraded" with `reason` when the models failed to load."""
+
+    reason: str | None = None
+
+
+@router.get("/health", response_model=HealthStatus)
+def health(request: Request) -> HealthStatus:
+    pipeline = getattr(request.app.state, "pipeline", None)
+    if pipeline is None:
+        return HealthStatus(
+            status="degraded",
+            models_loaded=False,
+            device="unavailable",
+            verifier="unavailable",
+            detector="unavailable",
+            reason=getattr(request.app.state, "pipeline_error", None) or "models not loaded",
+        )
+    return HealthStatus(
         status="ok",
-        models_loaded=pipeline is not None,
+        models_loaded=True,
         device=getattr(pipeline, "device", "unknown"),
         verifier=getattr(pipeline, "verifier_name", "unknown"),
         detector=getattr(pipeline, "detector_name", "unknown"),
@@ -43,9 +60,7 @@ async def enroll(
     pipeline: Pipeline = Depends(get_pipeline),
     store: Store = Depends(get_store),
 ) -> EnrollResponse:
-    name = name.strip()
-    if not name:
-        raise HTTPException(400, "name must not be empty")
+    name = clean_name(name)
     files = files or []
     lo, hi = settings.enroll_min_images, settings.enroll_max_images
     if not lo <= len(files) <= hi:
@@ -53,10 +68,12 @@ async def enroll(
     if await run_in_threadpool(store.name_exists, name):
         raise HTTPException(409, f"identity '{name}' already exists")
 
+    # Validate every upload before running any model (413 / 415 / 400 for the whole request).
+    blobs = [await read_image_upload(f, f"image {i}") for i, f in enumerate(files)]
+
     embeddings = []
     rejected: list[RejectedImage] = []
-    for i, f in enumerate(files):
-        data = await f.read()
+    for i, data in enumerate(blobs):
         try:
             a = await run_in_threadpool(pipeline.analyze, data)
         except NoFaceError:
@@ -115,7 +132,7 @@ async def verify(
     template = await run_in_threadpool(store.get_template, identity_id)
     if template is None:
         raise HTTPException(404, "identity not found")
-    data = await file.read()
+    data = await read_image_upload(file)
     try:
         r = await run_in_threadpool(pipeline.verify, data, template)
     except ValueError:
@@ -136,7 +153,7 @@ async def detect(
     file: UploadFile = File(...),
     pipeline: Pipeline = Depends(get_pipeline),
 ) -> DetectResponse:
-    data = await file.read()
+    data = await read_image_upload(file)
     try:
         a = await run_in_threadpool(pipeline.analyze, data)
     except NoFaceError:
