@@ -2,7 +2,7 @@ import type { ChallengeResponse, Decision, LoginResponse } from "../api";
 import { formatPercent } from "../lib/images";
 import { STEP_PROMPT, stepAxis } from "../lib/liveness";
 import LivenessChart from "./LivenessChart";
-import { DecisionIcon, ProbeImage, ScoreBar, Timings, type Tone } from "./ResultParts";
+import { DecisionIcon, OutcomeBadge, ProbeImage, ScoreBar, Timings, type Tone } from "./ResultParts";
 
 interface Props {
   result: LoginResponse;
@@ -38,13 +38,13 @@ function explain(res: LoginResponse): { title: string; detail: string; tone: Ton
       return {
         title: `Rejected: not ${res.name}`,
         detail: `At least one frame does not match the enrolled template (worst similarity ${fmt3(res.similarity_min)} < ${t_sim.toFixed(2)}).`,
-        tone: "warn",
+        tone: "bad",
       };
     case "NO_FACE":
       return {
         title: "No face detected",
         detail: "No usable face was found in the captured frames. Check the lighting and keep your face inside the oval.",
-        tone: "neutral",
+        tone: "warn",
       };
   }
 }
@@ -65,6 +65,7 @@ export default function LoginResult({ result, bestFrameUrl, timestampsMs, challe
       <div className={`decision decision-${d.tone}`}>
         <DecisionIcon tone={d.tone} />
         <div>
+          <OutcomeBadge decision={result.decision} />
           <div className="decision-code">
             {result.decision} · attempt #{result.attempt_id}
           </div>

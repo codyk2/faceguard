@@ -1,9 +1,19 @@
 // Building blocks shared by the Verify ResultCard and the Login result.
 import { useState } from "react";
-import type { FaceBox } from "../api";
+import type { Decision, FaceBox } from "../api";
+import { OUTCOMES } from "../lib/outcomes";
 import { formatPercent } from "../lib/images";
 
-export type Tone = "ok" | "bad" | "warn" | "neutral";
+export type { Tone } from "../lib/outcomes";
+
+export function OutcomeBadge({ decision }: { decision: Decision }) {
+  const o = OUTCOMES[decision];
+  return (
+    <div className={`outcome-badge outcome-${o.tone}`} data-testid="outcome-badge">
+      {o.label}
+    </div>
+  );
+}
 
 export function ScoreBar(props: {
   label: string;
@@ -128,7 +138,7 @@ export function DecisionIcon({ tone }: { tone: string }) {
         <path d="M7.5 12.5l3 3 6-6.5" />
       </svg>
     );
-  if (tone === "neutral")
+  if (tone === "neutral" || tone === "warn")
     return (
       <svg {...common}>
         <circle cx="12" cy="12" r="10" />
