@@ -38,8 +38,17 @@ make attack-sim       # simulated L1 photo / L2 replay attacks against the login
 make attack-report    # summarise logged login attempts by attack label (writes report/attack_results.*)
 ```
 
+The fine-tuned detector weights are not in git. Without them the app falls back to the base detector; run `make train-detector` (after `make data`) to build them, see [Fine-tuned detector](#fine-tuned-detector).
+
 Open http://localhost:5173. Frontend without a backend: `cd frontend && npm run dev:mock`.
 Backend without models (for UI work): `FACEGUARD_FAKE_PIPELINE=1 make backend`.
+
+<!-- FINAL-DEMO -->
+
+## Platform support
+
+- **macOS, Apple Silicon** — primary platform. The full app (webcam login, enrollment, verification) was developed and tested here; the ViT detector runs on MPS, InsightFace on CPU via ONNX Runtime.
+- **Linux x86_64 (CPU only)** — during final testing the backend ran on Linux: `uv sync --frozen` installed from the lock file unchanged, and `make test` (73 passed) and `make test-models` (8 passed, real models) both passed. Differences: there is no MPS, so the ViT runs on CPU and is slower; install `build-essential` (a C/C++ compiler for InsightFace's Cython extension) instead of Xcode Command Line Tools. The full webcam UI was not tested on Linux.
 
 Thresholds are set in `backend/app/config.py` or with env vars `FACEGUARD_T_SIM`, `FACEGUARD_T_FAKE`; the detector with `FACEGUARD_DETECTOR`.
 
@@ -85,6 +94,20 @@ The **Log in** tab (the default view) runs a challenge-response login:
 **Liveness rules** (`backend/app/ml/liveness.py`): start facing the camera (|yaw| < 12°), then reach each step in order (yaw ±20°, pitch ±15°) while its prompt is on screen (−0.3 s / +0.8 s margin); near-identical frames are rejected as a static photo. Head-pose signs were checked on 399 LFW faces (yaw tracks the nose offset, r = 0.88; a horizontal flip negates yaw, r = −0.998).
 
 
+### Decision outcomes
+
+The app returns five decisions; they map onto three user-facing outcomes as follows.
+
+| App decision | Outcome | Meaning |
+|---|---|---|
+| `ACCEPT` | **Accept** | Matches the claimed identity, judged real, liveness challenge passed |
+| `REJECT_MISMATCH` | **Reject (wrong person)** | Worst-frame cosine below `T_SIM` |
+| `REJECT_FAKE` | **Reject (suspected fake or spoof)** | Max P(fake) over the 3 most frontal frames at or above `T_FAKE` |
+| `REJECT_LIVENESS` | **Reject (suspected fake or spoof)** | Head movements did not follow the challenge, or the frames were static |
+| `NO_FACE` | Input error — not a decision | No usable face found; the user retries |
+
+<!-- FINAL-RESULTS -->
+
 ## Dependency notes
 
 Problems hit while setting up, and their fixes:
@@ -107,11 +130,31 @@ Split 50/50; modality and model choices and end-to-end testing were joint.
 |---|---|
 | Cody Kandarian | Verification (ArcFace) integration; face detection, alignment and main-face selection; FastAPI backend and SQLite storage; environment and dependency fixes; LFW data, seed enrollment and verification evaluation; GitHub repository |
 
+## AI tool usage
+
+
+## Acknowledgments
+
+External code, models, datasets and tools used in FaceGuard:
+
+- **InsightFace `buffalo_l`** ([deepinsight/insightface](https://github.com/deepinsight/insightface)) — SCRFD-10GF face detector, ArcFace ResNet50 recognition model (`w600k_r50`, trained on WebFace600K), and `1k3d68` 3D landmark model used for head pose. Model weights are for non-commercial research use under InsightFace's license.
+- **[prithivMLmods/Deep-Fake-Detector-v2-Model](https://huggingface.co/prithivMLmods/Deep-Fake-Detector-v2-Model)** — ViT-B/16 deepfake classifier (fine-tune of [`google/vit-base-patch16-224-in21k`](https://huggingface.co/google/vit-base-patch16-224-in21k)), Apache-2.0; the starting point for our fine-tuned detector.
+- **[dima806/deepfake_vs_real_image_detection](https://huggingface.co/dima806/deepfake_vs_real_image_detection)** — ViT deepfake classifier evaluated as a baseline (`report/eval_summary.md`) and kept as the configured fallback; Apache-2.0.
+- **Labeled Faces in the Wild (LFW)** — enrollment, verification evaluation and threshold calibration; downloaded via scikit-learn's mirror.
+- **[DeepFakeFace](https://huggingface.co/datasets/OpenRL/DeepFakeFace) (OpenRL)** — real (IMDB-WIKI) and generated (Stable Diffusion inpainting, InsightFace face swap, Stable Diffusion v1.5 text-to-image) faces for detector fine-tuning and evaluation.
+- **Libraries:** [Hugging Face transformers](https://github.com/huggingface/transformers), [PyTorch](https://pytorch.org/), [ONNX Runtime](https://onnxruntime.ai/), [FastAPI](https://fastapi.tiangolo.com/), [React](https://react.dev/) and [Vite](https://vite.dev/), plus OpenCV, NumPy, scikit-learn and the other dependencies pinned in `backend/uv.lock` and `frontend/package-lock.json`.
+- **AI tools:** Claude Opus 5.5 (Anthropic), see [AI tool usage](#ai-tool-usage).
+
 ## Citations
 
 - Deng, Guo, Xue, Zafeiriou. ArcFace: Additive Angular Margin Loss for Deep Face Recognition. CVPR 2019.
 - Guo, Deng, Lattas, Zafeiriou. Sample and Computation Redistribution for Efficient Face Detection (SCRFD). ICLR 2022.
+- InsightFace: 2D and 3D Face Analysis Project (`buffalo_l` model pack incl. `1k3d68`). https://github.com/deepinsight/insightface, accessed 2026-11-21.
+- Zhu et al. WebFace260M: A Benchmark Unveiling the Power of Million-Scale Deep Face Recognition. CVPR 2021 (training data of `w600k_r50`).
 - Dosovitskiy et al. An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR 2021.
 - prithivMLmods. Deep-Fake-Detector-v2-Model. Hugging Face model card, accessed 2026-11-21.
+- dima806. deepfake_vs_real_image_detection. Hugging Face model card, accessed 2026-11-21.
 - Huang, Ramesh, Berg, Learned-Miller. Labeled Faces in the Wild. UMass Amherst TR 07-49, 2007.
 - Song, Huang, Dong, Tu. Robustness and Generalizability of Deepfake Detection: A Study with Diffusion Models. arXiv:2309.02218, 2023.
+- Rothe, Timofte, Van Gool. Deep Expectation of Real and Apparent Age from a Single Image Without Facial Landmarks (IMDB-WIKI). IJCV 2018.
+- Rombach, Blattmann, Lorenz, Esser, Ommer. High-Resolution Image Synthesis with Latent Diffusion Models (Stable Diffusion). CVPR 2022.
