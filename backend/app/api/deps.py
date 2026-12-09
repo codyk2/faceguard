@@ -21,7 +21,7 @@ import hashlib
 import re
 
 import numpy as np
-from fastapi import Request
+from fastapi import HTTPException, Request
 
 from app.config import settings
 from app.ml.interfaces import (
@@ -131,7 +131,10 @@ class FakePipeline:
 
 
 def get_pipeline(request: Request) -> Pipeline:
-    return request.app.state.pipeline
+    pipeline = getattr(request.app.state, "pipeline", None)
+    if pipeline is None:  # model loading failed at startup (see /health for the reason)
+        raise HTTPException(503, "face models are not loaded; check GET /api/health")
+    return pipeline
 
 
 def get_store(request: Request) -> Store:

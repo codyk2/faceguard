@@ -15,6 +15,7 @@ The decision itself is app.ml.login.evaluate_login (shared with scripts/attack_s
 from __future__ import annotations
 
 import json
+import math
 import secrets
 import threading
 import time
@@ -26,6 +27,7 @@ from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query
 from fastapi.concurrency import run_in_threadpool
 
 from app.api.deps import get_pipeline, get_store
+from app.api.uploads import read_image_upload
 from app.config import settings
 from app.ml.interfaces import Pipeline
 from app.ml.liveness import random_steps
@@ -126,13 +128,18 @@ def _bearer(authorization: str | None) -> str:
 def _parse_timestamps(raw: str | None, n: int) -> list[float] | None:
     if raw is None or raw.strip() == "":
         return None
+    msg = "timestamps_ms must be a JSON list of numbers (milliseconds), one per frame"
     try:
         ts = json.loads(raw)
-        if not isinstance(ts, list):
-            raise ValueError
-        ts = [float(t) for t in ts]
-    except (ValueError, TypeError):
-        raise HTTPException(400, "timestamps_ms must be a JSON list of numbers")
+    except ValueError:
+        raise HTTPException(400, f"{msg}; could not parse it as JSON")
+    if not isinstance(ts, list):
+        raise HTTPException(400, f"{msg}; got a JSON {type(ts).__name__}")
+    for i, t in enumerate(ts):
+        # bool is an int subclass; NaN/Infinity are accepted by json.loads but not numbers here
+        if isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(t):
+            raise HTTPException(400, f"{msg}; entry {i} is {json.dumps(t)[:40]}")
+    ts = [float(t) for t in ts]
     if len(ts) != n:
         raise HTTPException(400, f"timestamps_ms has {len(ts)} entries for {n} frames")
     return ts
@@ -194,7 +201,7 @@ async def login(
     if ident is None or template is None:
         raise HTTPException(404, "identity not found")
 
-    data = [await f.read() for f in frames]
+    data = [await read_image_upload(f, f"frame {i}") for i, f in enumerate(frames)]
     t0 = time.perf_counter()
     try:
         seq = await run_in_threadpool(pipeline.analyze_sequence, data, settings.login_fake_frames)
