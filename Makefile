@@ -1,4 +1,4 @@
-.PHONY: setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight
+.PHONY: deepfake-attack setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight
 
 setup:
 	cd backend && uv sync
@@ -49,3 +49,7 @@ attack-report:
 # Final demo: check models, DB, servers and warm up the pipeline (run 15 min before presenting)
 preflight:
 	cd backend && uv run python ../scripts/preflight.py
+
+# Final: face-swap deepfakes of an enrolled user (needs data/models/inswapper_128.onnx; see report/deepfake_attack.md)
+deepfake-attack:
+	cd backend && uv run python ../scripts/deepfake_attack.py
