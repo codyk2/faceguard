@@ -74,9 +74,14 @@ def iid(client):
 def test_challenge_shape(client, iid):
     ch = _challenge(client, iid)
     assert ch["identity_id"] == iid and ch["name"] == "alice"
-    assert len(ch["steps"]) == 2 and ch["steps"][0] != ch["steps"][1]
+    assert len(ch["steps"]) == settings.challenge_steps
+    assert len(set(ch["steps"])) == len(ch["steps"])  # distinct
     assert {"turn_left", "turn_right"} & set(ch["steps"])
     assert ch["max_frames"] == settings.challenge_max_frames
+    # the full schedule fits in max_frames at the capture interval (what the client films)
+    total_ms = (ch["hold_frontal_s"] + len(ch["steps"]) * ch["step_seconds"]) * 1000
+    assert len(range(0, int(total_ms), ch["capture_interval_ms"])) <= ch["max_frames"]
+    assert len(_frames(ch["steps"])) <= ch["max_frames"]
     assert ch["expires_in"] == settings.challenge_ttl_s
     assert ch["hold_frontal_s"] > 0 and ch["step_seconds"] > 0 and ch["capture_interval_ms"] > 0
     assert _challenge(client, iid)["challenge_id"] != ch["challenge_id"]
@@ -136,7 +141,10 @@ def test_reject_liveness_static(client, iid):
 
 def test_reject_liveness_wrong_order(client, iid):
     ch = _challenge(client, iid)
-    body = _login(client, ch, _frames(list(reversed(ch["steps"])))).json()
+    # swap the last two steps: each pose still lands near its own prompt window, but the
+    # final step was done before the one that should precede it
+    steps = ch["steps"][:-2] + [ch["steps"][-1], ch["steps"][-2]]
+    body = _login(client, ch, _frames(steps)).json()
     assert body["decision"] == "REJECT_LIVENESS"
     assert body["liveness"]["reason"] == "steps completed out of order"
     assert body["session_token"] is None
@@ -147,6 +155,21 @@ def test_reject_liveness_missing_step(client, iid):
     body = _login(client, ch, _frames(ch["steps"][:1])).json()
     assert body["decision"] == "REJECT_LIVENESS"
     assert body["liveness"]["reason"] == f"step 2 ({ch['steps'][1]}) not completed"
+
+
+def test_reject_liveness_reversed_challenge(client, iid):
+    # a recording of the reversed sequence: step 1's pose only appears in the last window
+    ch = _challenge(client, iid)
+    body = _login(client, ch, _frames(list(reversed(ch["steps"])))).json()
+    assert body["decision"] == "REJECT_LIVENESS" and body["session_token"] is None
+
+
+def test_reject_liveness_missing_last_step(client, iid):
+    ch = _challenge(client, iid)
+    body = _login(client, ch, _frames(ch["steps"][:-1])).json()
+    assert body["decision"] == "REJECT_LIVENESS"
+    n = len(ch["steps"])
+    assert body["liveness"]["reason"] == f"step {n} ({ch['steps'][-1]}) not completed"
 
 
 def test_reject_fake(client, iid):
