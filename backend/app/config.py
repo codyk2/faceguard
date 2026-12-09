@@ -67,14 +67,14 @@ class Settings(BaseModel):
     login_fake_frames: int = int(os.getenv("FACEGUARD_LOGIN_FAKE_FRAMES", 3))  # ViT on N most frontal
     login_min_frames: int = 3
     # Steps per challenge: distinct, >= 1 yaw turn, random order (2 -> 10 orderings, 3 -> 24).
-    challenge_steps: int = int(os.getenv("FACEGUARD_CHALLENGE_STEPS", 3))
+    challenge_steps: int = int(os.getenv("FACEGUARD_CHALLENGE_STEPS", 2))
     challenge_ttl_s: float = float(os.getenv("FACEGUARD_CHALLENGE_TTL_S", 30.0))
     challenge_hold_frontal_s: float = float(os.getenv("FACEGUARD_CHALLENGE_HOLD_S", 1.5))
     challenge_step_seconds: float = float(os.getenv("FACEGUARD_CHALLENGE_STEP_S", 3.0))  # time per prompt
     challenge_capture_interval_ms: int = 300
     # The client films hold + steps * step_seconds at capture_interval_ms: 1.5 + 3 x 3 s =
-    # 10.5 s -> 35 frames at 300 ms. Upper bound accepted by POST /login.
-    challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 36))
+    # 10.5 s -> 35 frames at 300 ms (set MAX_FRAMES=36 for 3 steps). Default 2 steps: 7.5 s -> 25 frames.
+    challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 28))
     session_ttl_s: float = float(os.getenv("FACEGUARD_SESSION_TTL_S", 8 * 3600))
 
     # ---- Input validation (app/api/uploads.py). Nothing past these limits reaches the models.
