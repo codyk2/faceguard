@@ -13,6 +13,11 @@
 //   other               -> alternates REJECT_FAKE / REJECT_MISMATCH
 // No frames -> NO_FACE. yaw/pitch traces are synthesised from the submitted timestamps so they
 // line up with the challenge steps. Challenges are single use and expire like the real API.
+//
+// Any decision or error state can also be forced with ?mock=<scenario> or the corner picker
+// (see lib/mockScenario.ts), e.g. ?mock=reject_fake, ?mock=expired, ?mock=http500.
+import { ApiError, UNREACHABLE_MESSAGE } from "./api";
+import { getMockScenario } from "./lib/mockScenario";
 import type {
   api,
   AttackLabel,
@@ -34,7 +39,7 @@ import type {
 } from "./api";
 
 const T_SIM = 0.35;
-const T_FAKE = 0.5;
+const T_FAKE = 0.9;
 
 let nextId = 4;
 const identities: Identity[] = [
@@ -77,6 +82,11 @@ const ORDER: VerifyDecision[] = ["ACCEPT", "REJECT_FAKE", "REJECT_MISMATCH", "NO
 let cycle = 0;
 
 function pickDecision(b: Blob): VerifyDecision {
+  const forced = getMockScenario();
+  if (forced === "accept") return "ACCEPT";
+  if (forced === "reject_fake") return "REJECT_FAKE";
+  if (forced === "reject_mismatch") return "REJECT_MISMATCH";
+  if (forced === "no_face") return "NO_FACE";
   const n = fileName(b);
   if (n.includes("noface")) return "NO_FACE";
   if (n.includes("mismatch")) return "REJECT_MISMATCH";
@@ -85,14 +95,33 @@ function pickDecision(b: Blob): VerifyDecision {
   return ORDER[cycle++ % ORDER.length];
 }
 
-function fail(message: string): never {
-  throw new Error(message);
+function fail(message: string, status = 400): never {
+  throw new ApiError(message, { kind: "http", status });
+}
+
+type Op = "health" | "identities" | "delete" | "enroll" | "verify" | "challenge" | "login" | "me" | "logout" | "attempts";
+const SUBMITS: Op[] = ["enroll", "verify", "challenge", "login"];
+const UPLOADS: Op[] = ["enroll", "verify", "login"];
+
+/** Throws the error the active mock scenario asks for on this operation, if any. */
+function scenarioError(op: Op): void {
+  const s = getMockScenario();
+  if (s === "offline" || (s === "network" && SUBMITS.includes(op))) {
+    throw new ApiError(UNREACHABLE_MESSAGE, { kind: "network" });
+  }
+  if (s === "expired" && op === "login") fail("challenge expired; request a new one", 410);
+  if (!UPLOADS.includes(op)) return;
+  if (s === "http400") fail("image too large (6000x4000 px, max 4096 px per side)", 400);
+  if (s === "http413") fail("file too large (14.2 MB, max 10 MB)", 413);
+  if (s === "http415") fail("unsupported image type 'image/gif'; use JPEG or PNG", 415);
+  if (s === "http500") throw new ApiError("internal error", { kind: "http", status: 500, requestId: "7f3a9c2e41b8" });
 }
 
 // ---------------------------------------------------------------- Milestone 2: login + liveness
 
-const YAW_T = 18;
-const PITCH_T = 12;
+const YAW_T = 20;
+const PITCH_T = 15;
+const MIN_MOTION = 1.5;
 const ALL_STEPS: ChallengeStep[] = ["turn_left", "turn_right", "look_up", "look_down"];
 
 interface PendingChallenge {
@@ -246,15 +275,16 @@ function recordAttempt(res: LoginResponse, label: AttackLabel): void {
 
 function sessionFor(token: string): SessionInfo {
   const s = sessions.get(token);
-  if (!s) fail("Invalid or expired session");
+  if (!s) fail("invalid or expired session", 401);
   return s;
 }
 
 const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" | "attempts"> = {
   async loginChallenge(identityId: number): Promise<ChallengeResponse> {
     await sleep(250);
+    scenarioError("challenge");
     const who = identities.find((i) => i.identity_id === identityId);
-    if (!who) fail("Identity not found");
+    if (!who) fail("identity not found", 404);
     const n = Math.random() < 0.5 ? 2 : 3;
     const res: ChallengeResponse = {
       challenge_id: randomId(),
@@ -273,10 +303,11 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
 
   async login(challengeId, identityId, frames, timestampsMs, attackLabel = "unlabeled"): Promise<LoginResponse> {
     await sleep(900);
+    scenarioError("login");
     const pending = challenges.get(challengeId);
-    if (!pending) fail("Unknown or already used challenge");
+    if (!pending) fail("unknown or already used challenge");
     challenges.delete(challengeId); // single use
-    if (Date.now() > pending.expiresAt) fail("Challenge expired; request a new one");
+    if (Date.now() > pending.expiresAt) fail("challenge expired; request a new one", 410);
     const ch = pending.res;
     if (ch.identity_id !== identityId) fail("Challenge was issued for a different identity");
     if (frames.length !== timestampsMs.length) fail("timestamps_ms must have one entry per frame");
@@ -291,7 +322,8 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
       frames_received: frames.length,
     };
 
-    if (frames.length === 0) {
+    const forced = getMockScenario();
+    if (frames.length === 0 || forced === "no_face") {
       const res: LoginResponse = {
         ...base,
         decision: "NO_FACE",
@@ -313,7 +345,7 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
         best_frame_index: null,
         face_box: null,
         session_token: null,
-        warnings: ["no frames received"],
+        warnings: frames.length === 0 ? ["no frames received"] : [`no face in ${frames.length} of ${frames.length} frames`],
         timings_ms: { decode: 0, total: 1.2 },
       };
       recordAttempt(res, attackLabel);
@@ -324,7 +356,15 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
     type Plan = { performed: (ChallengeStep | null)[]; peak: number; motion: number; sim: number; simMin: number; pFake: number };
     let plan: Plan;
     const genuine = attackLabel === "genuine" || attackLabel === "unlabeled";
-    if (genuine) {
+    if (forced === "accept" || forced === "reject_liveness") {
+      const performed: (ChallengeStep | null)[] = [...ch.steps];
+      if (forced === "reject_liveness") performed[performed.length - 1] = null;
+      plan = { performed, peak: 30, motion: 9.4, sim: 0.68, simMin: 0.55, pFake: 0.07 };
+    } else if (forced === "reject_fake") {
+      plan = { performed: [...ch.steps], peak: 28, motion: 8.6, sim: 0.57, simMin: 0.44, pFake: 0.95 };
+    } else if (forced === "reject_mismatch") {
+      plan = { performed: [...ch.steps], peak: 29, motion: 9.1, sim: 0.17, simMin: 0.09, pFake: 0.05 };
+    } else if (genuine) {
       genuineCount += 1;
       const missOne = genuineCount % 4 === 0;
       const performed: (ChallengeStep | null)[] = [...ch.steps];
@@ -361,11 +401,11 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
     const frontalFrames = ts.filter((t) => t < ch.hold_frontal_s * 1000).length;
     const started_frontal = frontalFrames > 0 && yaw.slice(0, frontalFrames).every((v, i) => Math.abs(v) < 10 && Math.abs(pitch[i]) < 10);
     const firstFail = steps.find((s) => !s.passed);
-    const staticFace = plan.motion < 2;
+    const staticFace = plan.motion < MIN_MOTION;
     const outOfOrder = attackLabel === "l2_replay";
     let reason: string | null = null;
     if (!started_frontal) reason = "did not start facing the camera";
-    else if (staticFace) reason = `no head movement (frame motion ${plan.motion.toFixed(1)} < 2.0); possible photo`;
+    else if (staticFace) reason = `no head movement (frame motion ${plan.motion.toFixed(1)} < ${MIN_MOTION.toFixed(1)}); possible photo`;
     else if (firstFail && outOfOrder) reason = `movements out of order: '${STEP_WORD[firstFail.step]}' not seen when expected`;
     else if (firstFail) {
       const thr = stepAxis(firstFail.step).axis === "yaw" ? YAW_T : PITCH_T;
@@ -387,10 +427,11 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
     const sim = round1(plan.sim * 1000 + noise(15)) / 1000;
     const simMin = Math.min(sim, round1(plan.simMin * 1000 + noise(15)) / 1000);
     const pFake = Math.min(0.99, Math.max(0.01, plan.pFake + noise(0.02)));
+    // Same order as backend/app/ml/login.py: fake -> mismatch -> liveness -> accept.
     let decision: Decision;
-    if (!liveness.passed) decision = "REJECT_LIVENESS";
-    else if (pFake >= T_FAKE) decision = "REJECT_FAKE";
+    if (pFake >= T_FAKE) decision = "REJECT_FAKE";
     else if (simMin < T_SIM) decision = "REJECT_MISMATCH";
+    else if (!liveness.passed) decision = "REJECT_LIVENESS";
     else decision = "ACCEPT";
 
     const warnings: string[] = [];
@@ -436,6 +477,7 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
 
   async me(token: string): Promise<SessionInfo> {
     await sleep(120);
+    scenarioError("me");
     return { ...sessionFor(token) };
   },
 
@@ -447,6 +489,7 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
 
   async attempts(limit = 50): Promise<AttemptRecord[]> {
     await sleep(150);
+    scenarioError("attempts");
     return attemptLog.slice(0, limit).map((a) => ({ ...a }));
   },
 };
@@ -454,6 +497,7 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
 export const mockApi: typeof api = {
   async health(): Promise<HealthResponse> {
     await sleep(150);
+    scenarioError("health");
     return {
       status: "ok",
       models_loaded: true,
@@ -465,35 +509,48 @@ export const mockApi: typeof api = {
 
   async identities(): Promise<Identity[]> {
     await sleep(200);
+    scenarioError("identities");
     return identities.map((i) => ({ ...i }));
   },
 
   async deleteIdentity(id: number): Promise<void> {
     await sleep(200);
+    scenarioError("delete");
     const idx = identities.findIndex((i) => i.identity_id === id);
-    if (idx < 0) fail("Identity not found");
+    if (idx < 0) fail("identity not found", 404);
     identities.splice(idx, 1);
   },
 
   async enroll(name: string, files: Blob[]): Promise<EnrollResponse> {
     await sleep(700);
+    scenarioError("enroll");
     const trimmed = name.trim();
     if (!trimmed) fail("name must not be empty");
     if (files.length === 0) fail("at least one image is required");
     if (identities.some((i) => i.name.toLowerCase() === trimmed.toLowerCase())) {
-      fail(`identity '${trimmed}' already exists`);
+      fail(`identity '${trimmed}' already exists`, 409);
     }
     const rejected: RejectedImage[] = [];
+    const sc = getMockScenario();
+    if (sc === "enroll_rejected") {
+      const all = files.map((_, index) => ({ index, reason: index % 2 ? "flagged as fake (p=0.94)" : "no face detected" }));
+      throw new ApiError("no image accepted", { kind: "http", status: 400, rejected: all });
+    }
+    if (sc === "enroll_partial" && files.length >= 2) {
+      rejected.push({ index: 0, reason: "no face detected" });
+      if (files.length >= 3) rejected.push({ index: files.length - 1, reason: "flagged as fake (p=0.94)" });
+    }
     files.forEach((f, index) => {
+      if (rejected.some((r) => r.index === index)) return;
       const n = fileName(f);
       if (n.includes("noface")) rejected.push({ index, reason: "no face detected" });
       else if (n.includes("fake")) rejected.push({ index, reason: "image judged fake (p_fake=0.93)" });
     });
-    if (files.length >= 5 && !rejected.some((r) => r.index === files.length - 1)) {
+    if (sc !== "enroll_partial" && files.length >= 5 && !rejected.some((r) => r.index === files.length - 1)) {
       rejected.push({ index: files.length - 1, reason: "face too small (42 px < 60 px)" });
     }
     const used = files.length - rejected.length;
-    if (used === 0) fail("no usable face images; all were rejected");
+    if (used === 0) throw new ApiError("no image accepted", { kind: "http", status: 400, rejected });
     const identity: Identity = {
       identity_id: nextId++,
       name: trimmed,
@@ -506,7 +563,8 @@ export const mockApi: typeof api = {
 
   async verify(identityId: number, file: Blob): Promise<VerifyResponse> {
     await sleep(600);
-    if (!identities.some((i) => i.identity_id === identityId)) fail("Identity not found");
+    scenarioError("verify");
+    if (!identities.some((i) => i.identity_id === identityId)) fail("identity not found", 404);
     const decision = pickDecision(file);
     const thresholds = { t_sim: T_SIM, t_fake: T_FAKE };
     const timings_ms = { decode: 4.1, detect: 38.6, embed: 21.3, fake: 64.9, total: 131.2 };
@@ -533,6 +591,7 @@ export const mockApi: typeof api = {
 
   async detect(file: Blob): Promise<DetectResponse> {
     await sleep(400);
+    scenarioError("verify");
     const fake = fileName(file).includes("fake");
     return {
       fake_probability: fake ? 0.91 : 0.06,

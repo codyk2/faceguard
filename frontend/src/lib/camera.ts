@@ -9,6 +9,7 @@
 // canvas is used as the video source so the capture loop can be exercised headlessly.
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { IS_MOCK } from "../client";
+import { getMockScenario } from "./mockScenario";
 
 export type CameraStatus = "idle" | "starting" | "ready" | "error";
 export type CameraErrorKind = "unsupported" | "denied" | "notfound" | "other";
@@ -186,6 +187,17 @@ export function useCamera(): Camera {
     let stream: MediaStream;
     let dispose: (() => void) | null = null;
     let isSynthetic = false;
+    // Dev-only: ?mock=camera_denied / camera_notfound simulate a refused or missing camera.
+    const forced = IS_MOCK ? getMockScenario() : null;
+    if (forced === "camera_denied" || forced === "camera_notfound") {
+      await new Promise((r) => setTimeout(r, 300));
+      if (gen !== generation.current) return CANCELLED;
+      const kind: CameraErrorKind = forced === "camera_denied" ? "denied" : "notfound";
+      const err = { kind, message: describeCameraError(kind) };
+      setError(err);
+      setStatus("error");
+      return err;
+    }
     try {
       stream = await getStream();
     } catch (e) {
