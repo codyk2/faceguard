@@ -64,5 +64,17 @@ class Settings(BaseModel):
     challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 28))
     session_ttl_s: float = float(os.getenv("FACEGUARD_SESSION_TTL_S", 8 * 3600))
 
+    # ---- Input validation (app/api/uploads.py). Nothing past these limits reaches the models.
+    max_upload_bytes: int = int(os.getenv("FACEGUARD_MAX_UPLOAD_BYTES", 8 * 1024 * 1024))  # per file
+    # Whole multipart request (Content-Length), checked before the body is parsed.
+    max_request_bytes: int = int(os.getenv("FACEGUARD_MAX_REQUEST_BYTES", 100 * 1024 * 1024))
+    max_image_side: int = int(os.getenv("FACEGUARD_MAX_IMAGE_SIDE", 4096))  # px, either side
+    max_name_len: int = int(os.getenv("FACEGUARD_MAX_NAME_LEN", 64))
+    # Declared Content-Type must be one of these. A missing type or application/octet-stream
+    # (browsers sometimes omit it) is accepted only if the bytes start with a JPEG/PNG/WEBP
+    # magic number. Bytes that claim an allowed type but do not decode are rejected by the
+    # pipeline as "invalid image" (400).
+    allowed_image_types: tuple[str, ...] = ("image/jpeg", "image/png", "image/webp")
+
 
 settings = Settings()
