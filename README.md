@@ -43,6 +43,8 @@ The fine-tuned detector weights are not in git. Without them the app falls back 
 Open http://localhost:5173. Frontend without a backend: `cd frontend && npm run dev:mock`.
 Backend without models (for UI work): `FACEGUARD_FAKE_PIPELINE=1 make backend`.
 
+**Final presentation:** run `make preflight` before demoing; the 9-minute run sheet is [report/final_demo_script.md](report/final_demo_script.md) and the slides are [report/slides/index.html](report/slides/index.html) (open in a browser, arrow keys, `F` fullscreen, `N` notes).
+
 <!-- FINAL-DEMO -->
 
 ## Platform support
@@ -81,18 +83,18 @@ make train-detector   # download training pairs, crop faces, train 4 epochs, eva
 
 End to end through the live API (T_SIM 0.35, T_FAKE 0.90): genuine users 95% ACCEPT, impostors 100% rejected, and DeepFakeFace fakes 47% REJECT_FAKE, 35% REJECT_MISMATCH, 18% NO_FACE. All 40 seed enrollment photos are accepted (22 of 40 with the base detector).
 
-**Limits:** results are in-domain (same generators as training). Deepfakes *of an enrolled person* weren't tested. Choosing `FACEGUARD_T_FAKE=0.87` catches 63% of fakes at about 10% false positives on LFW.
+**Limits:** results are in-domain (same generators as training). Choosing `FACEGUARD_T_FAKE=0.87` catches 63% of fakes at about 10% false positives on LFW. **Deepfakes of an enrolled person are the main weakness** (`make deepfake-attack`, [report/deepfake_attack.md](report/deepfake_attack.md)): InsightFace `inswapper_128` swaps of an enrolled author's face onto 50 other people's photos all matched him, and the detector caught only 7/50 (43 accepted at `/verify`). A face-swapped head-turn video run through the login decision was never flagged as fake (0/310 sequences), because the login scores only the 3 most frontal frames, where the swap is cleanest. Swaps of strangers (DeepFakeFace) were never accepted (0/100).
 
 ## Face login and liveness (Milestone 2)
 
 The **Log in** tab (the default view) runs a challenge-response login:
 
-1. `POST /api/login/challenge` returns two random steps from *turn left*, *turn right*, *look up*, *look down* (at least one left/right turn), a schedule (1.5 s looking straight, then 3 s per step) and a single-use challenge id that expires after 30 s.
+1. `POST /api/login/challenge` returns two random steps (configurable with `FACEGUARD_CHALLENGE_STEPS`; 3 steps give 24 orders instead of 10) from *turn left*, *turn right*, *look up*, *look down* (at least one left/right turn), a schedule (1.5 s looking straight, then 3 s per step) and a single-use challenge id that expires after 30 s.
 2. The page shows the prompts over the live camera and captures a frame every 300 ms.
 3. `POST /api/login` runs detection, ArcFace and head pose on every frame and the ViT on the 3 most frontal frames, then decides: `NO_FACE` → `REJECT_FAKE` (max P(fake) ≥ 0.90) → `REJECT_MISMATCH` (worst-frame cosine < 0.35) → `REJECT_LIVENESS` → `ACCEPT`.
 4. On ACCEPT the server issues a session token (`GET /api/me`, `POST /api/logout`). Sessions and challenges live in memory.
 
-**Liveness rules** (`backend/app/ml/liveness.py`): start facing the camera (|yaw| < 12°), then reach each step in order (yaw ±20°, pitch ±15°) while its prompt is on screen (−0.3 s / +0.8 s margin); near-identical frames are rejected as a static photo. Head-pose signs were checked on 399 LFW faces (yaw tracks the nose offset, r = 0.88; a horizontal flip negates yaw, r = −0.998).
+**Liveness rules** (`backend/app/ml/liveness.py`): start facing the camera (|yaw| < 12°), then reach each step in order (yaw ±20°, pitch ±15°) while its prompt is on screen (−0.3 s / +0.8 s margin); *look up/down* only counts on a frame with |yaw| ≤ 25°, because at extreme head turns the pose estimate reports a false pitch that let a turn also pass "look up" ([report/liveness_hardening.md](report/liveness_hardening.md): replayed-video accepts 10.7% → 3.2%, no measured genuine cost); near-identical frames are rejected as a static photo. Head-pose signs were checked on 399 LFW faces (yaw tracks the nose offset, r = 0.88; a horizontal flip negates yaw, r = −0.998).
 
 **Attack testing:** every login is logged to the `attempts` table with its scores and frames (`data/attempts/`, not in git). *Test mode* on the Log in page labels attempts (genuine, L1 photo, L2 replay) for `make attack-report`. `make attack-sim` replays LFW photos as static, hand-held and tilted photos (Level 1) and as head-turn recordings (Level 2). Results: `report/milestone2.pdf` (one page) and `report/milestone2_full.pdf` (full detail).
 
