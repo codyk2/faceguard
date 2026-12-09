@@ -1,4 +1,4 @@
-.PHONY: setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report
+.PHONY: setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight
 
 setup:
 	cd backend && uv sync
@@ -45,3 +45,7 @@ attack-sim:
 # Milestone 2: summarise logged login attempts (data/faceguard.db `attempts`) by attack_label
 attack-report:
 	cd backend && uv run python ../scripts/attack_report.py
+
+# Final demo: check models, DB, servers and warm up the pipeline (run 15 min before presenting)
+preflight:
+	cd backend && uv run python ../scripts/preflight.py
