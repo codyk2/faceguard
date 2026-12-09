@@ -19,6 +19,10 @@ FINETUNED_DETECTOR = MODEL_DIR / "detector-dff-ft-lowres"
 _HAVE_FT = (FINETUNED_DETECTOR / "config.json").exists()
 
 
+def _off_if_negative(v: float) -> float | None:
+    return v if v >= 0 else None
+
+
 class Settings(BaseModel):
     # Decision thresholds. T_FAKE for the fine-tuned detector is calibrated on held-out LFW
     # real photos to ~5% false positives (scripts/train_detector.py calibrate); the base
@@ -53,15 +57,24 @@ class Settings(BaseModel):
     # Each step must happen while its prompt is shown (+/- these margins, seconds).
     liveness_window_early_s: float = float(os.getenv("FACEGUARD_LIVENESS_WINDOW_EARLY_S", 0.3))
     liveness_window_late_s: float = float(os.getenv("FACEGUARD_LIVENESS_WINDOW_LATE_S", 0.8))
+    # A look_up/look_down step only counts on a frame with |yaw| <= this (degrees): at
+    # extreme yaw the pose estimate reports a spurious pitch, so a head turn would otherwise
+    # also pass "look up". Negative = off.
+    liveness_pitch_max_yaw_deg: float | None = _off_if_negative(
+        float(os.getenv("FACEGUARD_LIVENESS_PITCH_MAX_YAW_DEG", 25.0)))
     # Fewer frames with a face than this fraction of the frames received -> NO_FACE.
     login_min_face_fraction: float = float(os.getenv("FACEGUARD_LOGIN_MIN_FACE_FRACTION", 0.5))
     login_fake_frames: int = int(os.getenv("FACEGUARD_LOGIN_FAKE_FRAMES", 3))  # ViT on N most frontal
     login_min_frames: int = 3
+    # Steps per challenge: distinct, >= 1 yaw turn, random order (2 -> 10 orderings, 3 -> 24).
+    challenge_steps: int = int(os.getenv("FACEGUARD_CHALLENGE_STEPS", 3))
     challenge_ttl_s: float = float(os.getenv("FACEGUARD_CHALLENGE_TTL_S", 30.0))
     challenge_hold_frontal_s: float = float(os.getenv("FACEGUARD_CHALLENGE_HOLD_S", 1.5))
     challenge_step_seconds: float = float(os.getenv("FACEGUARD_CHALLENGE_STEP_S", 3.0))  # time per prompt
     challenge_capture_interval_ms: int = 300
-    challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 28))
+    # The client films hold + steps * step_seconds at capture_interval_ms: 1.5 + 3 x 3 s =
+    # 10.5 s -> 35 frames at 300 ms. Upper bound accepted by POST /login.
+    challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 36))
     session_ttl_s: float = float(os.getenv("FACEGUARD_SESSION_TTL_S", 8 * 3600))
 
 

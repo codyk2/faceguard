@@ -1,0 +1,757 @@
+{
+  "created_at": "2026-12-09T18:08:42+00:00",
+  "seed": 1234,
+  "lfw_recordings_from": "report/attack_sim.json",
+  "comparison": {
+    "video_frames": 53,
+    "video_step_ms": 300,
+    "video_yaw": [
+      0.2,
+      0.0,
+      0.5,
+      0.2,
+      0.1,
+      -2.1,
+      -5.8,
+      -29.5,
+      -44.4,
+      -56.1,
+      -67.7,
+      -76.0,
+      -81.1,
+      -83.7,
+      -83.9,
+      -84.3,
+      -82.0,
+      -75.5,
+      -52.9,
+      -25.1,
+      -7.2,
+      -1.1,
+      0.9,
+      1.4,
+      4.0,
+      28.4,
+      53.0,
+      64.2,
+      72.4,
+      77.1,
+      79.7,
+      80.2,
+      78.4,
+      76.1,
+      69.0,
+      34.8,
+      12.4,
+      -0.6,
+      -0.6,
+      -0.1,
+      0.5,
+      0.5,
+      -1.1,
+      -1.7,
+      -3.8,
+      -5.2,
+      -5.9,
+      -4.3,
+      -3.8,
+      -3.1,
+      -1.6,
+      -0.1,
+      0.4
+    ],
+    "video_pitch": [
+      -4.3,
+      -4.5,
+      -4.6,
+      -4.9,
+      -4.9,
+      -4.8,
+      -4.6,
+      -3.7,
+      -1.3,
+      -0.6,
+      1.3,
+      4.9,
+      16.4,
+      29.8,
+      30.7,
+      29.8,
+      27.6,
+      13.2,
+      3.0,
+      -1.8,
+      -4.5,
+      -5.8,
+      -5.9,
+      -6.0,
+      -5.7,
+      -2.3,
+      5.5,
+      6.2,
+      9.9,
+      16.3,
+      20.4,
+      19.5,
+      19.1,
+      16.9,
+      6.8,
+      1.0,
+      -3.2,
+      -3.4,
+      -3.6,
+      -3.0,
+      -3.0,
+      -0.2,
+      18.5,
+      33.9,
+      41.1,
+      44.3,
+      44.6,
+      43.5,
+      29.2,
+      8.7,
+      -4.3,
+      -9.7,
+      -10.2
+    ],
+    "video_similarity": [
+      0.842,
+      0.848,
+      0.853,
+      0.849,
+      0.851,
+      0.837,
+      0.829,
+      0.792,
+      0.726,
+      0.661,
+      0.646,
+      0.581,
+      0.593,
+      0.603,
+      0.592,
+      0.575,
+      0.595,
+      0.562,
+      0.685,
+      0.805,
+      0.825,
+      0.825,
+      0.83,
+      0.847,
+      0.83,
+      0.734,
+      0.656,
+      0.553,
+      0.592,
+      0.568,
+      0.58,
+      0.586,
+      0.582,
+      0.546,
+      0.551,
+      0.704,
+      0.822,
+      0.847,
+      0.846,
+      0.852,
+      0.852,
+      0.831,
+      0.716,
+      0.623,
+      0.391,
+      0.303,
+      0.298,
+      0.335,
+      0.639,
+      0.816,
+      0.837,
+      0.792,
+      0.803
+    ],
+    "video_p_fake": [
+      0.069,
+      0.068,
+      0.069,
+      0.071,
+      0.07,
+      0.069,
+      0.069,
+      0.066,
+      0.067,
+      0.083,
+      0.083,
+      0.076,
+      0.073,
+      0.087,
+      0.096,
+      0.087,
+      0.087,
+      0.083,
+      0.087,
+      0.068,
+      0.065,
+      0.075,
+      0.071,
+      0.069,
+      0.067,
+      0.059,
+      0.094,
+      0.088,
+      0.077,
+      0.081,
+      0.076,
+      0.077,
+      0.072,
+      0.071,
+      0.066,
+      0.061,
+      0.068,
+      0.069,
+      0.072,
+      0.068,
+      0.072,
+      0.085,
+      0.077,
+      0.08,
+      0.084,
+      0.094,
+      0.106,
+      0.081,
+      0.068,
+      0.113,
+      0.068,
+      0.077,
+      0.081
+    ],
+    "segments": {
+      "turn_right": [
+        5,
+        21
+      ],
+      "turn_left": [
+        24,
+        37
+      ],
+      "look_up": [
+        41,
+        50
+      ]
+    },
+    "genuine_trials": 2000,
+    "designs": {
+      "main: 2 steps": {
+        "settings": {
+          "challenge_steps": 2,
+          "liveness_pitch_max_yaw_deg": null,
+          "liveness_window_late_s": 0.8
+        },
+        "n_challenges": 10,
+        "capture_frames": 26,
+        "capture_s": 7.5,
+        "l2_video": {
+          "n": 280,
+          "live": 37,
+          "accept": 30,
+          "live_rate": 0.1321,
+          "accept_rate": 0.1071,
+          "offsets": 28,
+          "window_frames": 26,
+          "challenges": 10,
+          "decisions": {
+            "REJECT_LIVENESS": 170,
+            "ACCEPT": 30,
+            "REJECT_MISMATCH": 80
+          },
+          "live_by_challenge": {
+            "look_up->turn_left": 11,
+            "turn_right->turn_left": 7,
+            "turn_left->look_up": 7,
+            "turn_right->look_up": 6,
+            "look_up->turn_right": 6
+          }
+        },
+        "l2_lfw_exhaustive": "0/40",
+        "l2_lfw_delay": {
+          "0": "0/4",
+          "300": "0/4",
+          "600": "0/4",
+          "900": "0/4",
+          "1200": "4/4",
+          "1500": "4/4",
+          "1800": "4/4",
+          "2100": "4/4",
+          "2400": "4/4"
+        },
+        "l2_sweep": {
+          "n": 2000,
+          "live": 253,
+          "live_rate": 0.1265
+        },
+        "genuine": {
+          "n": 2000,
+          "live": 1991,
+          "live_rate": 0.9955,
+          "fail_reasons": {
+            "step 1 (look_up) not completed": 3,
+            "step 2 (turn_left) not completed": 2,
+            "step 1 (turn_left) not completed": 2,
+            "step 2 (look_up) not done while its prompt was shown": 1
+          }
+        },
+        "genuine_slow": {
+          "n": 2000,
+          "live": 1995,
+          "live_rate": 0.9975,
+          "fail_reasons": {
+            "step 2 (turn_left) not completed": 3,
+            "step 2 (look_up) not completed": 1,
+            "step 1 (look_up) not completed": 1
+          }
+        },
+        "genuine_by_reaction": {
+          "0.2": 0.9975,
+          "0.5": 0.9975,
+          "0.8": 0.9975,
+          "1.1": 0.9975,
+          "1.4": 0.9975,
+          "1.7": 1.0,
+          "2.0": 0.9975,
+          "2.5": 0.91,
+          "3.0": 0.065,
+          "3.5": 0.0075
+        },
+        "genuine_video": {
+          "n": 200,
+          "live": 200,
+          "accept": 68,
+          "live_rate": 1.0,
+          "accept_rate": 0.34,
+          "decisions": {
+            "ACCEPT": 68,
+            "REJECT_MISMATCH": 132
+          },
+          "challenges": 6
+        },
+        "genuine_video_moderate": {
+          "n": 200,
+          "live": 200,
+          "accept": 194,
+          "live_rate": 1.0,
+          "accept_rate": 0.97,
+          "decisions": {
+            "ACCEPT": 194,
+            "REJECT_MISMATCH": 6
+          },
+          "challenges": 6
+        }
+      },
+      "2 steps + pitch gate": {
+        "settings": {
+          "challenge_steps": 2,
+          "liveness_pitch_max_yaw_deg": 25.0,
+          "liveness_window_late_s": 0.8
+        },
+        "n_challenges": 10,
+        "capture_frames": 26,
+        "capture_s": 7.5,
+        "l2_video": {
+          "n": 280,
+          "live": 14,
+          "accept": 9,
+          "live_rate": 0.05,
+          "accept_rate": 0.0321,
+          "offsets": 28,
+          "window_frames": 26,
+          "challenges": 10,
+          "decisions": {
+            "REJECT_LIVENESS": 191,
+            "ACCEPT": 9,
+            "REJECT_MISMATCH": 80
+          },
+          "live_by_challenge": {
+            "turn_right->turn_left": 7,
+            "turn_left->look_up": 7
+          }
+        },
+        "l2_lfw_exhaustive": "0/40",
+        "l2_lfw_delay": {
+          "0": "0/4",
+          "300": "0/4",
+          "600": "0/4",
+          "900": "0/4",
+          "1200": "4/4",
+          "1500": "4/4",
+          "1800": "4/4",
+          "2100": "4/4",
+          "2400": "4/4"
+        },
+        "l2_sweep": {
+          "n": 2000,
+          "live": 187,
+          "live_rate": 0.0935
+        },
+        "genuine": {
+          "n": 2000,
+          "live": 1991,
+          "live_rate": 0.9955,
+          "fail_reasons": {
+            "step 1 (look_up) not completed": 3,
+            "step 2 (turn_left) not completed": 2,
+            "step 1 (turn_left) not completed": 2,
+            "step 2 (look_up) not completed": 2
+          }
+        },
+        "genuine_slow": {
+          "n": 2000,
+          "live": 1994,
+          "live_rate": 0.997,
+          "fail_reasons": {
+            "step 2 (turn_left) not completed": 3,
+            "step 2 (look_up) not completed": 2,
+            "step 1 (look_up) not completed": 1
+          }
+        },
+        "genuine_by_reaction": {
+          "0.2": 0.9975,
+          "0.5": 0.9975,
+          "0.8": 0.9975,
+          "1.1": 0.9975,
+          "1.4": 0.9975,
+          "1.7": 1.0,
+          "2.0": 0.9975,
+          "2.5": 0.9025,
+          "3.0": 0.0,
+          "3.5": 0.0
+        },
+        "genuine_video": {
+          "n": 200,
+          "live": 200,
+          "accept": 68,
+          "live_rate": 1.0,
+          "accept_rate": 0.34,
+          "decisions": {
+            "ACCEPT": 68,
+            "REJECT_MISMATCH": 132
+          },
+          "challenges": 6
+        },
+        "genuine_video_moderate": {
+          "n": 200,
+          "live": 200,
+          "accept": 194,
+          "live_rate": 1.0,
+          "accept_rate": 0.97,
+          "decisions": {
+            "ACCEPT": 194,
+            "REJECT_MISMATCH": 6
+          },
+          "challenges": 6
+        }
+      },
+      "3 steps": {
+        "settings": {
+          "challenge_steps": 3,
+          "liveness_pitch_max_yaw_deg": null,
+          "liveness_window_late_s": 0.8
+        },
+        "n_challenges": 24,
+        "capture_frames": 36,
+        "capture_s": 10.5,
+        "l2_video": {
+          "n": 432,
+          "live": 20,
+          "accept": 20,
+          "live_rate": 0.0463,
+          "accept_rate": 0.0463,
+          "offsets": 18,
+          "window_frames": 36,
+          "challenges": 24,
+          "decisions": {
+            "REJECT_LIVENESS": 220,
+            "ACCEPT": 20,
+            "REJECT_MISMATCH": 192
+          },
+          "live_by_challenge": {
+            "turn_right->turn_left->look_up": 7,
+            "turn_right->look_up->turn_left": 7,
+            "look_up->turn_right->turn_left": 6
+          }
+        },
+        "l2_lfw_exhaustive": "0/96",
+        "l2_lfw_delay": {
+          "0": "0/8",
+          "300": "0/8",
+          "600": "0/8",
+          "900": "0/8",
+          "1200": "0/8",
+          "1500": "0/8",
+          "1800": "0/8",
+          "2100": "0/8",
+          "2400": "0/8"
+        },
+        "l2_sweep": {
+          "n": 2000,
+          "live": 127,
+          "live_rate": 0.0635
+        },
+        "genuine": {
+          "n": 2000,
+          "live": 1986,
+          "live_rate": 0.993,
+          "fail_reasons": {
+            "step 1 (turn_left) not completed": 4,
+            "step 3 (look_up) not completed": 3,
+            "step 2 (look_up) not done while its prompt was shown": 2,
+            "step 3 (look_up) not done while its prompt was shown": 2
+          }
+        },
+        "genuine_slow": {
+          "n": 2000,
+          "live": 1985,
+          "live_rate": 0.9925,
+          "fail_reasons": {
+            "step 1 (look_up) not completed": 3,
+            "step 2 (look_up) not done while its prompt was shown": 2,
+            "step 3 (look_up) not completed": 2,
+            "step 1 (look_up) not done while its prompt was shown": 2
+          }
+        },
+        "genuine_by_reaction": {
+          "0.2": 0.995,
+          "0.5": 0.9925,
+          "0.8": 0.99,
+          "1.1": 0.9925,
+          "1.4": 1.0,
+          "1.7": 0.9925,
+          "2.0": 0.99,
+          "2.5": 0.9025,
+          "3.0": 0.0525,
+          "3.5": 0.0
+        },
+        "genuine_video": {
+          "n": 200,
+          "live": 200,
+          "accept": 0,
+          "live_rate": 1.0,
+          "accept_rate": 0.0,
+          "decisions": {
+            "REJECT_MISMATCH": 200
+          },
+          "challenges": 6
+        },
+        "genuine_video_moderate": {
+          "n": 200,
+          "live": 200,
+          "accept": 186,
+          "live_rate": 1.0,
+          "accept_rate": 0.93,
+          "decisions": {
+            "ACCEPT": 186,
+            "REJECT_MISMATCH": 14
+          },
+          "challenges": 6
+        }
+      },
+      "3 steps + pitch gate": {
+        "settings": {
+          "challenge_steps": 3,
+          "liveness_pitch_max_yaw_deg": 25.0,
+          "liveness_window_late_s": 0.8
+        },
+        "n_challenges": 24,
+        "capture_frames": 36,
+        "capture_s": 10.5,
+        "l2_video": {
+          "n": 432,
+          "live": 0,
+          "accept": 0,
+          "live_rate": 0.0,
+          "accept_rate": 0.0,
+          "offsets": 18,
+          "window_frames": 36,
+          "challenges": 24,
+          "decisions": {
+            "REJECT_LIVENESS": 240,
+            "REJECT_MISMATCH": 192
+          },
+          "live_by_challenge": {}
+        },
+        "l2_lfw_exhaustive": "0/96",
+        "l2_lfw_delay": {
+          "0": "0/8",
+          "300": "0/8",
+          "600": "0/8",
+          "900": "0/8",
+          "1200": "0/8",
+          "1500": "0/8",
+          "1800": "0/8",
+          "2100": "0/8",
+          "2400": "0/8"
+        },
+        "l2_sweep": {
+          "n": 2000,
+          "live": 82,
+          "live_rate": 0.041
+        },
+        "genuine": {
+          "n": 2000,
+          "live": 1986,
+          "live_rate": 0.993,
+          "fail_reasons": {
+            "step 3 (look_up) not completed": 5,
+            "step 1 (turn_left) not completed": 4,
+            "step 2 (look_up) not completed": 3,
+            "step 1 (look_up) not completed": 1
+          }
+        },
+        "genuine_slow": {
+          "n": 2000,
+          "live": 1984,
+          "live_rate": 0.992,
+          "fail_reasons": {
+            "step 1 (look_up) not completed": 5,
+            "step 3 (look_up) not completed": 4,
+            "step 2 (look_up) not completed": 3,
+            "step 1 (turn_right) not completed": 1
+          }
+        },
+        "genuine_by_reaction": {
+          "0.2": 0.995,
+          "0.5": 0.9925,
+          "0.8": 0.99,
+          "1.1": 0.9925,
+          "1.4": 1.0,
+          "1.7": 0.9925,
+          "2.0": 0.9875,
+          "2.5": 0.8875,
+          "3.0": 0.0,
+          "3.5": 0.0
+        },
+        "genuine_video": {
+          "n": 200,
+          "live": 200,
+          "accept": 0,
+          "live_rate": 1.0,
+          "accept_rate": 0.0,
+          "decisions": {
+            "REJECT_MISMATCH": 200
+          },
+          "challenges": 6
+        },
+        "genuine_video_moderate": {
+          "n": 200,
+          "live": 200,
+          "accept": 186,
+          "live_rate": 1.0,
+          "accept_rate": 0.93,
+          "decisions": {
+            "ACCEPT": 186,
+            "REJECT_MISMATCH": 14
+          },
+          "challenges": 6
+        }
+      },
+      "3 steps + gate + late 0.5 s": {
+        "settings": {
+          "challenge_steps": 3,
+          "liveness_pitch_max_yaw_deg": 25.0,
+          "liveness_window_late_s": 0.5
+        },
+        "n_challenges": 24,
+        "capture_frames": 36,
+        "capture_s": 10.5,
+        "l2_video": {
+          "n": 432,
+          "live": 0,
+          "accept": 0,
+          "live_rate": 0.0,
+          "accept_rate": 0.0,
+          "offsets": 18,
+          "window_frames": 36,
+          "challenges": 24,
+          "decisions": {
+            "REJECT_LIVENESS": 240,
+            "REJECT_MISMATCH": 192
+          },
+          "live_by_challenge": {}
+        },
+        "l2_lfw_exhaustive": "0/96",
+        "l2_lfw_delay": {
+          "0": "0/8",
+          "300": "0/8",
+          "600": "0/8",
+          "900": "0/8",
+          "1200": "0/8",
+          "1500": "0/8",
+          "1800": "0/8",
+          "2100": "0/8",
+          "2400": "0/8"
+        },
+        "l2_sweep": {
+          "n": 2000,
+          "live": 81,
+          "live_rate": 0.0405
+        },
+        "genuine": {
+          "n": 2000,
+          "live": 1986,
+          "live_rate": 0.993,
+          "fail_reasons": {
+            "step 3 (look_up) not completed": 5,
+            "step 1 (turn_left) not completed": 4,
+            "step 2 (look_up) not completed": 3,
+            "step 1 (look_up) not completed": 1
+          }
+        },
+        "genuine_slow": {
+          "n": 2000,
+          "live": 1984,
+          "live_rate": 0.992,
+          "fail_reasons": {
+            "step 1 (look_up) not completed": 5,
+            "step 3 (look_up) not completed": 4,
+            "step 2 (look_up) not completed": 3,
+            "step 1 (turn_right) not completed": 1
+          }
+        },
+        "genuine_by_reaction": {
+          "0.2": 0.995,
+          "0.5": 0.9925,
+          "0.8": 0.99,
+          "1.1": 0.9925,
+          "1.4": 1.0,
+          "1.7": 0.9925,
+          "2.0": 0.9825,
+          "2.5": 0.865,
+          "3.0": 0.0,
+          "3.5": 0.0
+        },
+        "genuine_video": {
+          "n": 200,
+          "live": 200,
+          "accept": 0,
+          "live_rate": 1.0,
+          "accept_rate": 0.0,
+          "decisions": {
+            "REJECT_MISMATCH": 200
+          },
+          "challenges": 6
+        },
+        "genuine_video_moderate": {
+          "n": 200,
+          "live": 200,
+          "accept": 186,
+          "live_rate": 1.0,
+          "accept_rate": 0.93,
+          "decisions": {
+            "ACCEPT": 186,
+            "REJECT_MISMATCH": 14
+          },
+          "challenges": 6
+        }
+      }
+    }
+  }
+}
