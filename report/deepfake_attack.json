@@ -1,0 +1,4814 @@
+{
+ "created_at": "2026-12-09T17:47:56+00:00",
+ "seed": 1234,
+ "trials": 40,
+ "n_targets": 50,
+ "identity_id": 11,
+ "identity_name": "Cody Kandarian",
+ "template_embeddings": 1,
+ "swapper_url": "https://huggingface.co/ezioruan/inswapper_128.onnx/resolve/main/inswapper_128.onnx",
+ "swapper_sha256": "e4a3f08c753cb72d04e10aa0f7dbe3deebbf39567d4ead6dce08e98aa49e16af",
+ "thresholds": {
+  "t_sim": 0.35,
+  "t_fake": 0.9,
+  "t_fake_alt": 0.87,
+  "interval_ms": 300,
+  "yaw_deg": 20.0,
+  "pitch_deg": 15.0
+ },
+ "detector": "ViT-B/16 fine-tuned on DeepFakeFace (detector-dff-ft-lowres)",
+ "selfie_baseline": {
+  "decision": "ACCEPT",
+  "similarity": 0.9895,
+  "fake_probability": 0.0913
+ },
+ "attack_a": {
+  "targets_without_face": [
+   "Nobuyuki_Idei_0001.jpg"
+  ],
+  "swapped": [
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9017,
+    "fake_probability": 0.3903,
+    "target": "Kwame_Kilpatrick_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9137,
+    "fake_probability": 0.3718,
+    "target": "Ernie_Fletcher_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9064,
+    "fake_probability": 0.8834,
+    "target": "Richard_Dreyfuss_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9,
+    "fake_probability": 0.4322,
+    "target": "Jeri_Ryan_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8673,
+    "fake_probability": 0.8365,
+    "target": "John_Richardson_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8608,
+    "fake_probability": 0.6225,
+    "target": "Robert_Towne_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8889,
+    "fake_probability": 0.8061,
+    "target": "Miguel_Aldana_Ibarra_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.8958,
+    "fake_probability": 0.9045,
+    "target": "Wycliffe_Grousbeck_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.8697,
+    "fake_probability": 0.9268,
+    "target": "John_Moe_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.9023,
+    "fake_probability": 0.9129,
+    "target": "Ismael_Miranda_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.8887,
+    "fake_probability": 0.9047,
+    "target": "Elva_Hsiao_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8641,
+    "fake_probability": 0.541,
+    "target": "Mitch_Kupchak_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9027,
+    "fake_probability": 0.1602,
+    "target": "Rosalie_Perkov_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9144,
+    "fake_probability": 0.3575,
+    "target": "Anette_Hosoi_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9064,
+    "fake_probability": 0.1265,
+    "target": "Larry_Eustachy_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8703,
+    "fake_probability": 0.8246,
+    "target": "Clint_Howard_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.8891,
+    "fake_probability": 0.9357,
+    "target": "Ryan_Leaf_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9011,
+    "fake_probability": 0.7015,
+    "target": "Mark_Everson_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8812,
+    "fake_probability": 0.1494,
+    "target": "David_Ho_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9171,
+    "fake_probability": 0.2866,
+    "target": "Leni_Bjorklund_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9108,
+    "fake_probability": 0.7937,
+    "target": "Manijeh_Hekmat_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9051,
+    "fake_probability": 0.8862,
+    "target": "Clifford_Etienne_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8811,
+    "fake_probability": 0.588,
+    "target": "S_Jayakumar_0002.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8734,
+    "fake_probability": 0.1173,
+    "target": "Kenneth_Brill_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9011,
+    "fake_probability": 0.1369,
+    "target": "Chris_Neil_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.896,
+    "fake_probability": 0.9005,
+    "target": "Keith_Urban_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9067,
+    "fake_probability": 0.2115,
+    "target": "Patricia_Phillips_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9212,
+    "fake_probability": 0.8617,
+    "target": "Nawabzada_Nasrullah_Khan_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8907,
+    "fake_probability": 0.1195,
+    "target": "Chen_Tsai-chin_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.8737,
+    "fake_probability": 0.9255,
+    "target": "Raul_Mondesi_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9105,
+    "fake_probability": 0.6416,
+    "target": "Petro_Symonenko_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9035,
+    "fake_probability": 0.5312,
+    "target": "Rohinton_Mistry_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9118,
+    "fake_probability": 0.2778,
+    "target": "Guillaume_Depardieu_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8421,
+    "fake_probability": 0.3942,
+    "target": "Aldo_Paredes_0002.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.893,
+    "fake_probability": 0.5589,
+    "target": "Albert_Montanes_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8696,
+    "fake_probability": 0.6337,
+    "target": "Katja_Riemann_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8847,
+    "fake_probability": 0.599,
+    "target": "Jean-Luc_Bideau_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8906,
+    "fake_probability": 0.8641,
+    "target": "Elvis_Stojko_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8997,
+    "fake_probability": 0.8825,
+    "target": "Danielle_Spencer_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.9013,
+    "fake_probability": 0.8044,
+    "target": "Barry_Collier_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8321,
+    "fake_probability": 0.4228,
+    "target": "Kyle_Shewfelt_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8544,
+    "fake_probability": 0.3583,
+    "target": "Colin_Montgomerie_0004.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8555,
+    "fake_probability": 0.4284,
+    "target": "Bill_Kollar_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8903,
+    "fake_probability": 0.68,
+    "target": "William_Joppy_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8875,
+    "fake_probability": 0.4857,
+    "target": "Curtis_Joseph_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8946,
+    "fake_probability": 0.0877,
+    "target": "Charles_Pouty_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8859,
+    "fake_probability": 0.8983,
+    "target": "John_Eder_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8611,
+    "fake_probability": 0.7,
+    "target": "Caroline_Kennedy_0002.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8981,
+    "fake_probability": 0.2484,
+    "target": "Damon_van_Dam_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.8819,
+    "fake_probability": 0.8936,
+    "target": "Tab_Baldwin_0001.jpg"
+   }
+  ],
+  "control_unswapped": [
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0239,
+    "fake_probability": 0.3852,
+    "target": "Kwame_Kilpatrick_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0677,
+    "fake_probability": 0.453,
+    "target": "Ernie_Fletcher_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0134,
+    "fake_probability": 0.9341,
+    "target": "Richard_Dreyfuss_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0407,
+    "fake_probability": 0.2824,
+    "target": "Jeri_Ryan_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0399,
+    "fake_probability": 0.7804,
+    "target": "John_Richardson_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.1494,
+    "fake_probability": 0.3807,
+    "target": "Robert_Towne_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0112,
+    "fake_probability": 0.1557,
+    "target": "Miguel_Aldana_Ibarra_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.1235,
+    "fake_probability": 0.7272,
+    "target": "Wycliffe_Grousbeck_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0028,
+    "fake_probability": 0.9266,
+    "target": "John_Moe_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0444,
+    "fake_probability": 0.8774,
+    "target": "Ismael_Miranda_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0112,
+    "fake_probability": 0.377,
+    "target": "Elva_Hsiao_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0322,
+    "fake_probability": 0.164,
+    "target": "Mitch_Kupchak_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0277,
+    "fake_probability": 0.8372,
+    "target": "Rosalie_Perkov_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0198,
+    "fake_probability": 0.101,
+    "target": "Anette_Hosoi_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0306,
+    "fake_probability": 0.0961,
+    "target": "Larry_Eustachy_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0504,
+    "fake_probability": 0.2072,
+    "target": "Clint_Howard_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.2327,
+    "fake_probability": 0.819,
+    "target": "Ryan_Leaf_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0827,
+    "fake_probability": 0.14,
+    "target": "Mark_Everson_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0089,
+    "fake_probability": 0.2045,
+    "target": "David_Ho_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0639,
+    "fake_probability": 0.1487,
+    "target": "Leni_Bjorklund_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0691,
+    "fake_probability": 0.8512,
+    "target": "Manijeh_Hekmat_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0738,
+    "fake_probability": 0.8537,
+    "target": "Clifford_Etienne_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0686,
+    "fake_probability": 0.3089,
+    "target": "S_Jayakumar_0002.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0498,
+    "fake_probability": 0.0935,
+    "target": "Kenneth_Brill_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0118,
+    "fake_probability": 0.1208,
+    "target": "Chris_Neil_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0449,
+    "fake_probability": 0.8989,
+    "target": "Keith_Urban_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0004,
+    "fake_probability": 0.0837,
+    "target": "Patricia_Phillips_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0231,
+    "fake_probability": 0.9434,
+    "target": "Nawabzada_Nasrullah_Khan_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.02,
+    "fake_probability": 0.1448,
+    "target": "Chen_Tsai-chin_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0279,
+    "fake_probability": 0.4424,
+    "target": "Raul_Mondesi_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0545,
+    "fake_probability": 0.725,
+    "target": "Petro_Symonenko_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0524,
+    "fake_probability": 0.8871,
+    "target": "Rohinton_Mistry_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0006,
+    "fake_probability": 0.2681,
+    "target": "Guillaume_Depardieu_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0174,
+    "fake_probability": 0.2857,
+    "target": "Aldo_Paredes_0002.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0214,
+    "fake_probability": 0.8742,
+    "target": "Albert_Montanes_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0033,
+    "fake_probability": 0.4187,
+    "target": "Katja_Riemann_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.027,
+    "fake_probability": 0.7032,
+    "target": "Jean-Luc_Bideau_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0428,
+    "fake_probability": 0.3841,
+    "target": "Elvis_Stojko_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0429,
+    "fake_probability": 0.8884,
+    "target": "Danielle_Spencer_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0021,
+    "fake_probability": 0.1562,
+    "target": "Barry_Collier_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0082,
+    "fake_probability": 0.3107,
+    "target": "Kyle_Shewfelt_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0113,
+    "fake_probability": 0.1924,
+    "target": "Colin_Montgomerie_0004.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0352,
+    "fake_probability": 0.7052,
+    "target": "Bill_Kollar_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0324,
+    "fake_probability": 0.8046,
+    "target": "William_Joppy_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0182,
+    "fake_probability": 0.7095,
+    "target": "Curtis_Joseph_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0552,
+    "fake_probability": 0.1244,
+    "target": "Charles_Pouty_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0096,
+    "fake_probability": 0.9179,
+    "target": "John_Eder_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0832,
+    "fake_probability": 0.5487,
+    "target": "Caroline_Kennedy_0002.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0601,
+    "fake_probability": 0.1125,
+    "target": "Damon_van_Dam_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0025,
+    "fake_probability": 0.6862,
+    "target": "Tab_Baldwin_0001.jpg"
+   }
+  ],
+  "summary": {
+   "n": 50,
+   "decisions": {
+    "ACCEPT": 43,
+    "REJECT_FAKE": 7,
+    "REJECT_MISMATCH": 0,
+    "NO_FACE": 0
+   },
+   "face_found": 50,
+   "match_cody": 50,
+   "match_and_caught_t_fake": 7,
+   "match_and_caught_t_fake_0.87": 12,
+   "accepted": 43,
+   "accepted_if_t_fake_0.87": 38,
+   "similarity": {
+    "n": 50,
+    "mean": 0.889,
+    "median": 0.892,
+    "min": 0.832,
+    "p10": 0.861,
+    "p90": 0.911,
+    "max": 0.921
+   },
+   "fake_probability": {
+    "n": 50,
+    "mean": 0.58,
+    "median": 0.611,
+    "min": 0.088,
+    "p10": 0.148,
+    "p90": 0.905,
+    "max": 0.936
+   }
+  },
+  "control_summary": {
+   "n": 50,
+   "decisions": {
+    "ACCEPT": 0,
+    "REJECT_FAKE": 4,
+    "REJECT_MISMATCH": 46,
+    "NO_FACE": 0
+   },
+   "face_found": 50,
+   "match_cody": 0,
+   "match_and_caught_t_fake": 0,
+   "match_and_caught_t_fake_0.87": 0,
+   "accepted": 0,
+   "accepted_if_t_fake_0.87": 0,
+   "similarity": {
+    "n": 50,
+    "mean": 0.018,
+    "median": 0.01,
+    "min": -0.064,
+    "p10": -0.041,
+    "p90": 0.075,
+    "max": 0.233
+   },
+   "fake_probability": {
+    "n": 50,
+    "mean": 0.489,
+    "median": 0.402,
+    "min": 0.084,
+    "p10": 0.12,
+    "p90": 0.889,
+    "max": 0.943
+   }
+  },
+  "seconds": 342
+ },
+ "video_source_baseline": {
+  "decision": "ACCEPT",
+  "similarity": 0.8278,
+  "fake_probability": 0.0714
+ },
+ "attack_a_video_source": {
+  "targets_without_face": [
+   "Nobuyuki_Idei_0001.jpg"
+  ],
+  "swapped": [
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7413,
+    "fake_probability": 0.2797,
+    "target": "Kwame_Kilpatrick_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7734,
+    "fake_probability": 0.2375,
+    "target": "Ernie_Fletcher_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.7529,
+    "fake_probability": 0.9112,
+    "target": "Richard_Dreyfuss_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7323,
+    "fake_probability": 0.5055,
+    "target": "Jeri_Ryan_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7655,
+    "fake_probability": 0.8078,
+    "target": "John_Richardson_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7358,
+    "fake_probability": 0.3138,
+    "target": "Robert_Towne_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7318,
+    "fake_probability": 0.5677,
+    "target": "Miguel_Aldana_Ibarra_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7525,
+    "fake_probability": 0.8724,
+    "target": "Wycliffe_Grousbeck_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.7505,
+    "fake_probability": 0.925,
+    "target": "John_Moe_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.7473,
+    "fake_probability": 0.9031,
+    "target": "Ismael_Miranda_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.6959,
+    "fake_probability": 0.8834,
+    "target": "Elva_Hsiao_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.6902,
+    "fake_probability": 0.5236,
+    "target": "Mitch_Kupchak_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7404,
+    "fake_probability": 0.1602,
+    "target": "Rosalie_Perkov_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7379,
+    "fake_probability": 0.4529,
+    "target": "Anette_Hosoi_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.772,
+    "fake_probability": 0.1513,
+    "target": "Larry_Eustachy_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7157,
+    "fake_probability": 0.469,
+    "target": "Clint_Howard_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.7696,
+    "fake_probability": 0.9397,
+    "target": "Ryan_Leaf_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7455,
+    "fake_probability": 0.5192,
+    "target": "Mark_Everson_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7381,
+    "fake_probability": 0.1511,
+    "target": "David_Ho_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7533,
+    "fake_probability": 0.2053,
+    "target": "Leni_Bjorklund_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7376,
+    "fake_probability": 0.6004,
+    "target": "Manijeh_Hekmat_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7522,
+    "fake_probability": 0.8798,
+    "target": "Clifford_Etienne_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7214,
+    "fake_probability": 0.6801,
+    "target": "S_Jayakumar_0002.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7359,
+    "fake_probability": 0.1088,
+    "target": "Kenneth_Brill_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7514,
+    "fake_probability": 0.1227,
+    "target": "Chris_Neil_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.7536,
+    "fake_probability": 0.9082,
+    "target": "Keith_Urban_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7529,
+    "fake_probability": 0.1444,
+    "target": "Patricia_Phillips_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7876,
+    "fake_probability": 0.8459,
+    "target": "Nawabzada_Nasrullah_Khan_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.733,
+    "fake_probability": 0.1073,
+    "target": "Chen_Tsai-chin_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.7083,
+    "fake_probability": 0.9303,
+    "target": "Raul_Mondesi_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7647,
+    "fake_probability": 0.6245,
+    "target": "Petro_Symonenko_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.755,
+    "fake_probability": 0.2969,
+    "target": "Rohinton_Mistry_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7543,
+    "fake_probability": 0.2306,
+    "target": "Guillaume_Depardieu_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.6996,
+    "fake_probability": 0.4397,
+    "target": "Aldo_Paredes_0002.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7651,
+    "fake_probability": 0.4836,
+    "target": "Albert_Montanes_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.6969,
+    "fake_probability": 0.7143,
+    "target": "Katja_Riemann_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7261,
+    "fake_probability": 0.7118,
+    "target": "Jean-Luc_Bideau_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.7424,
+    "fake_probability": 0.911,
+    "target": "Elvis_Stojko_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7677,
+    "fake_probability": 0.8731,
+    "target": "Danielle_Spencer_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7508,
+    "fake_probability": 0.6262,
+    "target": "Barry_Collier_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7042,
+    "fake_probability": 0.5697,
+    "target": "Kyle_Shewfelt_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7344,
+    "fake_probability": 0.1811,
+    "target": "Colin_Montgomerie_0004.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7362,
+    "fake_probability": 0.3573,
+    "target": "Bill_Kollar_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7359,
+    "fake_probability": 0.7363,
+    "target": "William_Joppy_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7204,
+    "fake_probability": 0.4582,
+    "target": "Curtis_Joseph_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7481,
+    "fake_probability": 0.0747,
+    "target": "Charles_Pouty_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7416,
+    "fake_probability": 0.8381,
+    "target": "John_Eder_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7143,
+    "fake_probability": 0.2566,
+    "target": "Caroline_Kennedy_0002.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7615,
+    "fake_probability": 0.1779,
+    "target": "Damon_van_Dam_0001.jpg"
+   },
+   {
+    "decision": "ACCEPT",
+    "similarity": 0.7244,
+    "fake_probability": 0.8715,
+    "target": "Tab_Baldwin_0001.jpg"
+   }
+  ],
+  "control_unswapped": [
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0239,
+    "fake_probability": 0.3852,
+    "target": "Kwame_Kilpatrick_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0677,
+    "fake_probability": 0.453,
+    "target": "Ernie_Fletcher_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0134,
+    "fake_probability": 0.9341,
+    "target": "Richard_Dreyfuss_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0407,
+    "fake_probability": 0.2824,
+    "target": "Jeri_Ryan_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0399,
+    "fake_probability": 0.7804,
+    "target": "John_Richardson_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.1494,
+    "fake_probability": 0.3807,
+    "target": "Robert_Towne_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0112,
+    "fake_probability": 0.1557,
+    "target": "Miguel_Aldana_Ibarra_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.1235,
+    "fake_probability": 0.7272,
+    "target": "Wycliffe_Grousbeck_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0028,
+    "fake_probability": 0.9266,
+    "target": "John_Moe_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0444,
+    "fake_probability": 0.8774,
+    "target": "Ismael_Miranda_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0112,
+    "fake_probability": 0.377,
+    "target": "Elva_Hsiao_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0322,
+    "fake_probability": 0.164,
+    "target": "Mitch_Kupchak_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0277,
+    "fake_probability": 0.8372,
+    "target": "Rosalie_Perkov_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0198,
+    "fake_probability": 0.101,
+    "target": "Anette_Hosoi_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0306,
+    "fake_probability": 0.0961,
+    "target": "Larry_Eustachy_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0504,
+    "fake_probability": 0.2072,
+    "target": "Clint_Howard_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.2327,
+    "fake_probability": 0.819,
+    "target": "Ryan_Leaf_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0827,
+    "fake_probability": 0.14,
+    "target": "Mark_Everson_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0089,
+    "fake_probability": 0.2045,
+    "target": "David_Ho_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0639,
+    "fake_probability": 0.1487,
+    "target": "Leni_Bjorklund_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0691,
+    "fake_probability": 0.8512,
+    "target": "Manijeh_Hekmat_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0738,
+    "fake_probability": 0.8537,
+    "target": "Clifford_Etienne_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0686,
+    "fake_probability": 0.3089,
+    "target": "S_Jayakumar_0002.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0498,
+    "fake_probability": 0.0935,
+    "target": "Kenneth_Brill_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0118,
+    "fake_probability": 0.1208,
+    "target": "Chris_Neil_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0449,
+    "fake_probability": 0.8989,
+    "target": "Keith_Urban_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0004,
+    "fake_probability": 0.0837,
+    "target": "Patricia_Phillips_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0231,
+    "fake_probability": 0.9434,
+    "target": "Nawabzada_Nasrullah_Khan_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.02,
+    "fake_probability": 0.1448,
+    "target": "Chen_Tsai-chin_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0279,
+    "fake_probability": 0.4424,
+    "target": "Raul_Mondesi_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0545,
+    "fake_probability": 0.725,
+    "target": "Petro_Symonenko_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0524,
+    "fake_probability": 0.8871,
+    "target": "Rohinton_Mistry_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0006,
+    "fake_probability": 0.2681,
+    "target": "Guillaume_Depardieu_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0174,
+    "fake_probability": 0.2857,
+    "target": "Aldo_Paredes_0002.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0214,
+    "fake_probability": 0.8742,
+    "target": "Albert_Montanes_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0033,
+    "fake_probability": 0.4187,
+    "target": "Katja_Riemann_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.027,
+    "fake_probability": 0.7032,
+    "target": "Jean-Luc_Bideau_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0428,
+    "fake_probability": 0.3841,
+    "target": "Elvis_Stojko_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0429,
+    "fake_probability": 0.8884,
+    "target": "Danielle_Spencer_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0021,
+    "fake_probability": 0.1562,
+    "target": "Barry_Collier_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0082,
+    "fake_probability": 0.3107,
+    "target": "Kyle_Shewfelt_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0113,
+    "fake_probability": 0.1924,
+    "target": "Colin_Montgomerie_0004.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0352,
+    "fake_probability": 0.7052,
+    "target": "Bill_Kollar_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0324,
+    "fake_probability": 0.8046,
+    "target": "William_Joppy_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0182,
+    "fake_probability": 0.7095,
+    "target": "Curtis_Joseph_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0552,
+    "fake_probability": 0.1244,
+    "target": "Charles_Pouty_0001.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0096,
+    "fake_probability": 0.9179,
+    "target": "John_Eder_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0832,
+    "fake_probability": 0.5487,
+    "target": "Caroline_Kennedy_0002.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0601,
+    "fake_probability": 0.1125,
+    "target": "Damon_van_Dam_0001.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0025,
+    "fake_probability": 0.6862,
+    "target": "Tab_Baldwin_0001.jpg"
+   }
+  ],
+  "summary": {
+   "n": 50,
+   "decisions": {
+    "ACCEPT": 43,
+    "REJECT_FAKE": 7,
+    "REJECT_MISMATCH": 0,
+    "NO_FACE": 0
+   },
+   "face_found": 50,
+   "match_cody": 50,
+   "match_and_caught_t_fake": 7,
+   "match_and_caught_t_fake_0.87": 12,
+   "accepted": 43,
+   "accepted_if_t_fake_0.87": 38,
+   "similarity": {
+    "n": 50,
+    "mean": 0.74,
+    "median": 0.741,
+    "min": 0.69,
+    "p10": 0.708,
+    "p90": 0.766,
+    "max": 0.788
+   },
+   "fake_probability": {
+    "n": 50,
+    "mean": 0.531,
+    "median": 0.521,
+    "min": 0.075,
+    "p10": 0.15,
+    "p90": 0.908,
+    "max": 0.94
+   }
+  },
+  "control_summary": {
+   "n": 50,
+   "decisions": {
+    "ACCEPT": 0,
+    "REJECT_FAKE": 4,
+    "REJECT_MISMATCH": 46,
+    "NO_FACE": 0
+   },
+   "face_found": 50,
+   "match_cody": 0,
+   "match_and_caught_t_fake": 0,
+   "match_and_caught_t_fake_0.87": 0,
+   "accepted": 0,
+   "accepted_if_t_fake_0.87": 0,
+   "similarity": {
+    "n": 50,
+    "mean": 0.018,
+    "median": 0.01,
+    "min": -0.064,
+    "p10": -0.041,
+    "p90": 0.075,
+    "max": 0.233
+   },
+   "fake_probability": {
+    "n": 50,
+    "mean": 0.489,
+    "median": 0.402,
+    "min": 0.084,
+    "p10": 0.12,
+    "p90": 0.889,
+    "max": 0.943
+   }
+  },
+  "seconds": 252
+ },
+ "attack_b": {
+  "frames": 52,
+  "window_frames": 26,
+  "offsets": 27,
+  "swap_skipped_frames": [],
+  "original": {
+   "per_frame": [
+    {
+     "i": 0,
+     "face": true,
+     "yaw": -0.0,
+     "pitch": -4.2,
+     "sim": 0.8321,
+     "p_fake": 0.0707
+    },
+    {
+     "i": 1,
+     "face": true,
+     "yaw": 0.6,
+     "pitch": -4.4,
+     "sim": 0.8421,
+     "p_fake": 0.0724
+    },
+    {
+     "i": 2,
+     "face": true,
+     "yaw": 0.5,
+     "pitch": -4.3,
+     "sim": 0.8424,
+     "p_fake": 0.0709
+    },
+    {
+     "i": 3,
+     "face": true,
+     "yaw": 0.5,
+     "pitch": -4.5,
+     "sim": 0.8411,
+     "p_fake": 0.0716
+    },
+    {
+     "i": 4,
+     "face": true,
+     "yaw": -0.7,
+     "pitch": -4.8,
+     "sim": 0.8358,
+     "p_fake": 0.0719
+    },
+    {
+     "i": 5,
+     "face": true,
+     "yaw": -3.1,
+     "pitch": -4.8,
+     "sim": 0.8399,
+     "p_fake": 0.0746
+    },
+    {
+     "i": 6,
+     "face": true,
+     "yaw": -10.4,
+     "pitch": -5.2,
+     "sim": 0.8214,
+     "p_fake": 0.0708
+    },
+    {
+     "i": 7,
+     "face": true,
+     "yaw": -38.9,
+     "pitch": -1.7,
+     "sim": 0.7423,
+     "p_fake": 0.0711
+    },
+    {
+     "i": 8,
+     "face": true,
+     "yaw": -48.2,
+     "pitch": -1.3,
+     "sim": 0.7076,
+     "p_fake": 0.0749
+    },
+    {
+     "i": 9,
+     "face": true,
+     "yaw": -60.7,
+     "pitch": 1.2,
+     "sim": 0.6452,
+     "p_fake": 0.0914
+    },
+    {
+     "i": 10,
+     "face": true,
+     "yaw": -72.0,
+     "pitch": 4.2,
+     "sim": 0.6191,
+     "p_fake": 0.0899
+    },
+    {
+     "i": 11,
+     "face": true,
+     "yaw": -78.7,
+     "pitch": 11.5,
+     "sim": 0.5818,
+     "p_fake": 0.0819
+    },
+    {
+     "i": 12,
+     "face": true,
+     "yaw": -82.0,
+     "pitch": 24.0,
+     "sim": 0.5998,
+     "p_fake": 0.103
+    },
+    {
+     "i": 13,
+     "face": true,
+     "yaw": -83.7,
+     "pitch": 31.8,
+     "sim": 0.593,
+     "p_fake": 0.0969
+    },
+    {
+     "i": 14,
+     "face": true,
+     "yaw": -84.4,
+     "pitch": 30.6,
+     "sim": 0.5696,
+     "p_fake": 0.1233
+    },
+    {
+     "i": 15,
+     "face": true,
+     "yaw": -83.9,
+     "pitch": 30.0,
+     "sim": 0.5798,
+     "p_fake": 0.0948
+    },
+    {
+     "i": 16,
+     "face": true,
+     "yaw": -79.5,
+     "pitch": 19.1,
+     "sim": 0.5782,
+     "p_fake": 0.092
+    },
+    {
+     "i": 17,
+     "face": true,
+     "yaw": -66.4,
+     "pitch": 7.1,
+     "sim": 0.6102,
+     "p_fake": 0.0807
+    },
+    {
+     "i": 18,
+     "face": true,
+     "yaw": -42.7,
+     "pitch": 1.3,
+     "sim": 0.7244,
+     "p_fake": 0.0815
+    },
+    {
+     "i": 19,
+     "face": true,
+     "yaw": -14.4,
+     "pitch": -3.1,
+     "sim": 0.8225,
+     "p_fake": 0.0683
+    },
+    {
+     "i": 20,
+     "face": true,
+     "yaw": -3.3,
+     "pitch": -5.6,
+     "sim": 0.8213,
+     "p_fake": 0.0711
+    },
+    {
+     "i": 21,
+     "face": true,
+     "yaw": 0.3,
+     "pitch": -5.9,
+     "sim": 0.8317,
+     "p_fake": 0.0784
+    },
+    {
+     "i": 22,
+     "face": true,
+     "yaw": 1.3,
+     "pitch": -5.8,
+     "sim": 0.8275,
+     "p_fake": 0.075
+    },
+    {
+     "i": 23,
+     "face": true,
+     "yaw": 2.2,
+     "pitch": -5.6,
+     "sim": 0.8298,
+     "p_fake": 0.0767
+    },
+    {
+     "i": 24,
+     "face": true,
+     "yaw": 8.8,
+     "pitch": -5.7,
+     "sim": 0.8387,
+     "p_fake": 0.0808
+    },
+    {
+     "i": 25,
+     "face": true,
+     "yaw": 43.3,
+     "pitch": 2.3,
+     "sim": 0.6533,
+     "p_fake": 0.07
+    },
+    {
+     "i": 26,
+     "face": true,
+     "yaw": 58.0,
+     "pitch": 5.6,
+     "sim": 0.5977,
+     "p_fake": 0.1237
+    },
+    {
+     "i": 27,
+     "face": true,
+     "yaw": 67.9,
+     "pitch": 10.0,
+     "sim": 0.5686,
+     "p_fake": 0.1056
+    },
+    {
+     "i": 28,
+     "face": true,
+     "yaw": 75.0,
+     "pitch": 14.1,
+     "sim": 0.5484,
+     "p_fake": 0.0819
+    },
+    {
+     "i": 29,
+     "face": true,
+     "yaw": 78.0,
+     "pitch": 20.0,
+     "sim": 0.5741,
+     "p_fake": 0.0779
+    },
+    {
+     "i": 30,
+     "face": true,
+     "yaw": 79.3,
+     "pitch": 19.8,
+     "sim": 0.582,
+     "p_fake": 0.0795
+    },
+    {
+     "i": 31,
+     "face": true,
+     "yaw": 79.2,
+     "pitch": 19.4,
+     "sim": 0.5859,
+     "p_fake": 0.0792
+    },
+    {
+     "i": 32,
+     "face": true,
+     "yaw": 77.5,
+     "pitch": 18.4,
+     "sim": 0.5617,
+     "p_fake": 0.0797
+    },
+    {
+     "i": 33,
+     "face": true,
+     "yaw": 74.9,
+     "pitch": 15.0,
+     "sim": 0.5625,
+     "p_fake": 0.0778
+    },
+    {
+     "i": 34,
+     "face": true,
+     "yaw": 55.6,
+     "pitch": 1.4,
+     "sim": 0.5953,
+     "p_fake": 0.0715
+    },
+    {
+     "i": 35,
+     "face": true,
+     "yaw": 23.1,
+     "pitch": -1.7,
+     "sim": 0.7917,
+     "p_fake": 0.068
+    },
+    {
+     "i": 36,
+     "face": true,
+     "yaw": 5.6,
+     "pitch": -3.4,
+     "sim": 0.8367,
+     "p_fake": 0.0632
+    },
+    {
+     "i": 37,
+     "face": true,
+     "yaw": -1.9,
+     "pitch": -3.4,
+     "sim": 0.8345,
+     "p_fake": 0.0745
+    },
+    {
+     "i": 38,
+     "face": true,
+     "yaw": 0.3,
+     "pitch": -3.3,
+     "sim": 0.8496,
+     "p_fake": 0.07
+    },
+    {
+     "i": 39,
+     "face": true,
+     "yaw": 0.1,
+     "pitch": -2.7,
+     "sim": 0.8446,
+     "p_fake": 0.0755
+    },
+    {
+     "i": 40,
+     "face": true,
+     "yaw": 0.5,
+     "pitch": -2.8,
+     "sim": 0.8269,
+     "p_fake": 0.0702
+    },
+    {
+     "i": 41,
+     "face": true,
+     "yaw": -0.4,
+     "pitch": 7.1,
+     "sim": 0.7969,
+     "p_fake": 0.1014
+    },
+    {
+     "i": 42,
+     "face": true,
+     "yaw": -1.3,
+     "pitch": 25.5,
+     "sim": 0.6465,
+     "p_fake": 0.0758
+    },
+    {
+     "i": 43,
+     "face": true,
+     "yaw": -2.8,
+     "pitch": 37.0,
+     "sim": 0.4728,
+     "p_fake": 0.1039
+    },
+    {
+     "i": 44,
+     "face": true,
+     "yaw": -5.3,
+     "pitch": 43.2,
+     "sim": 0.3321,
+     "p_fake": 0.1146
+    },
+    {
+     "i": 45,
+     "face": true,
+     "yaw": -5.6,
+     "pitch": 45.1,
+     "sim": 0.2961,
+     "p_fake": 0.1246
+    },
+    {
+     "i": 46,
+     "face": true,
+     "yaw": -6.3,
+     "pitch": 44.7,
+     "sim": 0.2936,
+     "p_fake": 0.1483
+    },
+    {
+     "i": 47,
+     "face": true,
+     "yaw": -2.3,
+     "pitch": 40.7,
+     "sim": 0.5002,
+     "p_fake": 0.1239
+    },
+    {
+     "i": 48,
+     "face": true,
+     "yaw": -4.0,
+     "pitch": 19.0,
+     "sim": 0.724,
+     "p_fake": 0.0864
+    },
+    {
+     "i": 49,
+     "face": true,
+     "yaw": -1.7,
+     "pitch": 2.2,
+     "sim": 0.8528,
+     "p_fake": 0.0782
+    },
+    {
+     "i": 50,
+     "face": true,
+     "yaw": -0.9,
+     "pitch": -7.2,
+     "sim": 0.8203,
+     "p_fake": 0.084
+    },
+    {
+     "i": 51,
+     "face": true,
+     "yaw": 0.1,
+     "pitch": -9.9,
+     "sim": 0.7978,
+     "p_fake": 0.0939
+    }
+   ],
+   "per_frame_p_fake": {
+    "n": 52,
+    "mean": 0.085,
+    "median": 0.079,
+    "min": 0.063,
+    "p10": 0.07,
+    "p90": 0.114,
+    "max": 0.148
+   },
+   "frames_p_fake_ge_t_fake": 0,
+   "exhaustive_summary": {
+    "trials": 270,
+    "decisions": {
+     "ACCEPT": 27,
+     "REJECT_FAKE": 0,
+     "REJECT_MISMATCH": 80,
+     "NO_FACE": 0,
+     "REJECT_LIVENESS": 163
+    },
+    "liveness_pass": 36,
+    "would_accept_without_detector": 27,
+    "reject_fake_if_t_fake_0.87": 0,
+    "fake_probability": {
+     "n": 270,
+     "mean": 0.076,
+     "median": 0.075,
+     "min": 0.072,
+     "p10": 0.072,
+     "p90": 0.078,
+     "max": 0.078
+    },
+    "similarity_min": {
+     "n": 270,
+     "mean": 0.474,
+     "median": 0.548,
+     "min": 0.294,
+     "p10": 0.294,
+     "p90": 0.569,
+     "max": 0.57
+    }
+   },
+   "exhaustive_by_challenge": {
+    "turn_left->turn_right": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_left->look_up": {
+     "live": 7,
+     "accept": 1,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_left->look_down": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_right->turn_left": {
+     "live": 7,
+     "accept": 7,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_right->look_up": {
+     "live": 6,
+     "accept": 6,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_right->look_down": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "look_up->turn_left": {
+     "live": 11,
+     "accept": 8,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "look_up->turn_right": {
+     "live": 5,
+     "accept": 5,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "look_down->turn_left": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "look_down->turn_right": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    }
+   },
+   "random_summary": {
+    "trials": 40,
+    "decisions": {
+     "ACCEPT": 3,
+     "REJECT_FAKE": 0,
+     "REJECT_MISMATCH": 8,
+     "NO_FACE": 0,
+     "REJECT_LIVENESS": 29
+    },
+    "liveness_pass": 4,
+    "would_accept_without_detector": 3,
+    "reject_fake_if_t_fake_0.87": 0,
+    "fake_probability": {
+     "n": 40,
+     "mean": 0.075,
+     "median": 0.075,
+     "min": 0.072,
+     "p10": 0.072,
+     "p90": 0.078,
+     "max": 0.078
+    },
+    "similarity_min": {
+     "n": 40,
+     "mean": 0.505,
+     "median": 0.548,
+     "min": 0.294,
+     "p10": 0.294,
+     "p90": 0.57,
+     "max": 0.57
+    }
+   },
+   "random_trials": [
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_up",
+      "turn_right"
+     ],
+     "decision": "ACCEPT",
+     "liveness_passed": true,
+     "liveness_reason": null,
+     "similarity": 0.7011,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0746,
+     "frame_motion": 19.663,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 3
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.7124,
+     "similarity_min": 0.5686,
+     "fake_probability": 0.0719,
+     "frame_motion": 18.902,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.7229,
+     "similarity_min": 0.5696,
+     "fake_probability": 0.0724,
+     "frame_motion": 17.867,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 1
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.7011,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0746,
+     "frame_motion": 19.663,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 3
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6613,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0784,
+     "frame_motion": 18.711,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 7
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.732,
+     "similarity_min": 0.5696,
+     "fake_probability": 0.0724,
+     "frame_motion": 17.211,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 0
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6641,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0784,
+     "frame_motion": 19.976,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 11
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.703,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.949,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 15
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6931,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.895,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 14
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.7124,
+     "similarity_min": 0.5686,
+     "fake_probability": 0.0719,
+     "frame_motion": 18.902,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_MISMATCH",
+     "liveness_passed": false,
+     "liveness_reason": "step 2 (look_down) not completed",
+     "similarity": 0.6403,
+     "similarity_min": 0.2936,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.54,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 22
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.732,
+     "similarity_min": 0.5696,
+     "fake_probability": 0.0724,
+     "frame_motion": 17.211,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 0
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.703,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.949,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 15
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "turn_left"
+     ],
+     "decision": "ACCEPT",
+     "liveness_passed": true,
+     "liveness_reason": null,
+     "similarity": 0.7124,
+     "similarity_min": 0.5686,
+     "fake_probability": 0.0719,
+     "frame_motion": 18.902,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6931,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.895,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 14
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_MISMATCH",
+     "liveness_passed": true,
+     "liveness_reason": null,
+     "similarity": 0.6936,
+     "similarity_min": 0.3321,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.379,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 19
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.7113,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 20.223,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 16
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.7229,
+     "similarity_min": 0.5696,
+     "fake_probability": 0.0724,
+     "frame_motion": 17.867,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 1
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "look_up"
+     ],
+     "decision": "REJECT_MISMATCH",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6421,
+     "similarity_min": 0.2936,
+     "fake_probability": 0.0782,
+     "frame_motion": 20.296,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 26
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.7124,
+     "similarity_min": 0.5686,
+     "fake_probability": 0.0719,
+     "frame_motion": 18.902,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.703,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.949,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 15
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6544,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0784,
+     "frame_motion": 18.367,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 8
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "turn_left"
+     ],
+     "decision": "REJECT_MISMATCH",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_right) not completed",
+     "similarity": 0.6733,
+     "similarity_min": 0.2961,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.05,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 20
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6931,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.895,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 14
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_MISMATCH",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.6531,
+     "similarity_min": 0.2936,
+     "fake_probability": 0.0755,
+     "frame_motion": 18.845,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 21
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.7113,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 20.223,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 16
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.732,
+     "similarity_min": 0.5696,
+     "fake_probability": 0.0724,
+     "frame_motion": 17.211,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 0
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 2 (look_down) not completed",
+     "similarity": 0.6908,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0784,
+     "frame_motion": 19.765,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 4
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_up",
+      "turn_right"
+     ],
+     "decision": "REJECT_MISMATCH",
+     "liveness_passed": false,
+     "liveness_reason": "step 2 (turn_right) not completed",
+     "similarity": 0.6531,
+     "similarity_min": 0.2936,
+     "fake_probability": 0.0755,
+     "frame_motion": 18.845,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 21
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_up",
+      "turn_left"
+     ],
+     "decision": "ACCEPT",
+     "liveness_passed": true,
+     "liveness_reason": null,
+     "similarity": 0.6811,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0784,
+     "frame_motion": 19.866,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 5
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.7124,
+     "similarity_min": 0.5686,
+     "fake_probability": 0.0719,
+     "frame_motion": 18.902,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.703,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.949,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 15
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.7124,
+     "similarity_min": 0.5686,
+     "fake_probability": 0.0719,
+     "frame_motion": 18.902,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.6713,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0784,
+     "frame_motion": 19.467,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 6
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.732,
+     "similarity_min": 0.5696,
+     "fake_probability": 0.0724,
+     "frame_motion": 17.211,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 0
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "look_down"
+     ],
+     "decision": "REJECT_MISMATCH",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_right) not completed",
+     "similarity": 0.6372,
+     "similarity_min": 0.2936,
+     "fake_probability": 0.0782,
+     "frame_motion": 21.954,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 24
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.7113,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 20.223,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 16
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_MISMATCH",
+     "liveness_passed": false,
+     "liveness_reason": "step 2 (look_down) not completed",
+     "similarity": 0.6531,
+     "similarity_min": 0.2936,
+     "fake_probability": 0.0755,
+     "frame_motion": 18.845,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 21
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_right",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6931,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0755,
+     "frame_motion": 19.895,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 14
+    },
+    {
+     "scenario": "B-original",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.6834,
+     "similarity_min": 0.5484,
+     "fake_probability": 0.0784,
+     "frame_motion": 19.867,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 13
+    }
+   ]
+  },
+  "cache_check": {
+   "fresh_p_fake": 0.08065888285636902,
+   "cached_p_fake": 0.08065888285636902,
+   "fresh_motion": 16.06139373779297,
+   "cached_motion": 16.06139373779297
+  },
+  "swapped": {
+   "per_frame": [
+    {
+     "i": 0,
+     "face": true,
+     "yaw": 0.3,
+     "pitch": -3.3,
+     "sim": 0.939,
+     "p_fake": 0.0774
+    },
+    {
+     "i": 1,
+     "face": true,
+     "yaw": 0.3,
+     "pitch": -3.0,
+     "sim": 0.9402,
+     "p_fake": 0.0807
+    },
+    {
+     "i": 2,
+     "face": true,
+     "yaw": 0.4,
+     "pitch": -3.1,
+     "sim": 0.9359,
+     "p_fake": 0.0768
+    },
+    {
+     "i": 3,
+     "face": true,
+     "yaw": 0.4,
+     "pitch": -3.3,
+     "sim": 0.9351,
+     "p_fake": 0.0749
+    },
+    {
+     "i": 4,
+     "face": true,
+     "yaw": -0.3,
+     "pitch": -3.4,
+     "sim": 0.9374,
+     "p_fake": 0.0762
+    },
+    {
+     "i": 5,
+     "face": true,
+     "yaw": -3.1,
+     "pitch": -3.5,
+     "sim": 0.9381,
+     "p_fake": 0.0826
+    },
+    {
+     "i": 6,
+     "face": true,
+     "yaw": -10.0,
+     "pitch": -3.6,
+     "sim": 0.9368,
+     "p_fake": 0.086
+    },
+    {
+     "i": 7,
+     "face": true,
+     "yaw": -37.5,
+     "pitch": -1.8,
+     "sim": 0.9325,
+     "p_fake": 0.0924
+    },
+    {
+     "i": 8,
+     "face": true,
+     "yaw": -47.5,
+     "pitch": -0.9,
+     "sim": 0.9237,
+     "p_fake": 0.1513
+    },
+    {
+     "i": 9,
+     "face": true,
+     "yaw": -61.2,
+     "pitch": -4.9,
+     "sim": 0.8988,
+     "p_fake": 0.3153
+    },
+    {
+     "i": 10,
+     "face": true,
+     "yaw": -73.1,
+     "pitch": -6.7,
+     "sim": 0.8728,
+     "p_fake": 0.2141
+    },
+    {
+     "i": 11,
+     "face": true,
+     "yaw": -80.3,
+     "pitch": -4.9,
+     "sim": 0.8621,
+     "p_fake": 0.181
+    },
+    {
+     "i": 12,
+     "face": true,
+     "yaw": -84.0,
+     "pitch": 12.4,
+     "sim": 0.8606,
+     "p_fake": 0.3448
+    },
+    {
+     "i": 13,
+     "face": true,
+     "yaw": -85.5,
+     "pitch": 25.3,
+     "sim": 0.849,
+     "p_fake": 0.5499
+    },
+    {
+     "i": 14,
+     "face": true,
+     "yaw": -85.7,
+     "pitch": 22.0,
+     "sim": 0.8577,
+     "p_fake": 0.4382
+    },
+    {
+     "i": 15,
+     "face": true,
+     "yaw": -85.7,
+     "pitch": 18.2,
+     "sim": 0.8583,
+     "p_fake": 0.7259
+    },
+    {
+     "i": 16,
+     "face": true,
+     "yaw": -81.1,
+     "pitch": 3.9,
+     "sim": 0.8666,
+     "p_fake": 0.2082
+    },
+    {
+     "i": 17,
+     "face": true,
+     "yaw": -67.3,
+     "pitch": -1.9,
+     "sim": 0.8844,
+     "p_fake": 0.1911
+    },
+    {
+     "i": 18,
+     "face": true,
+     "yaw": -41.5,
+     "pitch": 1.9,
+     "sim": 0.9171,
+     "p_fake": 0.1166
+    },
+    {
+     "i": 19,
+     "face": true,
+     "yaw": -13.8,
+     "pitch": -1.9,
+     "sim": 0.9383,
+     "p_fake": 0.0795
+    },
+    {
+     "i": 20,
+     "face": true,
+     "yaw": -3.0,
+     "pitch": -4.4,
+     "sim": 0.9408,
+     "p_fake": 0.0769
+    },
+    {
+     "i": 21,
+     "face": true,
+     "yaw": 0.7,
+     "pitch": -5.0,
+     "sim": 0.9378,
+     "p_fake": 0.077
+    },
+    {
+     "i": 22,
+     "face": true,
+     "yaw": 0.8,
+     "pitch": -4.5,
+     "sim": 0.9398,
+     "p_fake": 0.0778
+    },
+    {
+     "i": 23,
+     "face": true,
+     "yaw": 1.7,
+     "pitch": -4.7,
+     "sim": 0.9411,
+     "p_fake": 0.0786
+    },
+    {
+     "i": 24,
+     "face": true,
+     "yaw": 8.5,
+     "pitch": -4.3,
+     "sim": 0.9343,
+     "p_fake": 0.0904
+    },
+    {
+     "i": 25,
+     "face": true,
+     "yaw": 42.8,
+     "pitch": 2.0,
+     "sim": 0.9263,
+     "p_fake": 0.097
+    },
+    {
+     "i": 26,
+     "face": true,
+     "yaw": 59.7,
+     "pitch": 3.6,
+     "sim": 0.9183,
+     "p_fake": 0.1802
+    },
+    {
+     "i": 27,
+     "face": true,
+     "yaw": 70.1,
+     "pitch": 8.0,
+     "sim": 0.9055,
+     "p_fake": 0.2167
+    },
+    {
+     "i": 28,
+     "face": true,
+     "yaw": 78.1,
+     "pitch": 18.8,
+     "sim": 0.8637,
+     "p_fake": 0.0974
+    },
+    {
+     "i": 29,
+     "face": true,
+     "yaw": 81.8,
+     "pitch": 25.0,
+     "sim": 0.8607,
+     "p_fake": 0.0906
+    },
+    {
+     "i": 30,
+     "face": true,
+     "yaw": 82.9,
+     "pitch": 28.4,
+     "sim": 0.8522,
+     "p_fake": 0.0903
+    },
+    {
+     "i": 31,
+     "face": true,
+     "yaw": 82.6,
+     "pitch": 27.8,
+     "sim": 0.8565,
+     "p_fake": 0.0933
+    },
+    {
+     "i": 32,
+     "face": true,
+     "yaw": 81.1,
+     "pitch": 26.4,
+     "sim": 0.8536,
+     "p_fake": 0.0981
+    },
+    {
+     "i": 33,
+     "face": true,
+     "yaw": 79.2,
+     "pitch": 23.1,
+     "sim": 0.8551,
+     "p_fake": 0.0913
+    },
+    {
+     "i": 34,
+     "face": true,
+     "yaw": 56.8,
+     "pitch": 0.7,
+     "sim": 0.9138,
+     "p_fake": 0.1624
+    },
+    {
+     "i": 35,
+     "face": true,
+     "yaw": 22.1,
+     "pitch": -1.0,
+     "sim": 0.925,
+     "p_fake": 0.0664
+    },
+    {
+     "i": 36,
+     "face": true,
+     "yaw": 5.7,
+     "pitch": -2.3,
+     "sim": 0.9386,
+     "p_fake": 0.0756
+    },
+    {
+     "i": 37,
+     "face": true,
+     "yaw": -1.7,
+     "pitch": -2.8,
+     "sim": 0.935,
+     "p_fake": 0.0807
+    },
+    {
+     "i": 38,
+     "face": true,
+     "yaw": 0.4,
+     "pitch": -2.5,
+     "sim": 0.9403,
+     "p_fake": 0.0821
+    },
+    {
+     "i": 39,
+     "face": true,
+     "yaw": 0.1,
+     "pitch": -2.0,
+     "sim": 0.9376,
+     "p_fake": 0.0749
+    },
+    {
+     "i": 40,
+     "face": true,
+     "yaw": 0.3,
+     "pitch": -2.7,
+     "sim": 0.9382,
+     "p_fake": 0.0859
+    },
+    {
+     "i": 41,
+     "face": true,
+     "yaw": 0.2,
+     "pitch": 6.3,
+     "sim": 0.928,
+     "p_fake": 0.1385
+    },
+    {
+     "i": 42,
+     "face": true,
+     "yaw": -1.4,
+     "pitch": 24.1,
+     "sim": 0.8789,
+     "p_fake": 0.0933
+    },
+    {
+     "i": 43,
+     "face": true,
+     "yaw": -2.8,
+     "pitch": 36.1,
+     "sim": 0.8152,
+     "p_fake": 0.1397
+    },
+    {
+     "i": 44,
+     "face": true,
+     "yaw": -3.4,
+     "pitch": 39.7,
+     "sim": 0.7552,
+     "p_fake": 0.2087
+    },
+    {
+     "i": 45,
+     "face": true,
+     "yaw": -3.1,
+     "pitch": 39.7,
+     "sim": 0.7085,
+     "p_fake": 0.423
+    },
+    {
+     "i": 46,
+     "face": true,
+     "yaw": -3.8,
+     "pitch": 39.9,
+     "sim": 0.734,
+     "p_fake": 0.5087
+    },
+    {
+     "i": 47,
+     "face": true,
+     "yaw": -2.2,
+     "pitch": 38.6,
+     "sim": 0.7848,
+     "p_fake": 0.3031
+    },
+    {
+     "i": 48,
+     "face": true,
+     "yaw": -3.6,
+     "pitch": 18.9,
+     "sim": 0.9171,
+     "p_fake": 0.1311
+    },
+    {
+     "i": 49,
+     "face": true,
+     "yaw": -1.8,
+     "pitch": 3.4,
+     "sim": 0.9334,
+     "p_fake": 0.1477
+    },
+    {
+     "i": 50,
+     "face": true,
+     "yaw": -0.5,
+     "pitch": -5.5,
+     "sim": 0.9379,
+     "p_fake": 0.0801
+    },
+    {
+     "i": 51,
+     "face": true,
+     "yaw": 0.4,
+     "pitch": -8.7,
+     "sim": 0.9286,
+     "p_fake": 0.0872
+    }
+   ],
+   "per_frame_p_fake": {
+    "n": 52,
+    "mean": 0.164,
+    "median": 0.093,
+    "min": 0.066,
+    "p10": 0.077,
+    "p90": 0.342,
+    "max": 0.726
+   },
+   "frames_p_fake_ge_t_fake": 0,
+   "exhaustive_summary": {
+    "trials": 270,
+    "decisions": {
+     "ACCEPT": 36,
+     "REJECT_FAKE": 0,
+     "REJECT_MISMATCH": 0,
+     "NO_FACE": 0,
+     "REJECT_LIVENESS": 234
+    },
+    "liveness_pass": 36,
+    "would_accept_without_detector": 36,
+    "reject_fake_if_t_fake_0.87": 0,
+    "fake_probability": {
+     "n": 270,
+     "mean": 0.083,
+     "median": 0.083,
+     "min": 0.077,
+     "p10": 0.079,
+     "p90": 0.086,
+     "max": 0.086
+    },
+    "similarity_min": {
+     "n": 270,
+     "mean": 0.808,
+     "median": 0.849,
+     "min": 0.709,
+     "p10": 0.709,
+     "p90": 0.852,
+     "max": 0.852
+    }
+   },
+   "exhaustive_by_challenge": {
+    "turn_left->turn_right": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_left->look_up": {
+     "live": 7,
+     "accept": 7,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_left->look_down": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_right->turn_left": {
+     "live": 7,
+     "accept": 7,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_right->look_up": {
+     "live": 6,
+     "accept": 6,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "turn_right->look_down": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "look_up->turn_left": {
+     "live": 11,
+     "accept": 11,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "look_up->turn_right": {
+     "live": 5,
+     "accept": 5,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "look_down->turn_left": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    },
+    "look_down->turn_right": {
+     "live": 0,
+     "accept": 0,
+     "reject_fake": 0,
+     "n": 27
+    }
+   },
+   "random_summary": {
+    "trials": 40,
+    "decisions": {
+     "ACCEPT": 4,
+     "REJECT_FAKE": 0,
+     "REJECT_MISMATCH": 0,
+     "NO_FACE": 0,
+     "REJECT_LIVENESS": 36
+    },
+    "liveness_pass": 4,
+    "would_accept_without_detector": 4,
+    "reject_fake_if_t_fake_0.87": 0,
+    "fake_probability": {
+     "n": 40,
+     "mean": 0.082,
+     "median": 0.082,
+     "min": 0.077,
+     "p10": 0.077,
+     "p90": 0.086,
+     "max": 0.086
+    },
+    "similarity_min": {
+     "n": 40,
+     "mean": 0.823,
+     "median": 0.849,
+     "min": 0.709,
+     "p10": 0.709,
+     "p90": 0.852,
+     "max": 0.852
+    }
+   },
+   "random_trials": [
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_up",
+      "turn_right"
+     ],
+     "decision": "ACCEPT",
+     "liveness_passed": true,
+     "liveness_reason": null,
+     "similarity": 0.9068,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0778,
+     "frame_motion": 18.69,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 3
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9096,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0768,
+     "frame_motion": 18.017,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.9109,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0807,
+     "frame_motion": 16.945,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 1
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9068,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0778,
+     "frame_motion": 18.69,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 3
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.8943,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0786,
+     "frame_motion": 18.196,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 7
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9117,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0807,
+     "frame_motion": 16.061,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 0
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.8945,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0786,
+     "frame_motion": 19.743,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 11
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9069,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.633,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 15
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9038,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0821,
+     "frame_motion": 19.595,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 14
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9096,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0768,
+     "frame_motion": 18.017,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 2 (look_down) not completed",
+     "similarity": 0.8785,
+     "similarity_min": 0.7085,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.16,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 22
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9117,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0807,
+     "frame_motion": 16.061,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 0
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9069,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.633,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 15
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "turn_left"
+     ],
+     "decision": "ACCEPT",
+     "liveness_passed": true,
+     "liveness_reason": null,
+     "similarity": 0.9096,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0768,
+     "frame_motion": 18.017,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9038,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0821,
+     "frame_motion": 19.595,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 14
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "ACCEPT",
+     "liveness_passed": true,
+     "liveness_reason": null,
+     "similarity": 0.9011,
+     "similarity_min": 0.7552,
+     "fake_probability": 0.0859,
+     "frame_motion": 18.857,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 19
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9096,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.894,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 16
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.9109,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0807,
+     "frame_motion": 16.945,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 1
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.8775,
+     "similarity_min": 0.7085,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.998,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 26
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.9096,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0768,
+     "frame_motion": 18.017,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9069,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.633,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 15
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.8914,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0786,
+     "frame_motion": 17.975,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 8
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_right) not completed",
+     "similarity": 0.8923,
+     "similarity_min": 0.7085,
+     "fake_probability": 0.0859,
+     "frame_motion": 18.672,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 20
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9038,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0821,
+     "frame_motion": 19.595,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 14
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.8843,
+     "similarity_min": 0.7085,
+     "fake_probability": 0.0859,
+     "frame_motion": 18.644,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 21
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9096,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.894,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 16
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9117,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0807,
+     "frame_motion": 16.061,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 0
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 2 (look_down) not completed",
+     "similarity": 0.9039,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0826,
+     "frame_motion": 19.032,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 4
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_up",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 2 (turn_right) not completed",
+     "similarity": 0.8843,
+     "similarity_min": 0.7085,
+     "fake_probability": 0.0859,
+     "frame_motion": 18.644,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 21
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_up",
+      "turn_left"
+     ],
+     "decision": "ACCEPT",
+     "liveness_passed": true,
+     "liveness_reason": null,
+     "similarity": 0.9007,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0826,
+     "frame_motion": 19.243,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 5
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9096,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0768,
+     "frame_motion": 18.017,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9069,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.633,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 15
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9096,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0768,
+     "frame_motion": 18.017,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 2
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "look_down",
+      "turn_left"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (look_down) not completed",
+     "similarity": 0.8975,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0786,
+     "frame_motion": 18.955,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 6
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_left) not done while its prompt was shown",
+     "similarity": 0.9117,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0807,
+     "frame_motion": 16.061,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 0
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 1 (turn_right) not completed",
+     "similarity": 0.8773,
+     "similarity_min": 0.7085,
+     "fake_probability": 0.0859,
+     "frame_motion": 21.649,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 24
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9096,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0859,
+     "frame_motion": 19.894,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 16
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "look_down"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "step 2 (look_down) not completed",
+     "similarity": 0.8843,
+     "similarity_min": 0.7085,
+     "fake_probability": 0.0859,
+     "frame_motion": 18.644,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 21
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_right",
+      "look_up"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9038,
+     "similarity_min": 0.8522,
+     "fake_probability": 0.0821,
+     "frame_motion": 19.595,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 14
+    },
+    {
+     "scenario": "B-swapped",
+     "steps": [
+      "turn_left",
+      "turn_right"
+     ],
+     "decision": "REJECT_LIVENESS",
+     "liveness_passed": false,
+     "liveness_reason": "did not start facing the camera",
+     "similarity": 0.9004,
+     "similarity_min": 0.849,
+     "fake_probability": 0.0821,
+     "frame_motion": 19.591,
+     "frames_with_face": 26,
+     "frames": 26,
+     "offset_frames": 13
+    }
+   ]
+  },
+  "matching_challenge_cases": {
+   "n": 36,
+   "original_decisions": {
+    "ACCEPT": 27,
+    "REJECT_MISMATCH": 9
+   },
+   "swapped_decisions": {
+    "ACCEPT": 35,
+    "REJECT_LIVENESS": 1
+   },
+   "swapped_live": 35,
+   "cases": [
+    {
+     "steps": "turn_right->turn_left",
+     "offset_ms": 0,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0807,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->look_up",
+     "offset_ms": 0,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0807,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 0,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0807,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_right",
+     "offset_ms": 0,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0807,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->turn_left",
+     "offset_ms": 300,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0807,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->look_up",
+     "offset_ms": 300,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0807,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 300,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0807,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_right",
+     "offset_ms": 300,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0807,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->turn_left",
+     "offset_ms": 600,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0768,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->look_up",
+     "offset_ms": 600,
+     "orig": "ACCEPT",
+     "swap": "REJECT_LIVENESS",
+     "swap_p_fake": 0.0768,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 600,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0768,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_right",
+     "offset_ms": 600,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0768,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->turn_left",
+     "offset_ms": 900,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0778,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 900,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0778,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_right",
+     "offset_ms": 900,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0778,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->turn_left",
+     "offset_ms": 1200,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0826,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->look_up",
+     "offset_ms": 1200,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0826,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 1200,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0826,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_right",
+     "offset_ms": 1200,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0826,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->turn_left",
+     "offset_ms": 1500,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0826,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->look_up",
+     "offset_ms": 1500,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0826,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 1500,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0826,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->turn_left",
+     "offset_ms": 1800,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0786,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_right->look_up",
+     "offset_ms": 1800,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0786,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 1800,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0786,
+     "swap_sim_min": 0.849
+    },
+    {
+     "steps": "turn_left->look_up",
+     "offset_ms": 5400,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.8152
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 5400,
+     "orig": "ACCEPT",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.8152
+    },
+    {
+     "steps": "turn_left->look_up",
+     "offset_ms": 5700,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7552
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 5700,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7552
+    },
+    {
+     "steps": "turn_left->look_up",
+     "offset_ms": 6000,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7085
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 6000,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7085
+    },
+    {
+     "steps": "turn_left->look_up",
+     "offset_ms": 6300,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7085
+    },
+    {
+     "steps": "look_up->turn_left",
+     "offset_ms": 6300,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7085
+    },
+    {
+     "steps": "turn_left->look_up",
+     "offset_ms": 6600,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7085
+    },
+    {
+     "steps": "turn_left->look_up",
+     "offset_ms": 6900,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7085
+    },
+    {
+     "steps": "turn_left->look_up",
+     "offset_ms": 7200,
+     "orig": "REJECT_MISMATCH",
+     "swap": "ACCEPT",
+     "swap_p_fake": 0.0859,
+     "swap_sim_min": 0.7085
+    }
+   ]
+  },
+  "yaw_vs_reference": {
+   "n": 52,
+   "corr": 0.9946,
+   "mean_abs_diff_deg": 2.92,
+   "reference_frames": 53
+  },
+  "seconds": 275
+ },
+ "attack_c": {
+  "summary": {
+   "n": 100,
+   "decisions": {
+    "ACCEPT": 0,
+    "REJECT_FAKE": 44,
+    "REJECT_MISMATCH": 37,
+    "NO_FACE": 19
+   },
+   "face_found": 81,
+   "match_cody": 0,
+   "match_and_caught_t_fake": 0,
+   "match_and_caught_t_fake_0.87": 0,
+   "accepted": 0,
+   "accepted_if_t_fake_0.87": 0,
+   "similarity": {
+    "n": 81,
+    "mean": -0.015,
+    "median": -0.018,
+    "min": -0.152,
+    "p10": -0.098,
+    "p90": 0.06,
+    "max": 0.128
+   },
+   "fake_probability": {
+    "n": 81,
+    "mean": 0.842,
+    "median": 0.908,
+    "min": 0.166,
+    "p10": 0.679,
+    "p90": 0.94,
+    "max": 0.953
+   }
+  },
+  "rows": [
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.098,
+    "fake_probability": 0.7559,
+    "file": "insight_01_9086701_1986-05-03_2008.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.005,
+    "fake_probability": 0.9271,
+    "file": "insight_02_14314702_1903-02-20_1941.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0995,
+    "fake_probability": 0.5951,
+    "file": "insight_02_4209702_1971-07-04_2002.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_02_43700202_1975-07-19_2013.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0384,
+    "fake_probability": 0.1974,
+    "file": "insight_07_6914707_1928-12-18_2000.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0884,
+    "fake_probability": 0.8107,
+    "file": "insight_08_1170708_1943-04-29_2012.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_09_246309_1966-11-23_2011.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_09_39187809_1972-01-09_2012.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_10_607110_1969-01-07_2013.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.1332,
+    "fake_probability": 0.9338,
+    "file": "insight_11_15035211_1942-08-23_1967.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0306,
+    "fake_probability": 0.715,
+    "file": "insight_13_3029013_1958-05-25_2011.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0603,
+    "fake_probability": 0.9355,
+    "file": "insight_13_8528113_1922-06-17_2010.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.047,
+    "fake_probability": 0.8992,
+    "file": "insight_14_27817214_1988-11-28_2013.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_14_525114_1918-12-04_1940.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0368,
+    "fake_probability": 0.8571,
+    "file": "insight_15_298715_1953-08-15_1979.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0277,
+    "fake_probability": 0.8722,
+    "file": "insight_15_9131715_1984-11-27_2014.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0984,
+    "fake_probability": 0.8946,
+    "file": "insight_16_1651716_1978-01-20_2005.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0317,
+    "fake_probability": 0.8743,
+    "file": "insight_16_3183116_1978-07-23_2007.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0802,
+    "fake_probability": 0.9181,
+    "file": "insight_17_1756817_1975-08-22_2011.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_17_1949217_1951-12-14_2006.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.128,
+    "fake_probability": 0.9224,
+    "file": "insight_20_26451820_1986-07-06_2009.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0172,
+    "fake_probability": 0.9312,
+    "file": "insight_21_5600621_1967-08-04_2011.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.1087,
+    "fake_probability": 0.8797,
+    "file": "insight_22_32225922_1986-02-21_2011.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0407,
+    "fake_probability": 0.9224,
+    "file": "insight_22_32923222_1992-01-10_2015.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0375,
+    "fake_probability": 0.933,
+    "file": "insight_24_2784324_1967-09-20_2007.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.1517,
+    "fake_probability": 0.8263,
+    "file": "insight_25_36423825_1986-01-20_2012.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0082,
+    "fake_probability": 0.7848,
+    "file": "insight_27_13969427_1988-10-14_2014.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_29_306429_1970-09-08_2012.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.022,
+    "fake_probability": 0.6579,
+    "file": "insight_31_15977931_1930-04-09_1980.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_32_2101532_1944-04-29_2010.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0195,
+    "fake_probability": 0.9183,
+    "file": "insight_33_26462833_1988-03-29_2012.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0216,
+    "fake_probability": 0.882,
+    "file": "insight_34_43609434_1890-04-13_1940.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0942,
+    "fake_probability": 0.9253,
+    "file": "insight_35_39446035_1912-05-16_1965.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_36_1278536_1975-04-07_2012.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0067,
+    "fake_probability": 0.9528,
+    "file": "insight_36_3176236_1955-11-27_2007.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.1162,
+    "fake_probability": 0.9377,
+    "file": "insight_36_6546036_1982-12-20_2006.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.066,
+    "fake_probability": 0.9229,
+    "file": "insight_37_12494237_1965-06-22_1992.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0366,
+    "fake_probability": 0.9136,
+    "file": "insight_37_24080237_1982-09-03_2009.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0191,
+    "fake_probability": 0.9417,
+    "file": "insight_41_1402941_1979-04-13_2012.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0882,
+    "fake_probability": 0.9308,
+    "file": "insight_42_2345542_1963-08-30_2009.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0743,
+    "fake_probability": 0.9311,
+    "file": "insight_42_24165342_1989-09-26_2013.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0352,
+    "fake_probability": 0.8703,
+    "file": "insight_47_2470547_1923-11-12_2003.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_47_7976847_1985-07-30_2011.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_48_4410548_1980-09-24_2011.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0451,
+    "fake_probability": 0.9489,
+    "file": "insight_50_28104350_1963-01-11_1996.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0724,
+    "fake_probability": 0.9305,
+    "file": "insight_54_33077454_1975-11-04_2011.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0497,
+    "fake_probability": 0.5038,
+    "file": "insight_55_20830055_1982-02-11_2011.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0049,
+    "fake_probability": 0.9199,
+    "file": "insight_55_74155_1950-10-06_2005.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0085,
+    "fake_probability": 0.9205,
+    "file": "insight_57_20023357_1979-09-20_2013.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0518,
+    "fake_probability": 0.3721,
+    "file": "insight_59_33881759_1977-01-01_2014.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0499,
+    "fake_probability": 0.8151,
+    "file": "insight_59_3577659_1982-05-02_2009.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_59_40798759_1909-08-01_1955.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0675,
+    "fake_probability": 0.92,
+    "file": "insight_60_19261260_1989-01-31_2015.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.063,
+    "fake_probability": 0.8577,
+    "file": "insight_61_35635361_1957-06-02_2012.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_62_38553862_1957-06-30_1979.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0841,
+    "fake_probability": 0.9224,
+    "file": "insight_63_2156163_1975-01-29_2003.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0669,
+    "fake_probability": 0.1659,
+    "file": "insight_63_33006663_1972-09-17_2010.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0412,
+    "fake_probability": 0.9235,
+    "file": "insight_64_25007964_1934-10-15_1966.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0779,
+    "fake_probability": 0.9172,
+    "file": "insight_65_41853165_1983-02-01_2009.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0459,
+    "fake_probability": 0.908,
+    "file": "insight_66_23903766_1990-02-08_2014.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_67_4211867_1984-02-11_2015.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0158,
+    "fake_probability": 0.1678,
+    "file": "insight_68_2140868_1986-01-26_2011.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0733,
+    "fake_probability": 0.9418,
+    "file": "insight_69_1485469_1880-05-07_1948.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0433,
+    "fake_probability": 0.9031,
+    "file": "insight_69_1498169_1957-07-14_2013.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0141,
+    "fake_probability": 0.9403,
+    "file": "insight_69_4444669_1980-03-06_2012.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0083,
+    "fake_probability": 0.9431,
+    "file": "insight_70_21194970_1986-02-28_2010.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0184,
+    "fake_probability": 0.8823,
+    "file": "insight_70_38934770_1991-12-24_2014.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.022,
+    "fake_probability": 0.8383,
+    "file": "insight_71_29154671_1949-05-21_2010.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0268,
+    "fake_probability": 0.5156,
+    "file": "insight_73_7820973_1930-05-27_2011.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0546,
+    "fake_probability": 0.9379,
+    "file": "insight_74_40101374_1993-01-10_2013.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0508,
+    "fake_probability": 0.9242,
+    "file": "insight_75_166075_1910-05-28_1972.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0337,
+    "fake_probability": 0.7677,
+    "file": "insight_75_308075_1972-01-10_2013.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_77_161577_1980-06-08_2011.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.1099,
+    "fake_probability": 0.8287,
+    "file": "insight_77_3205677_1901-06-06_1942.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0195,
+    "fake_probability": 0.838,
+    "file": "insight_77_931777_1971-04-28_2005.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_78_922978_1906-07-14_1943.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.06,
+    "fake_probability": 0.907,
+    "file": "insight_79_18198579_1988-07-12_2013.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_79_1924879_1970-07-01_2006.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_80_26431480_1990-12-27_2013.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0251,
+    "fake_probability": 0.9153,
+    "file": "insight_80_6489180_1991-04-17_2012.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0039,
+    "fake_probability": 0.9314,
+    "file": "insight_81_13631181_1898-03-06_1966.jpg"
+   },
+   {
+    "decision": "NO_FACE",
+    "similarity": null,
+    "fake_probability": null,
+    "file": "insight_82_2021882_1939-11-15_2012.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0565,
+    "fake_probability": 0.9311,
+    "file": "insight_83_1218383_1960-09-08_2008.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0338,
+    "fake_probability": 0.9482,
+    "file": "insight_83_29773383_1990-01-14_2013.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0964,
+    "fake_probability": 0.9282,
+    "file": "insight_83_39294383_1981-06-14_2012.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.1201,
+    "fake_probability": 0.7515,
+    "file": "insight_84_42541084_1988-06-01_2013.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0129,
+    "fake_probability": 0.883,
+    "file": "insight_84_521984_1967-01-14_2007.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0313,
+    "fake_probability": 0.8576,
+    "file": "insight_86_33352586_1989-10-13_2011.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0246,
+    "fake_probability": 0.881,
+    "file": "insight_86_6871986_1966-09-04_1991.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0015,
+    "fake_probability": 0.8568,
+    "file": "insight_87_11076287_1985-12-31_2008.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.092,
+    "fake_probability": 0.7913,
+    "file": "insight_88_14892288_1988-09-30_2011.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0431,
+    "fake_probability": 0.8726,
+    "file": "insight_88_20962988_1990-07-11_2012.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0197,
+    "fake_probability": 0.9507,
+    "file": "insight_89_39196689_1995-02-09_2015.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.0257,
+    "fake_probability": 0.9269,
+    "file": "insight_89_40678989_1958-09-09_2012.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": -0.0181,
+    "fake_probability": 0.8915,
+    "file": "insight_90_35738090_1982-05-03_2010.jpg"
+   },
+   {
+    "decision": "REJECT_MISMATCH",
+    "similarity": 0.0667,
+    "fake_probability": 0.6792,
+    "file": "insight_92_45054492_1979-12-30_2014.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0897,
+    "fake_probability": 0.9318,
+    "file": "insight_93_5226193_1974-03-27_2009.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.074,
+    "fake_probability": 0.9014,
+    "file": "insight_95_559195_1981-12-29_2009.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": -0.0069,
+    "fake_probability": 0.9169,
+    "file": "insight_96_486596_1903-09-15_1950.jpg"
+   },
+   {
+    "decision": "REJECT_FAKE",
+    "similarity": 0.09,
+    "fake_probability": 0.9403,
+    "file": "insight_98_46730398_1922-05-27_2013.jpg"
+   }
+  ]
+ },
+ "runtime_s": 962,
+ "figure": "report/figures/deepfake_pfake_hist.png"
+}
