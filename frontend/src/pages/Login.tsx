@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AttackLabel, AttemptRecord, ChallengeResponse, LoginResponse } from "../api";
 import { client } from "../client";
+import ErrorAlert from "../components/ErrorAlert";
 import LoginResult from "../components/LoginResult";
+
 import { describeCameraError, useCamera } from "../lib/camera";
 import { formatPercent } from "../lib/images";
+import { OUTCOMES } from "../lib/outcomes";
 import { ATTACK_LABELS, ATTACK_SHORT, STEP_PROMPT } from "../lib/liveness";
 import type { SessionState } from "../lib/session";
 import type { IdentitiesState } from "../lib/useIdentities";
@@ -22,7 +25,7 @@ type Phase =
 
 interface LoginError {
   title: string;
-  message: string;
+  error: unknown;
 }
 
 interface Outcome {
@@ -137,7 +140,7 @@ export default function Login({ identities, session, onGoEnroll }: Props) {
       const [ch, camErr] = await Promise.all([client.loginChallenge(current.identity_id), startCamera()]);
       if (!alive()) return;
       if (camErr) {
-        setError({ title: "Camera unavailable.", message: describeCameraError(camErr.kind) });
+        setError({ title: "Camera unavailable.", error: new Error(describeCameraError(camErr.kind)) });
         stopCamera();
         setPhase({ kind: "idle" });
         return;
@@ -146,7 +149,7 @@ export default function Login({ identities, session, onGoEnroll }: Props) {
     } catch (e) {
       if (!alive()) return;
       stopCamera();
-      setError({ title: "Could not start the login.", message: errMsg(e) });
+      setError({ title: "Could not start the login.", error: e });
       setPhase({ kind: "idle" });
       return;
     }
@@ -209,7 +212,7 @@ export default function Login({ identities, session, onGoEnroll }: Props) {
       }
     } catch (e) {
       if (!alive()) return;
-      setError({ title: "Login request failed.", message: errMsg(e) });
+      setError({ title: "Login request failed.", error: e });
     } finally {
       if (alive()) {
         setPhase({ kind: "idle" });
@@ -297,14 +300,12 @@ export default function Login({ identities, session, onGoEnroll }: Props) {
           <Stage camera={camera} phase={phase} hidden={!!signedIn || session.restoring} />
 
           {error && (
-            <div className="alert alert-error login-error" role="alert">
-              <div>
-                <strong>{error.title}</strong> {error.message}
-              </div>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => void begin()} disabled={busy || !current}>
-                Try again
-              </button>
-            </div>
+            <ErrorAlert
+              title={error.title}
+              error={error.error}
+              onRetry={() => void begin()}
+              disabled={busy || !current}
+            />
           )}
 
           <div className="login-actions">
@@ -569,7 +570,7 @@ function AttemptsTable({
                   <td className="strong">{a.name ?? "—"}</td>
                   <td>{a.attack_label === "unlabeled" ? <span className="muted">—</span> : <span className="label-chip">{ATTACK_SHORT[a.attack_label]}</span>}</td>
                   <td>
-                    <span className={`decision-chip decision-chip-${a.decision === "ACCEPT" ? "ok" : a.decision === "NO_FACE" ? "neutral" : a.decision === "REJECT_MISMATCH" ? "warn" : "bad"}`}>
+                    <span className={`decision-chip decision-chip-${OUTCOMES[a.decision].tone}`} title={OUTCOMES[a.decision].label}>
                       {a.decision}
                     </span>
                   </td>

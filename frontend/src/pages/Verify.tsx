@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { VerifyResponse } from "../api";
 import { client } from "../client";
+import ErrorAlert from "../components/ErrorAlert";
 import ImageInput from "../components/ImageInput";
 import ResultCard from "../components/ResultCard";
 import type { ImageItem } from "../lib/images";
@@ -15,7 +16,7 @@ export default function Verify({ identities, onGoEnroll }: Props) {
   const [selected, setSelected] = useState<string>("");
   const [images, setImages] = useState<ImageItem[]>([]);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
   const [result, setResult] = useState<{ res: VerifyResponse; url: string; name: string } | null>(null);
 
   const list = identities.items;
@@ -23,8 +24,13 @@ export default function Verify({ identities, onGoEnroll }: Props) {
   const current = list.find((i) => String(i.identity_id) === selected) ?? list[0];
   const probe = images[0];
 
-  const submit = async (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
+    void run();
+  };
+
+  const run = async () => {
+    if (busy) return;
     if (!current || !probe) return;
     setBusy(true);
     setError(null);
@@ -37,7 +43,7 @@ export default function Verify({ identities, onGoEnroll }: Props) {
         return { res, url, name: current.name };
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      setError(err);
     } finally {
       setBusy(false);
     }
@@ -90,10 +96,8 @@ export default function Verify({ identities, onGoEnroll }: Props) {
           <ImageInput images={images} onChange={setImages} max={1} disabled={busy} />
         </div>
 
-        {error && (
-          <div className="alert alert-error" role="alert">
-            <strong>Verification failed.</strong> {error}
-          </div>
+        {error !== null && (
+          <ErrorAlert title="Verification failed." error={error} onRetry={() => void run()} disabled={busy || !current || !probe} />
         )}
 
         <div className="actions">
