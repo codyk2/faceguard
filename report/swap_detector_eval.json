@@ -1,0 +1,2372 @@
+{
+ "seed": 1234,
+ "t_fake": 0.9,
+ "t_swap": 0.914294,
+ "login_fake_frames": 3,
+ "login_fake_turned_frames_default": 3,
+ "challenge_steps": 2,
+ "genuine_logins": {
+  "attempt_4": {
+   "identity_id": 11,
+   "logged_decision": "ACCEPT",
+   "logged_p_fake": 0.14784613251686096,
+   "frames": 25,
+   "before": {
+    "decision": "ACCEPT",
+    "p_fake": 0.1478,
+    "fake_frames": [
+     4,
+     5,
+     6
+    ],
+    "latency_ms": 8431,
+    "vit_ms": 759.75
+   },
+   "after_turned0": {
+    "decision": "ACCEPT",
+    "p_fake": 0.7127,
+    "fake_frames": [
+     4,
+     5,
+     6
+    ],
+    "latency_ms": 8584,
+    "vit_ms": 478.87
+   },
+   "after_turned3": {
+    "decision": "ACCEPT",
+    "p_fake": 0.8827,
+    "fake_frames": [
+     4,
+     5,
+     6,
+     23,
+     24,
+     22
+    ],
+    "latency_ms": 9688,
+    "vit_ms": 1126.65
+   }
+  },
+  "attempt_5": {
+   "identity_id": 1,
+   "logged_decision": "REJECT_MISMATCH",
+   "logged_p_fake": 0.3531889021396637,
+   "frames": 25,
+   "before": {
+    "decision": "REJECT_MISMATCH",
+    "p_fake": 0.3532,
+    "fake_frames": [
+     4,
+     3,
+     5
+    ],
+    "latency_ms": 8783,
+    "vit_ms": 648.34
+   },
+   "after_turned0": {
+    "decision": "REJECT_MISMATCH",
+    "p_fake": 0.8893,
+    "fake_frames": [
+     4,
+     3,
+     5
+    ],
+    "latency_ms": 8665,
+    "vit_ms": 528.34
+   },
+   "after_turned3": {
+    "decision": "REJECT_MISMATCH",
+    "p_fake": 0.8893,
+    "fake_frames": [
+     4,
+     3,
+     5,
+     23,
+     22,
+     24
+    ],
+    "latency_ms": 9269,
+    "vit_ms": 1583.97
+   }
+  },
+  "attempt_6": {
+   "identity_id": 11,
+   "logged_decision": "ACCEPT",
+   "logged_p_fake": 0.2496512532234192,
+   "frames": 25,
+   "before": {
+    "decision": "ACCEPT",
+    "p_fake": 0.2497,
+    "fake_frames": [
+     3,
+     4,
+     2
+    ],
+    "latency_ms": 8696,
+    "vit_ms": 678.38
+   },
+   "after_turned0": {
+    "decision": "ACCEPT",
+    "p_fake": 0.8302,
+    "fake_frames": [
+     3,
+     4,
+     2
+    ],
+    "latency_ms": 9349,
+    "vit_ms": 586.78
+   },
+   "after_turned3": {
+    "decision": "ACCEPT",
+    "p_fake": 0.8302,
+    "fake_frames": [
+     3,
+     4,
+     2,
+     21,
+     22,
+     19
+    ],
+    "latency_ms": 9916,
+    "vit_ms": 1053.96
+   }
+  }
+ },
+ "attack_a": {
+  "before": {
+   "ACCEPT": 43,
+   "REJECT_FAKE": 7
+  },
+  "after": {
+   "ACCEPT": 23,
+   "REJECT_FAKE": 27
+  },
+  "control_before": {
+   "REJECT_MISMATCH": 46,
+   "REJECT_FAKE": 4
+  },
+  "control_after": {
+   "REJECT_MISMATCH": 46,
+   "REJECT_FAKE": 4
+  },
+  "rows": [
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9017429351806641,
+    "p_before": 0.3903052806854248,
+    "p_after": 0.697911271475922,
+    "target": "Kwame_Kilpatrick_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.023851875215768814,
+     "p_before": 0.38519445061683655,
+     "p_after": 0.38519445061683655
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9137440919876099,
+    "p_before": 0.37182286381721497,
+    "p_after": 0.6117774428357434,
+    "target": "Ernie_Fletcher_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.06768396496772766,
+     "p_before": 0.45296886563301086,
+     "p_after": 0.45296886563301086
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.9063813090324402,
+    "p_before": 0.88343745470047,
+    "p_after": 0.9371515127582521,
+    "target": "Richard_Dreyfuss_0001.jpg",
+    "control": {
+     "before": "REJECT_FAKE",
+     "after": "REJECT_FAKE",
+     "sim": 0.013358424417674541,
+     "p_before": 0.9340780973434448,
+     "p_after": 0.9340780973434448
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8999844789505005,
+    "p_before": 0.4321846663951874,
+    "p_after": 0.9301782920774033,
+    "target": "Jeri_Ryan_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.040704987943172455,
+     "p_before": 0.2824269235134125,
+     "p_after": 0.2824269235134125
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8672817945480347,
+    "p_before": 0.836465060710907,
+    "p_after": 0.873659295492412,
+    "target": "John_Richardson_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.03993022441864014,
+     "p_before": 0.780370831489563,
+     "p_after": 0.780370831489563
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8608179092407227,
+    "p_before": 0.6224858164787292,
+    "p_after": 0.9851555369899478,
+    "target": "Robert_Towne_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.1493750363588333,
+     "p_before": 0.3806885778903961,
+     "p_after": 0.3806885778903961
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8888654708862305,
+    "p_before": 0.8060683012008667,
+    "p_after": 0.9789793139717944,
+    "target": "Miguel_Aldana_Ibarra_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.011197932064533234,
+     "p_before": 0.15566807985305786,
+     "p_after": 0.5236253006356001
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.8958383798599243,
+    "p_before": 0.9044966101646423,
+    "p_after": 0.9044966101646423,
+    "target": "Wycliffe_Grousbeck_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.12347333133220673,
+     "p_before": 0.7271809577941895,
+     "p_after": 0.7271809577941895
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.8697426319122314,
+    "p_before": 0.9268245100975037,
+    "p_after": 0.9268245100975037,
+    "target": "John_Moe_0001.jpg",
+    "control": {
+     "before": "REJECT_FAKE",
+     "after": "REJECT_FAKE",
+     "sim": 0.0027695447206497192,
+     "p_before": 0.9266011118888855,
+     "p_after": 0.9266011118888855
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.9023425579071045,
+    "p_before": 0.9129045009613037,
+    "p_after": 0.9450154108721136,
+    "target": "Ismael_Miranda_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.044393837451934814,
+     "p_before": 0.8773879408836365,
+     "p_after": 0.8773879408836365
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.8886905908584595,
+    "p_before": 0.9046740531921387,
+    "p_after": 0.9307230819156191,
+    "target": "Elva_Hsiao_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.011247467249631882,
+     "p_before": 0.3769530951976776,
+     "p_after": 0.3769530951976776
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8641149997711182,
+    "p_before": 0.5409512519836426,
+    "p_after": 0.9888734950122302,
+    "target": "Mitch_Kupchak_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.0322209931910038,
+     "p_before": 0.16399843990802765,
+     "p_after": 0.16399843990802765
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.9026999473571777,
+    "p_before": 0.16018368303775787,
+    "p_after": 0.9372978333472246,
+    "target": "Rosalie_Perkov_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.027727263048291206,
+     "p_before": 0.8371579647064209,
+     "p_after": 0.8371579647064209
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9143783450126648,
+    "p_before": 0.3575076758861542,
+    "p_after": 0.8192929800194856,
+    "target": "Anette_Hosoi_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.01977367512881756,
+     "p_before": 0.1010255515575409,
+     "p_after": 0.1010255515575409
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.9064289927482605,
+    "p_before": 0.12645691633224487,
+    "p_after": 0.9671268226719694,
+    "target": "Larry_Eustachy_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.030619589611887932,
+     "p_before": 0.09613168984651566,
+     "p_after": 0.1045844730913212
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8702720999717712,
+    "p_before": 0.8245974183082581,
+    "p_after": 0.9148931636240976,
+    "target": "Clint_Howard_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.050424061715602875,
+     "p_before": 0.20720642805099487,
+     "p_after": 0.20720642805099487
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.8890724182128906,
+    "p_before": 0.9357026815414429,
+    "p_after": 0.9357026815414429,
+    "target": "Ryan_Leaf_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.23273690044879913,
+     "p_before": 0.8190034627914429,
+     "p_after": 0.8190034627914429
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9010717272758484,
+    "p_before": 0.7014718651771545,
+    "p_after": 0.84582974551667,
+    "target": "Mark_Everson_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.08268480002880096,
+     "p_before": 0.14002729952335358,
+     "p_after": 0.14002729952335358
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8812392354011536,
+    "p_before": 0.149409681558609,
+    "p_after": 0.4813433264981973,
+    "target": "David_Ho_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.008891960605978966,
+     "p_before": 0.20454075932502747,
+     "p_after": 0.20454075932502747
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.9170628786087036,
+    "p_before": 0.28655460476875305,
+    "p_after": 0.9885538253721912,
+    "target": "Leni_Bjorklund_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.06394853442907333,
+     "p_before": 0.14871686697006226,
+     "p_after": 0.14871686697006226
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.9108206033706665,
+    "p_before": 0.7936928272247314,
+    "p_after": 0.9445442555413452,
+    "target": "Manijeh_Hekmat_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.06911265850067139,
+     "p_before": 0.8512002825737,
+     "p_after": 0.8512002825737
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9050506949424744,
+    "p_before": 0.8862062096595764,
+    "p_after": 0.8931911613424943,
+    "target": "Clifford_Etienne_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.07381320744752884,
+     "p_before": 0.8537383675575256,
+     "p_after": 0.8537383675575256
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.881094217300415,
+    "p_before": 0.5880099534988403,
+    "p_after": 0.9546957431235773,
+    "target": "S_Jayakumar_0002.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.06863844394683838,
+     "p_before": 0.3088732957839966,
+     "p_after": 0.5402456115015047
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8733524680137634,
+    "p_before": 0.11729545146226883,
+    "p_after": 0.4984204422506638,
+    "target": "Kenneth_Brill_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.04979990795254707,
+     "p_before": 0.09346373379230499,
+     "p_after": 0.09346373379230499
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9011319875717163,
+    "p_before": 0.1369045525789261,
+    "p_after": 0.8150811395637954,
+    "target": "Chris_Neil_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.011764779686927795,
+     "p_before": 0.12076584994792938,
+     "p_after": 0.12076584994792938
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.8960356712341309,
+    "p_before": 0.9004747867584229,
+    "p_after": 0.9607209238127112,
+    "target": "Keith_Urban_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.044887494295835495,
+     "p_before": 0.8988595008850098,
+     "p_after": 0.8988595008850098
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9067271947860718,
+    "p_before": 0.2114996612071991,
+    "p_after": 0.722480476881429,
+    "target": "Patricia_Phillips_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.0004294617101550102,
+     "p_before": 0.08367105573415756,
+     "p_after": 0.08367105573415756
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.9212426543235779,
+    "p_before": 0.8617335557937622,
+    "p_after": 0.9673677388284494,
+    "target": "Nawabzada_Nasrullah_Khan_0001.jpg",
+    "control": {
+     "before": "REJECT_FAKE",
+     "after": "REJECT_FAKE",
+     "sim": 0.023120909929275513,
+     "p_before": 0.9433716535568237,
+     "p_after": 0.9433716535568237
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8907185196876526,
+    "p_before": 0.11946353316307068,
+    "p_after": 0.9408486815761897,
+    "target": "Chen_Tsai-chin_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.01998847909271717,
+     "p_before": 0.14476361870765686,
+     "p_after": 0.14476361870765686
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.8736813068389893,
+    "p_before": 0.9255170822143555,
+    "p_after": 0.9850097672236564,
+    "target": "Raul_Mondesi_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.02789185382425785,
+     "p_before": 0.44241875410079956,
+     "p_after": 0.44241875410079956
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.9104652404785156,
+    "p_before": 0.641607940196991,
+    "p_after": 0.965417739429281,
+    "target": "Petro_Symonenko_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.05445282906293869,
+     "p_before": 0.7249740958213806,
+     "p_after": 0.7249740958213806
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9034841060638428,
+    "p_before": 0.5312158465385437,
+    "p_after": 0.7152241217609995,
+    "target": "Rohinton_Mistry_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.05236288532614708,
+     "p_before": 0.8871026635169983,
+     "p_after": 0.8871026635169983
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.9117546081542969,
+    "p_before": 0.2778182923793793,
+    "p_after": 0.8851410967116438,
+    "target": "Guillaume_Depardieu_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.0005978532135486603,
+     "p_before": 0.26806285977363586,
+     "p_after": 0.26806285977363586
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8421061635017395,
+    "p_before": 0.39423200488090515,
+    "p_after": 0.8154257408990365,
+    "target": "Aldo_Paredes_0002.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.017393074929714203,
+     "p_before": 0.28565356135368347,
+     "p_after": 0.5442057338465607
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8930474519729614,
+    "p_before": 0.5589368343353271,
+    "p_after": 0.8402762665131077,
+    "target": "Albert_Montanes_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.02141391858458519,
+     "p_before": 0.8742445111274719,
+     "p_after": 0.8742445111274719
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8696177005767822,
+    "p_before": 0.633664608001709,
+    "p_after": 0.7326864056130956,
+    "target": "Katja_Riemann_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.003348134458065033,
+     "p_before": 0.418716698884964,
+     "p_after": 0.418716698884964
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.884670615196228,
+    "p_before": 0.5990040898323059,
+    "p_after": 0.9903658778158148,
+    "target": "Jean-Luc_Bideau_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.026978280395269394,
+     "p_before": 0.7031785249710083,
+     "p_after": 0.7031785249710083
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8906495571136475,
+    "p_before": 0.8641097545623779,
+    "p_after": 0.8641097545623779,
+    "target": "Elvis_Stojko_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.04276658594608307,
+     "p_before": 0.38411861658096313,
+     "p_after": 0.38411861658096313
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.899652361869812,
+    "p_before": 0.8825269341468811,
+    "p_after": 0.9982460011366603,
+    "target": "Danielle_Spencer_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.04291627183556557,
+     "p_before": 0.8883967399597168,
+     "p_after": 0.8883967399597168
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.9012677073478699,
+    "p_before": 0.8043661117553711,
+    "p_after": 0.9830862318947148,
+    "target": "Barry_Collier_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.002071782946586609,
+     "p_before": 0.15624411404132843,
+     "p_after": 0.15624411404132843
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8320955038070679,
+    "p_before": 0.4227779805660248,
+    "p_after": 0.9619267345729603,
+    "target": "Kyle_Shewfelt_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.008206335827708244,
+     "p_before": 0.31072109937667847,
+     "p_after": 0.31072109937667847
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8543812036514282,
+    "p_before": 0.3582509160041809,
+    "p_after": 0.858577847446093,
+    "target": "Colin_Montgomerie_0004.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.011322062462568283,
+     "p_before": 0.19242249429225922,
+     "p_after": 0.19242249429225922
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8554651737213135,
+    "p_before": 0.42840835452079773,
+    "p_after": 0.8794691625434838,
+    "target": "Bill_Kollar_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.03518935665488243,
+     "p_before": 0.7051839232444763,
+     "p_after": 0.7051839232444763
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8903412818908691,
+    "p_before": 0.6800374984741211,
+    "p_after": 0.9173802832375693,
+    "target": "William_Joppy_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.03243935480713844,
+     "p_before": 0.8046495318412781,
+     "p_after": 0.8046495318412781
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.8874605894088745,
+    "p_before": 0.48565515875816345,
+    "p_after": 0.9815322560193499,
+    "target": "Curtis_Joseph_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.018152713775634766,
+     "p_before": 0.7095459699630737,
+     "p_after": 0.7095459699630737
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.894634485244751,
+    "p_before": 0.08767750859260559,
+    "p_after": 0.6062865952133434,
+    "target": "Charles_Pouty_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.05518244951963425,
+     "p_before": 0.12439782917499542,
+     "p_after": 0.12439782917499542
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8859044909477234,
+    "p_before": 0.8982873558998108,
+    "p_after": 0.8982873558998108,
+    "target": "John_Eder_0001.jpg",
+    "control": {
+     "before": "REJECT_FAKE",
+     "after": "REJECT_FAKE",
+     "sim": 0.009629830718040466,
+     "p_before": 0.9179081320762634,
+     "p_after": 0.9179081320762634
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8611290454864502,
+    "p_before": 0.6999683380126953,
+    "p_after": 0.7732385675859944,
+    "target": "Caroline_Kennedy_0002.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.08321782201528549,
+     "p_before": 0.5486524701118469,
+     "p_after": 0.5486524701118469
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8981343507766724,
+    "p_before": 0.24842514097690582,
+    "p_after": 0.8901888095584809,
+    "target": "Damon_van_Dam_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.06012779846787453,
+     "p_before": 0.11252211034297943,
+     "p_after": 0.24054017394725286
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.8818532824516296,
+    "p_before": 0.8935782313346863,
+    "p_after": 0.8935782313346863,
+    "target": "Tab_Baldwin_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.0024888236075639725,
+     "p_before": 0.6862149834632874,
+     "p_after": 0.6862149834632874
+    }
+   }
+  ]
+ },
+ "attack_a2": {
+  "before": {
+   "ACCEPT": 43,
+   "REJECT_FAKE": 7
+  },
+  "after": {
+   "ACCEPT": 28,
+   "REJECT_FAKE": 22
+  },
+  "rows": [
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7413190007209778,
+    "p_before": 0.27969300746917725,
+    "p_after": 0.5723535456038801,
+    "target": "Kwame_Kilpatrick_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.023851875215768814,
+     "p_before": 0.38519445061683655,
+     "p_after": 0.38519445061683655
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7734088897705078,
+    "p_before": 0.23754163086414337,
+    "p_after": 0.422877344912052,
+    "target": "Ernie_Fletcher_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.06768396496772766,
+     "p_before": 0.45296886563301086,
+     "p_after": 0.45296886563301086
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.7529439926147461,
+    "p_before": 0.9111597537994385,
+    "p_after": 0.9111597537994385,
+    "target": "Richard_Dreyfuss_0001.jpg",
+    "control": {
+     "before": "REJECT_FAKE",
+     "after": "REJECT_FAKE",
+     "sim": 0.013358424417674541,
+     "p_before": 0.9340780973434448,
+     "p_after": 0.9340780973434448
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7323148250579834,
+    "p_before": 0.5054635405540466,
+    "p_after": 0.8505659108260661,
+    "target": "Jeri_Ryan_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.040704987943172455,
+     "p_before": 0.2824269235134125,
+     "p_after": 0.2824269235134125
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.765498161315918,
+    "p_before": 0.807838499546051,
+    "p_after": 0.807838499546051,
+    "target": "John_Richardson_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.03993022441864014,
+     "p_before": 0.780370831489563,
+     "p_after": 0.780370831489563
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7358207702636719,
+    "p_before": 0.3138260245323181,
+    "p_after": 0.9753212385063184,
+    "target": "Robert_Towne_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.1493750363588333,
+     "p_before": 0.3806885778903961,
+     "p_after": 0.3806885778903961
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7318482995033264,
+    "p_before": 0.5677120685577393,
+    "p_after": 0.9451976325444953,
+    "target": "Miguel_Aldana_Ibarra_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.011197932064533234,
+     "p_before": 0.15566807985305786,
+     "p_after": 0.5236253006356001
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7524546384811401,
+    "p_before": 0.8723508715629578,
+    "p_after": 0.8723508715629578,
+    "target": "Wycliffe_Grousbeck_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.12347333133220673,
+     "p_before": 0.7271809577941895,
+     "p_after": 0.7271809577941895
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.7505362629890442,
+    "p_before": 0.9250299334526062,
+    "p_after": 0.9250299334526062,
+    "target": "John_Moe_0001.jpg",
+    "control": {
+     "before": "REJECT_FAKE",
+     "after": "REJECT_FAKE",
+     "sim": 0.0027695447206497192,
+     "p_before": 0.9266011118888855,
+     "p_after": 0.9266011118888855
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.7472630739212036,
+    "p_before": 0.9031270742416382,
+    "p_after": 0.9191179240921079,
+    "target": "Ismael_Miranda_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.044393837451934814,
+     "p_before": 0.8773879408836365,
+     "p_after": 0.8773879408836365
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.6959279179573059,
+    "p_before": 0.8834260106086731,
+    "p_after": 0.890603661763295,
+    "target": "Elva_Hsiao_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.011247467249631882,
+     "p_before": 0.3769530951976776,
+     "p_after": 0.3769530951976776
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.690199613571167,
+    "p_before": 0.5236392021179199,
+    "p_after": 0.9737945916596462,
+    "target": "Mitch_Kupchak_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.0322209931910038,
+     "p_before": 0.16399843990802765,
+     "p_after": 0.16399843990802765
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7404410243034363,
+    "p_before": 0.16022643446922302,
+    "p_after": 0.730113123737349,
+    "target": "Rosalie_Perkov_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.027727263048291206,
+     "p_before": 0.8371579647064209,
+     "p_after": 0.8371579647064209
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7378723621368408,
+    "p_before": 0.45291098952293396,
+    "p_after": 0.7453770200056239,
+    "target": "Anette_Hosoi_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.01977367512881756,
+     "p_before": 0.1010255515575409,
+     "p_after": 0.1010255515575409
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7720336318016052,
+    "p_before": 0.15128843486309052,
+    "p_after": 0.9667873855761284,
+    "target": "Larry_Eustachy_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.030619589611887932,
+     "p_before": 0.09613168984651566,
+     "p_after": 0.1045844730913212
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7156738638877869,
+    "p_before": 0.46898382902145386,
+    "p_after": 0.9211490809467834,
+    "target": "Clint_Howard_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.050424061715602875,
+     "p_before": 0.20720642805099487,
+     "p_after": 0.20720642805099487
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.7696282863616943,
+    "p_before": 0.9396949410438538,
+    "p_after": 0.9396949410438538,
+    "target": "Ryan_Leaf_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.23273690044879913,
+     "p_before": 0.8190034627914429,
+     "p_after": 0.8190034627914429
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7454836964607239,
+    "p_before": 0.5191619396209717,
+    "p_after": 0.8170051014944463,
+    "target": "Mark_Everson_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.08268480002880096,
+     "p_before": 0.14002729952335358,
+     "p_after": 0.14002729952335358
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.738054633140564,
+    "p_before": 0.15114182233810425,
+    "p_after": 0.4637661728640739,
+    "target": "David_Ho_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.008891960605978966,
+     "p_before": 0.20454075932502747,
+     "p_after": 0.20454075932502747
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7533327341079712,
+    "p_before": 0.2053321748971939,
+    "p_after": 0.9791057801649468,
+    "target": "Leni_Bjorklund_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.06394853442907333,
+     "p_before": 0.14871686697006226,
+     "p_after": 0.14871686697006226
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7375587224960327,
+    "p_before": 0.6004006266593933,
+    "p_after": 0.8715640783304603,
+    "target": "Manijeh_Hekmat_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.06911265850067139,
+     "p_before": 0.8512002825737,
+     "p_after": 0.8512002825737
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.752234935760498,
+    "p_before": 0.8797709345817566,
+    "p_after": 0.9202740602670789,
+    "target": "Clifford_Etienne_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.07381320744752884,
+     "p_before": 0.8537383675575256,
+     "p_after": 0.8537383675575256
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7213867902755737,
+    "p_before": 0.6801312565803528,
+    "p_after": 0.8777731427927161,
+    "target": "S_Jayakumar_0002.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.06863844394683838,
+     "p_before": 0.3088732957839966,
+     "p_after": 0.5402456115015047
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7359054088592529,
+    "p_before": 0.10876228660345078,
+    "p_after": 0.5740635893553704,
+    "target": "Kenneth_Brill_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.04979990795254707,
+     "p_before": 0.09346373379230499,
+     "p_after": 0.09346373379230499
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7513531446456909,
+    "p_before": 0.1226755678653717,
+    "p_after": 0.6473237557607133,
+    "target": "Chris_Neil_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.011764779686927795,
+     "p_before": 0.12076584994792938,
+     "p_after": 0.12076584994792938
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.7536239624023438,
+    "p_before": 0.9081851243972778,
+    "p_after": 0.9226513394274528,
+    "target": "Keith_Urban_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.044887494295835495,
+     "p_before": 0.8988595008850098,
+     "p_after": 0.8988595008850098
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7529309988021851,
+    "p_before": 0.1444016396999359,
+    "p_after": 0.7017388561596567,
+    "target": "Patricia_Phillips_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.0004294617101550102,
+     "p_before": 0.08367105573415756,
+     "p_after": 0.08367105573415756
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7876120805740356,
+    "p_before": 0.8458840847015381,
+    "p_after": 0.9603582007970496,
+    "target": "Nawabzada_Nasrullah_Khan_0001.jpg",
+    "control": {
+     "before": "REJECT_FAKE",
+     "after": "REJECT_FAKE",
+     "sim": 0.023120909929275513,
+     "p_before": 0.9433716535568237,
+     "p_after": 0.9433716535568237
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7329765558242798,
+    "p_before": 0.10730007290840149,
+    "p_after": 0.9081445020990515,
+    "target": "Chen_Tsai-chin_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.01998847909271717,
+     "p_before": 0.14476361870765686,
+     "p_after": 0.14476361870765686
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.7083066701889038,
+    "p_before": 0.9302897453308105,
+    "p_after": 0.9846750086146072,
+    "target": "Raul_Mondesi_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.02789185382425785,
+     "p_before": 0.44241875410079956,
+     "p_after": 0.44241875410079956
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7647350430488586,
+    "p_before": 0.6245487928390503,
+    "p_after": 0.9298535397920571,
+    "target": "Petro_Symonenko_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.05445282906293869,
+     "p_before": 0.7249740958213806,
+     "p_after": 0.7249740958213806
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7550448775291443,
+    "p_before": 0.2969025671482086,
+    "p_after": 0.604472948650584,
+    "target": "Rohinton_Mistry_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.05236288532614708,
+     "p_before": 0.8871026635169983,
+     "p_after": 0.8871026635169983
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7542502284049988,
+    "p_before": 0.2306160032749176,
+    "p_after": 0.748653391612545,
+    "target": "Guillaume_Depardieu_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.0005978532135486603,
+     "p_before": 0.26806285977363586,
+     "p_after": 0.26806285977363586
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.6995836496353149,
+    "p_before": 0.4397476613521576,
+    "p_after": 0.8774124432488309,
+    "target": "Aldo_Paredes_0002.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.017393074929714203,
+     "p_before": 0.28565356135368347,
+     "p_after": 0.5442057338465607
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7651107311248779,
+    "p_before": 0.48364871740341187,
+    "p_after": 0.7964643418588729,
+    "target": "Albert_Montanes_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.02141391858458519,
+     "p_before": 0.8742445111274719,
+     "p_after": 0.8742445111274719
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.6968538761138916,
+    "p_before": 0.7142603397369385,
+    "p_after": 0.7142603397369385,
+    "target": "Katja_Riemann_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.003348134458065033,
+     "p_before": 0.418716698884964,
+     "p_after": 0.418716698884964
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.726088285446167,
+    "p_before": 0.711848258972168,
+    "p_after": 0.9917738903714556,
+    "target": "Jean-Luc_Bideau_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.026978280395269394,
+     "p_before": 0.7031785249710083,
+     "p_after": 0.7031785249710083
+    }
+   },
+   {
+    "before": "REJECT_FAKE",
+    "after": "REJECT_FAKE",
+    "sim": 0.7424207329750061,
+    "p_before": 0.9110199809074402,
+    "p_after": 0.9110199809074402,
+    "target": "Elvis_Stojko_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.04276658594608307,
+     "p_before": 0.38411861658096313,
+     "p_after": 0.38411861658096313
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7676644325256348,
+    "p_before": 0.8731040954589844,
+    "p_after": 0.997984591750557,
+    "target": "Danielle_Spencer_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.04291627183556557,
+     "p_before": 0.8883967399597168,
+     "p_after": 0.8883967399597168
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7508177757263184,
+    "p_before": 0.6261927485466003,
+    "p_after": 0.9769416936552942,
+    "target": "Barry_Collier_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.002071782946586609,
+     "p_before": 0.15624411404132843,
+     "p_after": 0.15624411404132843
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.7041934728622437,
+    "p_before": 0.5696795582771301,
+    "p_after": 0.9263429304591905,
+    "target": "Kyle_Shewfelt_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.008206335827708244,
+     "p_before": 0.31072109937667847,
+     "p_after": 0.31072109937667847
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7344456315040588,
+    "p_before": 0.18113118410110474,
+    "p_after": 0.8219146042360272,
+    "target": "Colin_Montgomerie_0004.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.011322062462568283,
+     "p_before": 0.19242249429225922,
+     "p_after": 0.19242249429225922
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.736231803894043,
+    "p_before": 0.35727062821388245,
+    "p_after": 0.7858721433905902,
+    "target": "Bill_Kollar_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.03518935665488243,
+     "p_before": 0.7051839232444763,
+     "p_after": 0.7051839232444763
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7359254956245422,
+    "p_before": 0.7362680435180664,
+    "p_after": 0.8772947455127795,
+    "target": "William_Joppy_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.03243935480713844,
+     "p_before": 0.8046495318412781,
+     "p_after": 0.8046495318412781
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "REJECT_FAKE",
+    "sim": 0.720391035079956,
+    "p_before": 0.4581770598888397,
+    "p_after": 0.9742714591648104,
+    "target": "Curtis_Joseph_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.018152713775634766,
+     "p_before": 0.7095459699630737,
+     "p_after": 0.7095459699630737
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7481054067611694,
+    "p_before": 0.07470709085464478,
+    "p_after": 0.4144248046801892,
+    "target": "Charles_Pouty_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.05518244951963425,
+     "p_before": 0.12439782917499542,
+     "p_after": 0.12439782917499542
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7415666580200195,
+    "p_before": 0.8380839228630066,
+    "p_after": 0.8380839228630066,
+    "target": "John_Eder_0001.jpg",
+    "control": {
+     "before": "REJECT_FAKE",
+     "after": "REJECT_FAKE",
+     "sim": 0.009629830718040466,
+     "p_before": 0.9179081320762634,
+     "p_after": 0.9179081320762634
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7143405675888062,
+    "p_before": 0.2566496729850769,
+    "p_after": 0.609384153073133,
+    "target": "Caroline_Kennedy_0002.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.08321782201528549,
+     "p_before": 0.5486524701118469,
+     "p_after": 0.5486524701118469
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7615052461624146,
+    "p_before": 0.17792733013629913,
+    "p_after": 0.802396231720047,
+    "target": "Damon_van_Dam_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": 0.06012779846787453,
+     "p_before": 0.11252211034297943,
+     "p_after": 0.24054017394725286
+    }
+   },
+   {
+    "before": "ACCEPT",
+    "after": "ACCEPT",
+    "sim": 0.7243514060974121,
+    "p_before": 0.8714599609375,
+    "p_after": 0.8714599609375,
+    "target": "Tab_Baldwin_0001.jpg",
+    "control": {
+     "before": "REJECT_MISMATCH",
+     "after": "REJECT_MISMATCH",
+     "sim": -0.0024888236075639725,
+     "p_before": 0.6862149834632874,
+     "p_after": 0.6862149834632874
+    }
+   }
+  ]
+ },
+ "attack_c": {
+  "inpainting.zip": {
+   "before": {
+    "REJECT_FAKE": 44,
+    "REJECT_MISMATCH": 36,
+    "NO_FACE": 20
+   },
+   "after": {
+    "REJECT_FAKE": 46,
+    "REJECT_MISMATCH": 34,
+    "NO_FACE": 20
+   }
+  },
+  "insight.zip": {
+   "before": {
+    "NO_FACE": 19,
+    "REJECT_MISMATCH": 37,
+    "REJECT_FAKE": 44
+   },
+   "after": {
+    "NO_FACE": 19,
+    "REJECT_MISMATCH": 30,
+    "REJECT_FAKE": 51
+   }
+  },
+  "text2img.zip": {
+   "before": {
+    "REJECT_MISMATCH": 29,
+    "NO_FACE": 15,
+    "REJECT_FAKE": 56
+   },
+   "after": {
+    "REJECT_MISMATCH": 29,
+    "NO_FACE": 15,
+    "REJECT_FAKE": 56
+   }
+  }
+ },
+ "dff_reals_vs_cody": {
+  "all_before": {
+   "REJECT_MISMATCH": 216,
+   "REJECT_FAKE": 7,
+   "NO_FACE": 77
+  },
+  "all_after": {
+   "REJECT_MISMATCH": 216,
+   "REJECT_FAKE": 7,
+   "NO_FACE": 77
+  },
+  "test_split_before": {
+   "REJECT_MISMATCH": 25,
+   "NO_FACE": 10
+  },
+  "test_split_after": {
+   "REJECT_MISMATCH": 25,
+   "NO_FACE": 10
+  }
+ },
+ "attack_b": {
+  "frames": 52,
+  "window_frames": 26,
+  "offsets": 27,
+  "configs": {
+   "before": {
+    "original": {
+     "exhaustive": {
+      "REJECT_LIVENESS": 182,
+      "ACCEPT": 8,
+      "REJECT_MISMATCH": 80
+     },
+     "random": {
+      "REJECT_LIVENESS": 31,
+      "REJECT_MISMATCH": 8,
+      "ACCEPT": 1
+     },
+     "n_exhaustive": 270,
+     "n_random": 40,
+     "max_p_fake": 0.0784
+    },
+    "swapped": {
+     "exhaustive": {
+      "REJECT_LIVENESS": 256,
+      "ACCEPT": 14
+     },
+     "random": {
+      "REJECT_LIVENESS": 38,
+      "ACCEPT": 2
+     },
+     "n_exhaustive": 270,
+     "n_random": 40,
+     "max_p_fake": 0.0859
+    }
+   },
+   "after_turned0": {
+    "original": {
+     "exhaustive": {
+      "REJECT_LIVENESS": 182,
+      "ACCEPT": 8,
+      "REJECT_MISMATCH": 80
+     },
+     "random": {
+      "REJECT_LIVENESS": 31,
+      "REJECT_MISMATCH": 8,
+      "ACCEPT": 1
+     },
+     "n_exhaustive": 270,
+     "n_random": 40,
+     "max_p_fake": 0.2176
+    },
+    "swapped": {
+     "exhaustive": {
+      "REJECT_LIVENESS": 178,
+      "ACCEPT": 12,
+      "REJECT_FAKE": 80
+     },
+     "random": {
+      "REJECT_LIVENESS": 33,
+      "REJECT_FAKE": 5,
+      "ACCEPT": 2
+     },
+     "n_exhaustive": 270,
+     "n_random": 40,
+     "max_p_fake": 0.9159
+    }
+   },
+   "after_turned3": {
+    "original": {
+     "exhaustive": {
+      "REJECT_LIVENESS": 182,
+      "ACCEPT": 8,
+      "REJECT_MISMATCH": 80
+     },
+     "random": {
+      "REJECT_LIVENESS": 31,
+      "REJECT_MISMATCH": 8,
+      "ACCEPT": 1
+     },
+     "n_exhaustive": 270,
+     "n_random": 40,
+     "max_p_fake": 0.4237
+    },
+    "swapped": {
+     "exhaustive": {
+      "REJECT_FAKE": 160,
+      "REJECT_LIVENESS": 103,
+      "ACCEPT": 7
+     },
+     "random": {
+      "REJECT_FAKE": 29,
+      "REJECT_LIVENESS": 10,
+      "ACCEPT": 1
+     },
+     "n_exhaustive": 270,
+     "n_random": 40,
+     "max_p_fake": 0.9533
+    }
+   }
+  },
+  "cache_check": {
+   "fresh": 0.9533481844675441,
+   "cached": 0.9533481867017436,
+   "fresh_frames": [
+    1,
+    2,
+    3,
+    13,
+    14,
+    15
+   ],
+   "cached_frames": [
+    1,
+    2,
+    3,
+    13,
+    14,
+    15
+   ]
+  },
+  "original_per_frame": [
+   {
+    "yaw": -0.0,
+    "p_vit": 0.0707,
+    "p_swap": 0.0636
+   },
+   {
+    "yaw": 0.6,
+    "p_vit": 0.0724,
+    "p_swap": 0.0723
+   },
+   {
+    "yaw": 0.5,
+    "p_vit": 0.0709,
+    "p_swap": 0.0633
+   },
+   {
+    "yaw": 0.5,
+    "p_vit": 0.0716,
+    "p_swap": 0.1732
+   },
+   {
+    "yaw": -0.7,
+    "p_vit": 0.0719,
+    "p_swap": 0.221
+   },
+   {
+    "yaw": -3.1,
+    "p_vit": 0.0746,
+    "p_swap": 0.1314
+   },
+   {
+    "yaw": -10.4,
+    "p_vit": 0.0708,
+    "p_swap": 0.3124
+   },
+   {
+    "yaw": -38.9,
+    "p_vit": 0.0711,
+    "p_swap": 0.1684
+   },
+   {
+    "yaw": -48.2,
+    "p_vit": 0.0749,
+    "p_swap": 0.1107
+   },
+   {
+    "yaw": -60.7,
+    "p_vit": 0.0914,
+    "p_swap": 0.3462
+   },
+   {
+    "yaw": -72.0,
+    "p_vit": 0.0899,
+    "p_swap": 0.2077
+   },
+   {
+    "yaw": -78.7,
+    "p_vit": 0.0819,
+    "p_swap": 0.3223
+   },
+   {
+    "yaw": -82.0,
+    "p_vit": 0.103,
+    "p_swap": 0.229
+   },
+   {
+    "yaw": -83.7,
+    "p_vit": 0.0969,
+    "p_swap": 0.2121
+   },
+   {
+    "yaw": -84.4,
+    "p_vit": 0.1233,
+    "p_swap": 0.1857
+   },
+   {
+    "yaw": -83.9,
+    "p_vit": 0.0948,
+    "p_swap": 0.1945
+   },
+   {
+    "yaw": -79.5,
+    "p_vit": 0.092,
+    "p_swap": 0.2619
+   },
+   {
+    "yaw": -66.4,
+    "p_vit": 0.0807,
+    "p_swap": 0.3183
+   },
+   {
+    "yaw": -42.7,
+    "p_vit": 0.0815,
+    "p_swap": 0.3331
+   },
+   {
+    "yaw": -14.4,
+    "p_vit": 0.0683,
+    "p_swap": 0.1459
+   },
+   {
+    "yaw": -3.3,
+    "p_vit": 0.0711,
+    "p_swap": 0.1012
+   },
+   {
+    "yaw": 0.3,
+    "p_vit": 0.0784,
+    "p_swap": 0.1862
+   },
+   {
+    "yaw": 1.3,
+    "p_vit": 0.075,
+    "p_swap": 0.1024
+   },
+   {
+    "yaw": 2.2,
+    "p_vit": 0.0767,
+    "p_swap": 0.1921
+   },
+   {
+    "yaw": 8.8,
+    "p_vit": 0.0808,
+    "p_swap": 0.1241
+   },
+   {
+    "yaw": 43.3,
+    "p_vit": 0.07,
+    "p_swap": 0.1155
+   },
+   {
+    "yaw": 58.0,
+    "p_vit": 0.1237,
+    "p_swap": 0.5533
+   },
+   {
+    "yaw": 67.9,
+    "p_vit": 0.1056,
+    "p_swap": 0.5326
+   },
+   {
+    "yaw": 75.0,
+    "p_vit": 0.0819,
+    "p_swap": 0.3711
+   },
+   {
+    "yaw": 78.0,
+    "p_vit": 0.0779,
+    "p_swap": 0.4304
+   },
+   {
+    "yaw": 79.3,
+    "p_vit": 0.0795,
+    "p_swap": 0.1298
+   },
+   {
+    "yaw": 79.2,
+    "p_vit": 0.0792,
+    "p_swap": 0.2165
+   },
+   {
+    "yaw": 77.5,
+    "p_vit": 0.0797,
+    "p_swap": 0.2262
+   },
+   {
+    "yaw": 74.9,
+    "p_vit": 0.0778,
+    "p_swap": 0.2895
+   },
+   {
+    "yaw": 55.6,
+    "p_vit": 0.0715,
+    "p_swap": 0.533
+   },
+   {
+    "yaw": 23.1,
+    "p_vit": 0.068,
+    "p_swap": 0.1312
+   },
+   {
+    "yaw": 5.6,
+    "p_vit": 0.0632,
+    "p_swap": 0.3447
+   },
+   {
+    "yaw": -1.9,
+    "p_vit": 0.0745,
+    "p_swap": 0.1304
+   },
+   {
+    "yaw": 0.3,
+    "p_vit": 0.07,
+    "p_swap": 0.1026
+   },
+   {
+    "yaw": 0.1,
+    "p_vit": 0.0755,
+    "p_swap": 0.1239
+   },
+   {
+    "yaw": 0.5,
+    "p_vit": 0.0702,
+    "p_swap": 0.1213
+   },
+   {
+    "yaw": -0.4,
+    "p_vit": 0.1014,
+    "p_swap": 0.0537
+   },
+   {
+    "yaw": -1.3,
+    "p_vit": 0.0758,
+    "p_swap": 0.0751
+   },
+   {
+    "yaw": -2.8,
+    "p_vit": 0.1039,
+    "p_swap": 0.0174
+   },
+   {
+    "yaw": -5.3,
+    "p_vit": 0.1146,
+    "p_swap": 0.0094
+   },
+   {
+    "yaw": -5.6,
+    "p_vit": 0.1246,
+    "p_swap": 0.0133
+   },
+   {
+    "yaw": -6.3,
+    "p_vit": 0.1483,
+    "p_swap": 0.0145
+   },
+   {
+    "yaw": -2.3,
+    "p_vit": 0.1239,
+    "p_swap": 0.0249
+   },
+   {
+    "yaw": -4.0,
+    "p_vit": 0.0864,
+    "p_swap": 0.1011
+   },
+   {
+    "yaw": -1.7,
+    "p_vit": 0.0782,
+    "p_swap": 0.0757
+   },
+   {
+    "yaw": -0.9,
+    "p_vit": 0.084,
+    "p_swap": 0.1093
+   },
+   {
+    "yaw": 0.1,
+    "p_vit": 0.0939,
+    "p_swap": 0.0491
+   }
+  ],
+  "swapped_per_frame": [
+   {
+    "yaw": 0.3,
+    "p_vit": 0.0774,
+    "p_swap": 0.7764
+   },
+   {
+    "yaw": 0.3,
+    "p_vit": 0.0807,
+    "p_swap": 0.7487
+   },
+   {
+    "yaw": 0.4,
+    "p_vit": 0.0768,
+    "p_swap": 0.7548
+   },
+   {
+    "yaw": 0.4,
+    "p_vit": 0.0749,
+    "p_swap": 0.8155
+   },
+   {
+    "yaw": -0.3,
+    "p_vit": 0.0762,
+    "p_swap": 0.7419
+   },
+   {
+    "yaw": -3.1,
+    "p_vit": 0.0826,
+    "p_swap": 0.7364
+   },
+   {
+    "yaw": -10.0,
+    "p_vit": 0.086,
+    "p_swap": 0.8948
+   },
+   {
+    "yaw": -37.5,
+    "p_vit": 0.0924,
+    "p_swap": 0.9232
+   },
+   {
+    "yaw": -47.5,
+    "p_vit": 0.1513,
+    "p_swap": 0.6332
+   },
+   {
+    "yaw": -61.2,
+    "p_vit": 0.3153,
+    "p_swap": 0.7458
+   },
+   {
+    "yaw": -73.1,
+    "p_vit": 0.2141,
+    "p_swap": 0.8597
+   },
+   {
+    "yaw": -80.3,
+    "p_vit": 0.181,
+    "p_swap": 0.8094
+   },
+   {
+    "yaw": -84.0,
+    "p_vit": 0.3448,
+    "p_swap": 0.9242
+   },
+   {
+    "yaw": -85.5,
+    "p_vit": 0.5499,
+    "p_swap": 0.96
+   },
+   {
+    "yaw": -85.7,
+    "p_vit": 0.4382,
+    "p_swap": 0.901
+   },
+   {
+    "yaw": -85.7,
+    "p_vit": 0.7259,
+    "p_swap": 0.9271
+   },
+   {
+    "yaw": -81.1,
+    "p_vit": 0.2082,
+    "p_swap": 0.8519
+   },
+   {
+    "yaw": -67.3,
+    "p_vit": 0.1911,
+    "p_swap": 0.8732
+   },
+   {
+    "yaw": -41.5,
+    "p_vit": 0.1166,
+    "p_swap": 0.9231
+   },
+   {
+    "yaw": -13.8,
+    "p_vit": 0.0795,
+    "p_swap": 0.8705
+   },
+   {
+    "yaw": -3.0,
+    "p_vit": 0.0769,
+    "p_swap": 0.8341
+   },
+   {
+    "yaw": 0.7,
+    "p_vit": 0.077,
+    "p_swap": 0.8857
+   },
+   {
+    "yaw": 0.8,
+    "p_vit": 0.0778,
+    "p_swap": 0.8723
+   },
+   {
+    "yaw": 1.7,
+    "p_vit": 0.0786,
+    "p_swap": 0.9279
+   },
+   {
+    "yaw": 8.5,
+    "p_vit": 0.0904,
+    "p_swap": 0.5983
+   },
+   {
+    "yaw": 42.8,
+    "p_vit": 0.097,
+    "p_swap": 0.711
+   },
+   {
+    "yaw": 59.7,
+    "p_vit": 0.1802,
+    "p_swap": 0.8732
+   },
+   {
+    "yaw": 70.1,
+    "p_vit": 0.2167,
+    "p_swap": 0.8649
+   },
+   {
+    "yaw": 78.1,
+    "p_vit": 0.0974,
+    "p_swap": 0.9193
+   },
+   {
+    "yaw": 81.8,
+    "p_vit": 0.0906,
+    "p_swap": 0.7906
+   },
+   {
+    "yaw": 82.9,
+    "p_vit": 0.0903,
+    "p_swap": 0.816
+   },
+   {
+    "yaw": 82.6,
+    "p_vit": 0.0933,
+    "p_swap": 0.7823
+   },
+   {
+    "yaw": 81.1,
+    "p_vit": 0.0981,
+    "p_swap": 0.957
+   },
+   {
+    "yaw": 79.2,
+    "p_vit": 0.0913,
+    "p_swap": 0.9058
+   },
+   {
+    "yaw": 56.8,
+    "p_vit": 0.1624,
+    "p_swap": 0.8827
+   },
+   {
+    "yaw": 22.1,
+    "p_vit": 0.0664,
+    "p_swap": 0.6889
+   },
+   {
+    "yaw": 5.7,
+    "p_vit": 0.0756,
+    "p_swap": 0.8526
+   },
+   {
+    "yaw": -1.7,
+    "p_vit": 0.0807,
+    "p_swap": 0.7413
+   },
+   {
+    "yaw": 0.4,
+    "p_vit": 0.0821,
+    "p_swap": 0.7742
+   },
+   {
+    "yaw": 0.1,
+    "p_vit": 0.0749,
+    "p_swap": 0.7676
+   },
+   {
+    "yaw": 0.3,
+    "p_vit": 0.0859,
+    "p_swap": 0.673
+   },
+   {
+    "yaw": 0.2,
+    "p_vit": 0.1385,
+    "p_swap": 0.5423
+   },
+   {
+    "yaw": -1.4,
+    "p_vit": 0.0933,
+    "p_swap": 0.1956
+   },
+   {
+    "yaw": -2.8,
+    "p_vit": 0.1397,
+    "p_swap": 0.1567
+   },
+   {
+    "yaw": -3.4,
+    "p_vit": 0.2087,
+    "p_swap": 0.1348
+   },
+   {
+    "yaw": -3.1,
+    "p_vit": 0.423,
+    "p_swap": 0.2379
+   },
+   {
+    "yaw": -3.8,
+    "p_vit": 0.5087,
+    "p_swap": 0.2006
+   },
+   {
+    "yaw": -2.2,
+    "p_vit": 0.3031,
+    "p_swap": 0.2346
+   },
+   {
+    "yaw": -3.6,
+    "p_vit": 0.1311,
+    "p_swap": 0.3269
+   },
+   {
+    "yaw": -1.8,
+    "p_vit": 0.1477,
+    "p_swap": 0.7151
+   },
+   {
+    "yaw": -0.5,
+    "p_vit": 0.0801,
+    "p_swap": 0.8852
+   },
+   {
+    "yaw": 0.4,
+    "p_vit": 0.0872,
+    "p_swap": 0.6842
+   }
+  ]
+ },
+ "seconds": 1804
+}
