@@ -1,4 +1,4 @@
-.PHONY: deepfake-attack setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight
+.PHONY: deepfake-attack train-swap-detector eval-swap-detector setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight
 
 setup:
 	cd backend && uv sync
@@ -53,3 +53,16 @@ preflight:
 # Final: face-swap deepfakes of an enrolled user (needs data/models/inswapper_128.onnx; see report/deepfake_attack.md)
 deepfake-attack:
 	cd backend && uv run python ../scripts/deepfake_attack.py
+
+# Face-swap head on the ViT's features (needs inswapper_128.onnx + LFW/DFF from `make data`;
+# ~20 min swaps + ~25 min features on 2 CPU cores). Artifact: data/models/swap-head/
+train-swap-detector:
+	cd backend && (OMP_NUM_THREADS=1 uv run python ../scripts/train_swap_detector.py swaps --splits train & \
+		OMP_NUM_THREADS=1 uv run python ../scripts/train_swap_detector.py swaps --splits val test; wait)
+	cd backend && uv run python ../scripts/train_swap_detector.py features
+	cd backend && uv run python ../scripts/train_swap_detector.py train
+	cd backend && uv run python ../scripts/train_swap_detector.py checks
+
+# Before/after of the swap head on the deepfake attacks + genuine logins (report/swap_detector_eval.json)
+eval-swap-detector:
+	cd backend && uv run python ../scripts/eval_swap_detector.py
