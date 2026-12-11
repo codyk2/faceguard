@@ -354,23 +354,24 @@ aside.notes { display: none; }
             <tr><td class="what">Photo</td><td class="how">L1, simulated</td><td class="num">0 / 60</td></tr>
             <tr><td class="what">Replayed video</td><td class="how">L2, simulated</td><td class="num">0 / 40</td></tr>
             <tr><td class="what">Real webcam attacks</td><td class="how"></td><td class="num">[[TBD-REAL-ATTACKS]]</td></tr>
-            <tr><td class="what">Deepfake of enrolled user</td><td class="how"></td><td class="num">[[TBD-DEEPFAKE]]</td></tr>
+            <tr><td class="what">Deepfake photo of user</td><td class="how">face swap</td><td class="num">23 / 50</td></tr>
+            <tr><td class="what">Deepfake video of user</td><td class="how">face swap, head turns</td><td class="num">7 / 270</td></tr>
         </table>
         <span class="page">6</span>
-        <aside class="notes">Speaker: Cody. In simulation no photo or replay attack got in: 0 of 60 photo attempts and 0 of 40 replays, all stopped by liveness or the fake detector. On the real webcam, [[TBD-REAL-ATTACKS]]; a deepfake of an enrolled user, [[TBD-DEEPFAKE]].</aside>
+        <aside class="notes">Speaker: Cody. In simulation no photo or replay attack got in: 0 of 60 photo attempts and 0 of 40 replays, all stopped by liveness or the fake detector. On the real webcam, [[TBD-REAL-ATTACKS]]; face-swap deepfakes of an enrolled user are our weak spot: our added swap detector cut accepted swapped photos from 43 to 23 of 50 and swapped head-turn videos from 14 to 7 of 270.</aside>
     </section>
 
     <!-- === 7. WHERE IT BREAKS === -->
     <section class="slide">
         <h2>Where it breaks.</h2>
         <div class="list">
-            <p>Lucky replay <span>&nbsp;~11% accepted</span></p>
-            <p>Detector <span>&nbsp;catches 52% of fakes</span></p>
+            <p>Face swaps <span>&nbsp;23 of 50 accepted</span></p>
+            <p>Real faces <span>&nbsp;near the fake threshold</span></p>
+            <p>Lucky replay <span>&nbsp;~3% accepted</span></p>
             <p>Virtual camera <span>&nbsp;no defense</span></p>
-            <p>Users <span>&nbsp;tested on two people</span></p>
         </div>
         <span class="page">7</span>
-        <aside class="notes">Speaker: Cody. A real head-turn recording passed about 11% of challenges as full accepts. At about 5% false positives the detector catches only half of in-domain fakes, a deepfake injected through a virtual camera skips the webcam entirely, and our user study was just the two of us.</aside>
+        <aside class="notes">Speaker: Raleigh. Face swaps of an enrolled person still get in about half the time, because the swap keeps the person's identity and our detector was trained on other generators. Our real webcam frames score close to the fake threshold (0.83 to 0.89 vs 0.90), so a genuine user can be rejected. Replays of a real head-turn recording dropped from about 11% to 3% after the yaw-gate fix. A virtual camera skips the webcam entirely, and we tested on just the two of us.</aside>
     </section>
 
     <!-- === 8. LIVE DEMO === -->
