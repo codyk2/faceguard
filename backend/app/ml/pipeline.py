@@ -16,8 +16,9 @@ from app.ml.interfaces import (
     NoFaceError,
     SequenceAnalysis,
     VerifyResult,
-    most_frontal,
+    fake_frame_indices,
 )
+from app.ml.swap_detector import calibrate
 from app.schemas import Decision
 
 
@@ -35,18 +36,43 @@ def decide(similarity: float, fake_probability: float, cfg: Settings) -> Decisio
 
 
 class FaceGuardPipeline:
-    def __init__(self, preprocessor, verifier, detector, cfg: Settings | None = None):
+    def __init__(self, preprocessor, verifier, detector, cfg: Settings | None = None, swap_head=None):
         self.cfg = cfg or default_settings
+        # Optional face-swap head on the ViT's features (app/ml/swap_detector.py). None ->
+        # the pipeline behaves exactly as with the ViT alone.
+        self.swap_head = swap_head
         self.preprocessor = preprocessor
         self.verifier = verifier
         self.detector = detector
         self.verifier_name: str = getattr(verifier, "name", type(verifier).__name__)
         self.detector_name: str = getattr(detector, "name", type(detector).__name__)
+        if swap_head is not None:
+            self.detector_name += f" + {getattr(swap_head, 'name', 'swap head')}"
         self.sequence_workers: int = 2  # 16 frames 640x480: ~3.0 s serial, ~2.2 s with 2-4 workers
         self.device: str = (
             f"verifier={getattr(verifier, 'device', 'cpu')}, "
             f"detector={getattr(detector, 'device', 'cpu')}"
         )
+
+    def combine(self, p_vit: float, p_swap: float | None) -> float:
+        """Decision P(fake): the ViT's, or max(ViT, swap head mapped so its calibrated
+        threshold t_swap lands on T_FAKE). REJECT_FAKE <=> either model fires."""
+        if p_swap is None or self.swap_head is None:
+            return float(p_vit)
+        return max(float(p_vit), calibrate(p_swap, self.swap_head.t_swap, self.cfg.t_fake))
+
+    def score_crops(self, crops: list) -> list[tuple[float, str, float | None]]:
+        """[(P(fake) of the ViT, label, P(swap) or None)] for RGB face crops."""
+        if not crops:
+            return []
+        if self.swap_head is None:
+            return [(*self.detector.predict(c), None) for c in crops]
+        probs, labels, feats = self.detector.predict_with_features(crops, self.swap_head.blocks)
+        swaps = self.swap_head.score(feats)
+        return [(float(p), lab, float(q)) for p, lab, q in zip(probs, labels, swaps)]
+
+    def score_crop(self, crop) -> tuple[float, str, float | None]:
+        return self.score_crops([crop])[0]
 
     def analyze(self, image_bytes: bytes) -> FaceAnalysis:
         from app.ml.preprocess import decode_image
@@ -62,7 +88,8 @@ class FaceGuardPipeline:
         t_embed = _ms(t0)
 
         t0 = time.perf_counter()
-        p_fake, label = self.detector.predict(face.fake_crop)
+        p_vit, label, p_swap = self.score_crop(face.fake_crop)
+        p_fake = self.combine(p_vit, p_swap)
         t_fake = _ms(t0)
 
         return FaceAnalysis(
@@ -127,7 +154,8 @@ class FaceGuardPipeline:
 
     def analyze_sequence(self, frames: list[bytes], n_fake: int = 3) -> SequenceAnalysis:
         """Per-frame work runs on a small thread pool (ONNX Runtime releases the GIL);
-        the ViT runs only on the n_fake most frontal frames."""
+        the ViT runs only on the n_fake most frontal frames (plus, with the swap head, the
+        cfg.login_fake_turned_frames most turned ones)."""
         from concurrent.futures import ThreadPoolExecutor
 
         from app.ml.liveness import frame_motion
@@ -142,12 +170,13 @@ class FaceGuardPipeline:
         t_frames = _ms(t_total)
 
         t0 = time.perf_counter()
-        idx = most_frontal(out, n_fake)
+        n_turned = self.cfg.login_fake_turned_frames if self.swap_head is not None else 0
+        idx = fake_frame_indices(out, n_fake, n_turned)
         probs = []
-        for i in idx:
-            p, _label = self.detector.predict(fake_crops[i])
-            out[i].fake_probability = float(p)
-            probs.append(float(p))
+        for i, (p_vit, _label, p_swap) in zip(idx, self.score_crops([fake_crops[i] for i in idx])):
+            p = self.combine(p_vit, p_swap)
+            out[i].fake_probability = p
+            probs.append(p)
         t_fake = _ms(t0)
 
         return SequenceAnalysis(
@@ -160,13 +189,16 @@ class FaceGuardPipeline:
         )
 
 def load_pipeline(detector_model_id: str | None = None, cfg: Settings | None = None) -> FaceGuardPipeline:
-    """Load InsightFace (CPU, ONNX Runtime) and the ViT detector (MPS if available)."""
+    """Load InsightFace (CPU, ONNX Runtime), the ViT detector (MPS if available) and, if
+    enabled and present, the swap head."""
     from app.ml.detector import ViTFakeDetector
     from app.ml.preprocess import FacePreprocessor
+    from app.ml.swap_detector import load_swap_head
     from app.ml.verifier import ArcFaceVerifier
 
     cfg = cfg or default_settings
     pre = FacePreprocessor(cfg)
     verifier = ArcFaceVerifier(pre.rec_model, device=pre.device)
     detector = ViTFakeDetector(detector_model_id or cfg.detector_model_id)
-    return FaceGuardPipeline(pre, verifier, detector, cfg)
+    swap_head = load_swap_head(cfg.swap_detector_enabled)
+    return FaceGuardPipeline(pre, verifier, detector, cfg, swap_head=swap_head)

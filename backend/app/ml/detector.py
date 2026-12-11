@@ -70,3 +70,17 @@ class ViTFakeDetector:
         p_fake = float(probs[self.fake_index])
         label = self.id2label[int(torch.argmax(probs))]
         return p_fake, label
+
+    @torch.inference_mode()
+    def predict_with_features(self, images: list[Image.Image], blocks: list[str]):
+        """Batched: ([P(fake)], [label], features) for RGB crops. Same ViT forward pass as
+        predict(), plus hidden-state features for the swap head (app/ml/swap_detector.py)."""
+        from app.ml.swap_detector import features_from_hidden
+
+        images = [im if im.mode == "RGB" else im.convert("RGB") for im in images]
+        inputs = self.processor(images=images, return_tensors="pt")
+        out = self.model(pixel_values=inputs["pixel_values"].to(self.device), output_hidden_states=True)
+        probs = torch.softmax(out.logits.float(), dim=-1).cpu()
+        p_fake = [float(p[self.fake_index]) for p in probs]
+        labels = [self.id2label[int(torch.argmax(p))] for p in probs]
+        return p_fake, labels, features_from_hidden(out.hidden_states, blocks=blocks)
