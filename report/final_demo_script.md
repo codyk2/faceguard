@@ -113,6 +113,7 @@ R: "To sum up: identity, real image and liveness are all checked on every login.
 |---|---|
 | Camera preview black or "Camera unavailable" | Close other camera apps. Chrome lock icon > Camera > Allow, then reload. macOS: System Settings > Privacy & Security > Camera > Chrome on. |
 | "Could not start the login" / "Login request failed" / identities won't load | Backend is down. Ctrl-C, then `make backend`; the models load in about 10 to 20 s. Run `make preflight` to warm it, then click **Try again**. |
+| Genuine login (you or the volunteer) rejected as **suspected fake** | The face-swap detector is on and genuine webcam frames score close to its threshold (0.83 to 0.89 vs 0.90). Say so honestly (it is our known false-reject risk), retry once facing a bright light. If it repeats: Ctrl-C the backend, restart with `FACEGUARD_SWAP_DETECTOR=0 make backend`, and continue. |
 | First login or enroll is very slow | Cold models. Run `make preflight` (warms the server), or do one throwaway login. While you wait, talk through the pipeline slide. |
 | **NO_FACE** | Not enough light, or the face is too small (min 60 px). Move closer, light from the front, keep the face in the oval during "Look straight". |
 | Genuine user gets **REJECT_LIVENESS** "step N not completed" | Turn further (past 20 degrees) while the prompt is still showing, then come back to centre, and start facing straight. Retry once. |

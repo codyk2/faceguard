@@ -133,7 +133,9 @@ def test_analyze_sequence(pipeline, t1_crops):
     frames = [_jpg(c), _jpg(cv2.flip(c, 1)), _jpg(c), _jpg(np.full((480, 640, 3), 255, np.uint8))]
     seq = pipeline.analyze_sequence(frames, n_fake=2)
     assert [f.has_face for f in seq.frames] == [True, True, True, False]
-    assert len(seq.fake_frames) == 2 and 0.0 <= seq.fake_probability <= 1.0
+    # 2 most frontal frames; with the swap head loaded, the most turned frames are scored too
+    # (all 3 face frames here, deduplicated).
+    assert 2 <= len(seq.fake_frames) <= 3 and 0.0 <= seq.fake_probability <= 1.0
     assert seq.frame_motion is not None and seq.frame_motion > 0
     assert seq.frames[0].embedding.shape == (512,)
     static = pipeline.analyze_sequence([_jpg(c)] * 3, n_fake=1)

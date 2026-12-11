@@ -66,11 +66,12 @@ class Settings(BaseModel):
     login_min_face_fraction: float = float(os.getenv("FACEGUARD_LOGIN_MIN_FACE_FRACTION", 0.5))
     login_fake_frames: int = int(os.getenv("FACEGUARD_LOGIN_FAKE_FRAMES", 3))  # ViT on N most frontal
     # Face-swap detector (app/ml/swap_detector.py): a trained head on the ViT's features,
-    # artifact data/models/swap-head/ (`make train-swap-detector`). OFF by default: in
-    # domain (LFW/DFF test swaps) it works, but genuine webcam login frames score like swaps
-    # (report/swap_detector.md), so turning it on would reject real users. 1 = on; a missing
-    # artifact also means off (the app then behaves exactly as without it).
-    swap_detector_enabled: bool = os.getenv("FACEGUARD_SWAP_DETECTOR", "0") == "1"
+    # artifact data/models/swap-head/ (`make train-swap-detector`). ON by default (team
+    # decision, Dec 10): it cuts swap-deepfake accepts (report/swap_detector.md), but genuine
+    # webcam frames score close to the threshold (sequence P(fake) 0.83-0.89 vs T_FAKE 0.90),
+    # so a real user can be rejected as REJECT_FAKE. Set FACEGUARD_SWAP_DETECTOR=0 to turn it
+    # off; a missing artifact also means off (the app then behaves exactly as without it).
+    swap_detector_enabled: bool = os.getenv("FACEGUARD_SWAP_DETECTOR", "1") == "1"
     # With the swap head loaded, login ALSO scores the N most turned frames (largest |yaw|,
     # pitch as tie-break), where swaps show artefacts. Ignored without the swap head.
     login_fake_turned_frames: int = int(os.getenv("FACEGUARD_LOGIN_FAKE_TURNED_FRAMES", 3))
