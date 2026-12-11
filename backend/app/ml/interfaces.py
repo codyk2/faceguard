@@ -54,7 +54,7 @@ class FrameAnalysis:
 class SequenceAnalysis:
     frames: list[FrameAnalysis]
     fake_probability: float | None            # max P(fake) over `fake_frames`
-    fake_frames: list[int]                    # indices the ViT was run on (most frontal)
+    fake_frames: list[int]                    # indices the ViT was run on (most frontal [+ most turned])
     frame_motion: float | None                # see ml/liveness.frame_motion
     timings_ms: dict[str, float] = field(default_factory=dict)
 
@@ -64,6 +64,17 @@ def most_frontal(frames: list[FrameAnalysis], k: int) -> list[int]:
     cands = [f for f in frames if f.has_face and f.yaw is not None]
     cands.sort(key=lambda f: (f.yaw ** 2 + (f.pitch or 0.0) ** 2, f.index))
     return [f.index for f in cands[:k]]
+
+
+def fake_frame_indices(frames: list[FrameAnalysis], n_frontal: int, n_turned: int = 0) -> list[int]:
+    """The n_frontal most frontal frames, then up to n_turned of the remaining frames with
+    the largest head rotation (sqrt(yaw^2 + pitch^2)), in that order, no duplicates."""
+    idx = most_frontal(frames, n_frontal)
+    if n_turned > 0:
+        rest = [f for f in frames if f.has_face and f.yaw is not None and f.index not in idx]
+        rest.sort(key=lambda f: (-(f.yaw ** 2 + (f.pitch or 0.0) ** 2), f.index))
+        idx += [f.index for f in rest[:n_turned]]
+    return idx
 
 
 class Pipeline(Protocol):
