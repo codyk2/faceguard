@@ -1,4 +1,4 @@
-.PHONY: deepfake-attack train-swap-detector eval-swap-detector setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight volunteer-fake
+.PHONY: deepfake-attack train-swap-detector eval-swap-detector setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight volunteer-fake demo demo-stop
 
 setup:
 	cd backend && uv sync
@@ -69,3 +69,13 @@ train-swap-detector:
 # Before/after of the swap head on the deepfake attacks + genuine logins (report/swap_detector_eval.json)
 eval-swap-detector:
 	cd backend && uv run python ../scripts/eval_swap_detector.py
+
+# Demo day: start servers (backend without auto-reload), wait, preflight, open Chrome
+demo:
+	./scripts/demo_start.sh
+
+# Stop whatever is serving the backend (:8000) and frontend (:5173)
+demo-stop:
+	-lsof -ti tcp:8000 -sTCP:LISTEN | xargs kill 2>/dev/null
+	-lsof -ti tcp:5173 -sTCP:LISTEN | xargs kill 2>/dev/null
+	@echo "FaceGuard servers stopped."
