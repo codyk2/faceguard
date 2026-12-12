@@ -240,6 +240,24 @@ h2 { font-size: 96px; line-height: 1.05; }
 }
 .list p:last-child { border-bottom: 2px solid var(--black); }
 .list span { font-weight: 400; color: var(--grey); }
+.list.why p { font-size: 50px; padding: 22px 0; }
+.list.why span { display: block; font-size: 32px; line-height: 1.3; margin-top: 8px; }
+/* results table: tighter variant with a "caught by" column */
+.results.tight { margin-top: 48px; }
+.results.tight td { padding: 18px 0; }
+.results.tight .what { font-size: 40px; }
+.results.tight .how { font-size: 28px; }
+.results.tight .num { font-size: 52px; }
+.results .by { font-size: 28px; color: var(--grey); padding-left: 32px; text-align: right; white-space: nowrap; }
+.results th { font-size: 24px; font-weight: 400; color: var(--grey); text-align: left; padding-bottom: 12px; letter-spacing: 0.04em; }
+.results th.r { text-align: right; }
+/* two-column model explainer */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; margin-top: 56px; }
+.cols h3 { margin: 0 0 8px; font-size: 52px; letter-spacing: -0.02em; }
+.cols .tag { font-size: 28px; color: var(--grey); }
+.cols dl { margin: 0; }
+.cols dt { margin-top: 30px; font-size: 22px; color: var(--grey); text-transform: uppercase; letter-spacing: 0.1em; }
+.cols dd { margin: 6px 0 0; font-size: 31px; line-height: 1.3; }
 
 /* ===========================================
    SPEAKER NOTES (hidden; press N to show)
@@ -294,7 +312,8 @@ aside.notes { display: none; }
             </defs>
             <!-- inputs -->
             <rect x="0" y="220" width="240" height="120"/>
-            <text x="120" y="290" text-anchor="middle" font-size="34" font-weight="700" fill="#000" stroke="none">Webcam</text>
+            <text x="120" y="275" text-anchor="middle" font-size="34" font-weight="700" fill="#000" stroke="none">Webcam</text>
+            <text x="120" y="312" text-anchor="middle" font-size="24" fill="#767676" stroke="none">25 frames, 7.5 s</text>
             <line x1="240" y1="280" x2="320" y2="280" marker-end="url(#arrow)"/>
             <rect x="330" y="220" width="240" height="120"/>
             <text x="450" y="275" text-anchor="middle" font-size="34" font-weight="700" fill="#000" stroke="none">Face</text>
@@ -309,7 +328,7 @@ aside.notes { display: none; }
             <text x="740" y="113" font-size="24" fill="#767676" stroke="none">ArcFace cosine ≥ 0.35</text>
             <rect x="710" y="220" width="420" height="120"/>
             <text x="740" y="275" font-size="34" font-weight="700" fill="#000" stroke="none">Real face</text>
-            <text x="740" y="313" font-size="24" fill="#767676" stroke="none">ViT P(fake) &lt; 0.90</text>
+            <text x="740" y="313" font-size="24" fill="#767676" stroke="none">ViT + swap head, P(fake) &lt; 0.90</text>
             <rect x="710" y="420" width="420" height="120"/>
             <text x="740" y="475" font-size="34" font-weight="700" fill="#000" stroke="none">Live</text>
             <text x="740" y="513" font-size="24" fill="#767676" stroke="none">Random head-pose challenge</text>
@@ -321,66 +340,96 @@ aside.notes { display: none; }
             <rect x="1270" y="220" width="320" height="120" fill="#000"/>
             <text x="1430" y="292" text-anchor="middle" font-size="36" font-weight="700" fill="#fff" stroke="none">Accept</text>
         </svg>
-        <p class="label" style="margin-top:40px">Any check fails → Reject: wrong person, or fake / spoof.</p>
+        <p class="label" style="margin-top:40px">Any check fails → Reject. Checked in order: no face, fake, wrong person, not live.</p>
         <span class="page">3</span>
-        <aside class="notes">Speaker: Raleigh. SCRFD finds the face in every frame. ArcFace must match the enrolled template in every frame, the ViT must score the face as real, and the head-pose challenge must pass; only then do we accept.</aside>
+        <aside class="notes">Speaker: Cody. Each login records 25 webcam frames over 7.5 seconds. SCRFD finds the face; ArcFace matches it against the enrolled template; the ViT detector and a face-swap head score the 3 most frontal and 3 most turned frames; head pose checks the random challenge. Any check failing rejects.</aside>
     </section>
 
-    <!-- === 4. DETECTION MODEL === -->
+    <!-- === 4. HOW THE MODELS WORK === -->
+    <section class="slide">
+        <h2>How the models work.</h2>
+        <div class="cols">
+            <div>
+                <h3>Who is it?</h3>
+                <div class="tag">ArcFace ResNet-50 (InsightFace buffalo_l)</div>
+                <dl>
+                    <dt>Input</dt><dd>Face found by SCRFD, aligned on 5 landmarks, 112 × 112 px</dd>
+                    <dt>Output</dt><dd>512-number embedding, compared to the enrolled template by cosine similarity</dd>
+                    <dt>Threshold 0.35</dt><dd>Chosen on 6,000 LFW pairs: AUC 0.996, 0% false accepts, 1.1% false rejects</dd>
+                </dl>
+            </div>
+            <div>
+                <h3>Is it real?</h3>
+                <div class="tag">ViT-B/16 + face-swap head</div>
+                <dl>
+                    <dt>Input</dt><dd>Face crop at 224 × 224 px, cut into 196 patches of 16 px</dd>
+                    <dt>Cues it can pick up</dt><dd>Blending seams at the face edge, over-smooth skin, lighting and colour that don't match, upscaling blur</dd>
+                    <dt>Training data</dt><dd>1,500 real / fake DeepFakeFace pairs (face swap, inpainting, text-to-image). Swap head: face swaps of 763 people, none of them enrolled</dd>
+                </dl>
+            </div>
+        </div>
+        <span class="page">4</span>
+        <aside class="notes">Speaker: Raleigh. ArcFace turns a 112-pixel face into 512 numbers and we compare them with cosine similarity; we picked 0.35 on 6,000 LFW pairs, where it gives 0 false accepts and 1% false rejects. The detector is a ViT-B/16: the 224-pixel crop is cut into 196 patches, so it can learn blending seams, over-smooth skin and lighting that doesn't match, from 1,500 real and fake DeepFakeFace pairs. The swap head is a small classifier on the ViT's features, trained on face swaps of 763 people who aren't enrolled.</aside>
+    </section>
+
+    <!-- === 5. DETECTION MODEL === -->
     <section class="slide">
         <div class="center">
             <h2>ViT-B/16, fine-tuned<br>on DeepFakeFace.</h2>
             <p class="big">0.55 → 0.95</p>
-            <p class="label" style="margin-top:32px">ROC AUC, held-out test set (469 faces)</p>
+            <p class="label" style="margin-top:32px">ROC AUC before → after fine-tuning, held-out test set (469 faces)</p>
+            <p class="sub">At 0.90 it catches 52% of fakes and flags 4.8% of real photos. The swap head adds AUC 0.975 on swaps of unseen people, at 1% false positives.</p>
         </div>
-        <span class="page">4</span>
-        <aside class="notes">Speaker: Raleigh. The downloaded detector was at chance on DeepFakeFace, so we fine-tuned it on 1,500 real and fake pairs; held-out AUC went from 0.55 to 0.95. It runs on the three most frontal frames and rejects anything at or above 0.90.</aside>
+        <span class="page">5</span>
+        <aside class="notes">Speaker: Raleigh. The downloaded detector was at chance on DeepFakeFace, AUC 0.55; fine-tuned, it reaches 0.95 on 469 held-out faces. At our 0.90 threshold it catches about half the fakes (52%) while flagging 4.8% of real photos, and the swap head adds 0.975 AUC on face swaps of unseen people at 1% false positives.</aside>
     </section>
 
-    <!-- === 5. LIVENESS === -->
+    <!-- === 6. LIVENESS === -->
     <section class="slide">
         <div class="center">
             <p class="statement">Turn left.<br>Look up.</p>
             <p class="sub">Random head moves, each on time. A photo can't follow.</p>
         </div>
-        <span class="page">5</span>
-        <aside class="notes">Speaker: Raleigh. The server picks two random steps; each must pass 20 degrees of yaw or 15 of pitch, in order, while its prompt is on screen. Still frames are rejected as a photo.</aside>
-    </section>
-
-    <!-- === 6. ATTACK RESULTS === -->
-    <section class="slide">
-        <h2>Attacks accepted.</h2>
-        <table class="results">
-            <tr><td class="what">Photo</td><td class="how">L1, simulated</td><td class="num">0 / 60</td></tr>
-            <tr><td class="what">Replayed video</td><td class="how">L2, simulated</td><td class="num">0 / 40</td></tr>
-            <tr><td class="what">Real webcam attacks</td><td class="how"></td><td class="num">[[TBD-REAL-ATTACKS]]</td></tr>
-            <tr><td class="what">Deepfake photo of user</td><td class="how">face swap</td><td class="num">23 / 50</td></tr>
-            <tr><td class="what">Deepfake video of user</td><td class="how">face swap, head turns</td><td class="num">7 / 270</td></tr>
-        </table>
         <span class="page">6</span>
-        <aside class="notes">Speaker: Cody. In simulation no photo or replay attack got in: 0 of 60 photo attempts and 0 of 40 replays, all stopped by liveness or the fake detector. On the real webcam, [[TBD-REAL-ATTACKS]]; face-swap deepfakes of an enrolled user are our weak spot: our added swap detector cut accepted swapped photos from 43 to 23 of 50 and swapped head-turn videos from 14 to 7 of 270.</aside>
+        <aside class="notes">Speaker: Cody. The server picks two random head moves, like turn left then look up, and each has to happen in order while its prompt is on screen: past 20 degrees for a turn, 15 for up or down. A flat photo can't turn its head, and near-identical frames are rejected as static.</aside>
     </section>
 
-    <!-- === 7. WHERE IT BREAKS === -->
+    <!-- === 7. ATTACK RESULTS === -->
     <section class="slide">
-        <h2>Where it breaks.</h2>
-        <div class="list">
-            <p>Face swaps <span>&nbsp;23 of 50 accepted</span></p>
-            <p>Real faces <span>&nbsp;near the fake threshold</span></p>
-            <p>Lucky replay <span>&nbsp;~3% accepted</span></p>
-            <p>Virtual camera <span>&nbsp;no defense</span></p>
-        </div>
+        <h2>Attacks tested.</h2>
+        <table class="results tight">
+            <tr><th>Attack</th><th></th><th class="r">Accepted</th><th class="r">Caught by</th></tr>
+            <tr><td class="what">Photo of the user</td><td class="how">static, hand-held, tilted</td><td class="num">0 / 60</td><td class="by">liveness 53 · fake 7</td></tr>
+            <tr><td class="what">Replayed video</td><td class="how">simulated</td><td class="num">0 / 40</td><td class="by">liveness 30 · fake 10</td></tr>
+            <tr><td class="what">Replay of a real head-turn video</td><td class="how">every challenge × start time</td><td class="num">9 / 280</td><td class="by">liveness 266 · other 5</td></tr>
+            <tr><td class="what">Deepfakes of strangers</td><td class="how">DeepFakeFace swaps</td><td class="num">0 / 100</td><td class="by">fake 51 · no match 49</td></tr>
+            <tr><td class="what">Deepfake photo of the user</td><td class="how">face swap</td><td class="num">23 / 50</td><td class="by">fake 27</td></tr>
+            <tr><td class="what">Deepfake video of the user</td><td class="how">face swap, head turns</td><td class="num">7 / 270</td><td class="by">fake 160 · liveness 103</td></tr>
+        </table>
         <span class="page">7</span>
-        <aside class="notes">Speaker: Raleigh. Face swaps of an enrolled person still get in about half the time, because the swap keeps the person's identity and our detector was trained on other generators. Our real webcam frames score close to the fake threshold (0.83 to 0.89 vs 0.90), so a genuine user can be rejected. Replays of a real head-turn recording dropped from about 11% to 3% after the yaw-gate fix. A virtual camera skips the webcam entirely, and we tested on just the two of us.</aside>
+        <aside class="notes">Speaker: Raleigh. Every photo and replay attack in simulation was stopped, 0 of 100, mostly by liveness and some by the fake check; deepfakes of strangers were never accepted, 0 of 100. Replaying Cody's real head-turn video got in 9 of 280 times, and deepfakes of an enrolled user are the weak spot: 23 of 50 swapped photos and 7 of 270 swapped videos got in.</aside>
     </section>
 
-    <!-- === 8. LIVE DEMO === -->
+    <!-- === 8. WHERE IT BREAKS === -->
+    <section class="slide">
+        <h2>Where it breaks, and why.</h2>
+        <div class="list why">
+            <p>Face swaps of the user: 23 of 50 accepted<span>The swap copies the identity, so matching can't help, and the detector catches about half.</span></p>
+            <p>Real faces near the fake threshold<span>Our webcam logins score 0.83 to 0.89 against 0.90, so a genuine user can be rejected.</span></p>
+            <p>Lucky replay: 9 of 280 accepted<span>A recording gets in only when its head moves happen to match the random challenge.</span></p>
+            <p>Virtual camera: no defense<span>Injected frames skip the webcam, and we tested on just the two of us.</span></p>
+        </div>
+        <span class="page">8</span>
+        <aside class="notes">Speaker: Cody. A face swap copies the identity, so matching can't help, and our detector catches about half of them. Real webcam faces score 0.83 to 0.89 against the 0.90 fake threshold, so a genuine user can be rejected. A replay gets in only when it happens to match the random challenge, and a virtual camera skips the webcam entirely.</aside>
+    </section>
+
+    <!-- === 9. LIVE DEMO === -->
     <section class="slide dark">
         <div class="center">
             <h1>Live demo.</h1>
             <p class="sub">Thank you &nbsp;·&nbsp; Questions</p>
         </div>
-        <aside class="notes">Speaker: Cody drives the demo, Raleigh narrates. Enroll, photo attack, replay attack, genuine login; leave this slide up for questions afterwards.</aside>
+        <aside class="notes">Speaker: Raleigh asks for a volunteer. Cody drives, Raleigh records and holds the phone. Enroll the volunteer, log them in, then their photo, their video replay and a deepfake of them are all rejected. Leave this slide up for questions afterwards.</aside>
     </section>
 
 </main>

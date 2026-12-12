@@ -2,7 +2,7 @@
 
 `index.html` is one self-contained file (no internet, fonts or build step needed). Double-click it to open it in Chrome, Safari or Firefox.
 
-8 slides, about 4 minutes, then the live demo starts from the last slide.
+9 slides, about 4 minutes, then the live demo starts from the last slide.
 
 ## Presenting
 
@@ -18,9 +18,9 @@ Clickers that send Page Up/Down or arrow keys work. You can also link to a slide
 
 Speaker notes (who speaks, 1-3 sentences per slide) are in `<aside class="notes">` in the HTML. Press N to see them, but turn them off before mirroring the screen to the projector, because they show on the same window.
 
-## Before presenting: fill in the placeholders
+## Before presenting
 
-Slide 6 (and its notes) contain `[[TBD-REAL-ATTACKS]]` and `[[TBD-DEEPFAKE]]`. Replace them with the final results, e.g. `0 / 20`.
+The numbers on slides 4 to 8 match `report/final_demo_script.md`; change both together.
 
 ## Print to PDF
 
