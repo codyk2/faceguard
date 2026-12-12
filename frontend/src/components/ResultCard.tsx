@@ -18,8 +18,17 @@ const DECISIONS: Record<Decision, { title: string; detail: string; tone: Tone }>
 };
 
 export default function ResultCard({ result, imageUrl, identityName }: Props) {
-  const d = DECISIONS[result.decision];
   const { t_sim, t_fake } = result.thresholds;
+  // The fake check runs first; if the face match failed too, show both reasons.
+  const alsoMismatch =
+    result.decision === "REJECT_FAKE" && result.similarity !== null && result.similarity < t_sim;
+  const d = alsoMismatch
+    ? {
+        title: "Rejected: identity mismatch, and flagged as fake",
+        detail: `The face does not match the enrolled template (similarity ${result.similarity!.toFixed(3)} < ${t_sim.toFixed(2)}), and the deepfake screen also flagged this image.`,
+        tone: "bad" as Tone,
+      }
+    : DECISIONS[result.decision];
 
   return (
     <section className={`card result tone-${d.tone}`} aria-live="polite">
