@@ -1,8 +1,8 @@
 # FaceGuard slides
 
-`index.html` is one self-contained file (no internet, fonts or build step needed). Double-click it to open it in Chrome, Safari or Firefox.
+`index.html` plus the `img/` folder (no internet, fonts or build step needed). Keep them together. Double-click it to open it in Chrome, Safari or Firefox.
 
-9 slides, about 4 minutes, then the live demo starts from the last slide.
+10 slides, about 4 minutes, then the live demo starts from the last slide.
 
 ## Presenting
 
@@ -20,7 +20,7 @@ Speaker notes (who speaks, 1-3 sentences per slide) are in `<aside class="notes"
 
 ## Before presenting
 
-The numbers on slides 4 to 8 match `report/final_demo_script.md`; change both together.
+The numbers on slides 4 to 9 match `report/final_demo_script.md`; change both together.
 
 ## Print to PDF
 
@@ -34,3 +34,7 @@ The numbers on slides 4 to 8 match `report/final_demo_script.md`; change both to
 - AUC 0.55 to 0.95 on 469 held-out faces, 52% of fakes caught at about 5% false positives: `report/detector_ft.json`, README "Fine-tuned detector".
 - About 11% full accepts for a real head-turn recording: `report/milestone2_full.html`.
 - Thresholds 0.35 and 0.90: `backend/app/config.py`, README.
+
+## Images
+
+`img/` is made by `cd backend && uv run python ../scripts/make_slide_figures.py` from the app's own models: the face-matching crops and scores (slide 4), the ViT patch grid (slide 5) and attention-rollout heatmaps on held-out test images (slide 6). Faces are from the public LFW and DeepFakeFace datasets only. `img/figures.json` has the scores shown on the slides.

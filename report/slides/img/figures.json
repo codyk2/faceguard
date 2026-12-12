@@ -1,0 +1,27 @@
+{
+  "detector": "ViT-B/16 fine-tuned on DeepFakeFace (detector-dff-ft-lowres) + swap head (logistic regression on ViT features)",
+  "cos_same": 0.818,
+  "cos_diff": 0.033,
+  "embedding_dim": 512,
+  "embedding_head": [
+    0.028,
+    -0.032,
+    0.036,
+    -0.052
+  ],
+  "heat_real.png": {
+    "source": "wiki_06_37835506_1944-08-19_2008.jpg",
+    "truth": "real",
+    "p_fake": 0.063
+  },
+  "heat_swap.png": {
+    "source": "insight_36_3176236_1955-11-27_2007.jpg",
+    "truth": "fake",
+    "p_fake": 0.978
+  },
+  "heat_t2i.png": {
+    "source": "text2img_78_37791678_1961-01-08_1988.jpg",
+    "truth": "fake",
+    "p_fake": 0.948
+  }
+}
