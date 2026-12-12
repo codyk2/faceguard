@@ -391,9 +391,9 @@ aside.notes { display: none; }
             <div class="pair"><img src="img/match_a.jpg" alt=""><img src="img/match_b.jpg" alt=""><div class="score">0.82</div><div class="verdict">same person<br>≥ 0.35 → match</div></div>
             <div class="pair"><img src="img/match_a.jpg" alt=""><img src="img/match_c.jpg" alt=""><div class="score">0.03</div><div class="verdict">different person<br>&lt; 0.35 → no match</div></div>
         </div>
-        <p class="foot">Cosine similarity of the two 512-number vectors. ArcFace is pre-trained (InsightFace buffalo_l); we chose the 0.35 threshold on 6,000 LFW pairs: AUC 0.996, 0% false accepts, 1.1% false rejects. Login averages the 4 enrollment photos into one template and every frame must match.</p>
+        <p class="foot">Cosine similarity of the two 512-number vectors. ArcFace is pre-trained by InsightFace (buffalo_l, trained on WebFace600K, about 600,000 people); we did not retrain it, we chose the 0.35 threshold on 6,000 LFW pairs: AUC 0.996, 0% false accepts, 1.1% false rejects. Login averages the 4 enrollment photos into one template and every frame must match.</p>
         <span class="page">4</span>
-        <aside class="notes">Speaker: Raleigh. We find the face, align it to 112 pixels, and ArcFace turns it into 512 numbers. Two photos of the same person score 0.82, different people score near 0. ArcFace is pre-trained; our job was the threshold, 0.35, chosen on 6,000 LFW pairs, where it gives 0 false accepts and about 1% false rejects.</aside>
+        <aside class="notes">Speaker: Raleigh. We find the face, align it to 112 pixels, and ArcFace turns it into 512 numbers. Two photos of the same person score 0.82, different people score near 0. ArcFace is pre-trained by InsightFace on WebFace600K, about 600 thousand people; our job was the threshold, 0.35, chosen on 6,000 LFW pairs, where it gives 0 false accepts and about 1% false rejects.</aside>
     </section>
 
     <!-- === 5. DEEPFAKE DETECTOR === -->
@@ -433,9 +433,10 @@ aside.notes { display: none; }
         <div class="center">
             <p class="statement">Turn left.<br>Look up.</p>
             <p class="sub">Random head moves, each on time. A photo can't follow.</p>
+            <p class="foot" style="max-width:1100px;margin-top:40px">How we measure it: InsightFace's 3D landmark model (1k3d68) fits 68 points on every frame and gives the head's yaw and pitch. A turn must pass 20°, a nod 15°, in the right order and while its prompt is shown, within 25 frames over 7.5 s; near-identical frames are rejected as static.</p>
         </div>
         <span class="page">7</span>
-        <aside class="notes">Speaker: Cody. The server picks two random head moves, like turn left then look up, and each has to happen in order while its prompt is on screen: past 20 degrees for a turn, 15 for up or down. A flat photo can't turn its head, and near-identical frames are rejected as static.</aside>
+        <aside class="notes">Speaker: Cody. InsightFace's 3D landmark model fits 68 points on each frame and gives us the head's yaw and pitch. The server picks two random head moves, like turn left then look up, and each has to happen in order while its prompt is on screen: past 20 degrees for a turn, 15 for up or down. A flat photo can't turn its head, and near-identical frames are rejected as static.</aside>
     </section>
 
     <!-- === 8. ATTACK RESULTS === -->
