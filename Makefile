@@ -1,4 +1,4 @@
-.PHONY: deepfake-attack train-swap-detector eval-swap-detector setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight
+.PHONY: deepfake-attack train-swap-detector eval-swap-detector setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight volunteer-fake
 
 setup:
 	cd backend && uv sync
@@ -51,6 +51,9 @@ preflight:
 	cd backend && uv run python ../scripts/preflight.py
 
 # Final: face-swap deepfakes of an enrolled user (needs data/models/inswapper_128.onnx; see report/deepfake_attack.md)
+volunteer-fake:
+	cd backend && uv run python ../scripts/volunteer_deepfake.py $(if $(NAME),--name "$(NAME)")
+
 deepfake-attack:
 	cd backend && uv run python ../scripts/deepfake_attack.py
 
