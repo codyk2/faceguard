@@ -43,7 +43,7 @@ The fine-tuned detector weights are not in git. Without them the app falls back 
 Open http://localhost:5173. Frontend without a backend: `cd frontend && npm run dev:mock`.
 Backend without models (for UI work): `FACEGUARD_FAKE_PIPELINE=1 make backend`.
 
-**Final presentation:** run `make preflight` before demoing; the 9-minute run sheet is [report/final_demo_script.md](report/final_demo_script.md) and the slides are [report/slides/index.html](report/slides/index.html) (open in a browser, arrow keys, `F` fullscreen, `N` notes).
+**Final presentation:** run `make demo` (starts everything without auto-reload, runs preflight, opens Chrome; `make demo-stop` to stop); the 9-minute run sheet is [report/final_demo_script.md](report/final_demo_script.md) and the slides are [report/slides/index.html](report/slides/index.html) (open in a browser, arrow keys, `F` fullscreen, `N` notes).
 
 <!-- FINAL-DEMO -->
 

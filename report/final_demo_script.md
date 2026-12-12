@@ -110,7 +110,7 @@ R: "To sum up: identity, real image and liveness are all checked on every login.
 
 ### 15 minutes before
 - [ ] Laptop on power, other apps closed (Zoom, FaceTime, Photo Booth, Teams: anything holding the camera).
-- [ ] `make dev`, wait for "Application startup complete", then run `make preflight`. It warms the server with one `/api/detect` call so the first live inference isn't slow.
+- [ ] Run `make demo` (about 20 s). It starts the backend **without auto-reload** (so saving a file can't restart it mid-demo) and the frontend, waits for the models, runs `make preflight` (checks plus warm-up), checks the face-swap model, leftover volunteers and old volunteer fakes, and opens Chrome at localhost:5173. Fix anything it marks `!` or `✗`. Afterwards: `make demo-stop`.
 - [ ] Chrome at http://localhost:5173. Camera permission is **Allow** (lock icon > Camera). Open the Log in tab, click Start once and Cancel to confirm the preview shows.
 - [ ] Do one genuine login as Cody and log out, which also warms the login path.
 - [ ] **Test mode** ticked, so the Attempt type list and the Recent attempts table are visible.
