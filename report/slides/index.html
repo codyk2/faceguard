@@ -327,7 +327,7 @@ aside.notes { display: none; }
     <section class="slide">
         <div class="center">
             <p class="statement">A photo can unlock<br>face login.</p>
-            <p class="sub">The embedding matches the identity, so verification alone says yes.</p>
+            <p class="sub">A photo of you is your face, so a system that only checks who you are lets it in.</p>
         </div>
         <span class="page">2</span>
         <aside class="notes">Speaker: Cody. A printed photo, a replayed video or a deepfake of you produces the same face embedding as you do, so a system that only checks identity accepts it. That is the gap we close.</aside>
@@ -419,9 +419,9 @@ aside.notes { display: none; }
     <section class="slide">
         <h2>What the detector looks at.</h2>
         <div class="heat">
-            <figure><img src="img/heat_real.png" alt="Real photo with attention heatmap"><figcaption><b>Real photo</b><span class="p">P(fake) 0.11</span>passes</figcaption></figure>
-            <figure><img src="img/heat_swap.png" alt="Face-swap fake with attention heatmap"><figcaption><b>Face swap</b><span class="p">P(fake) 0.99</span>rejected: blurry, blended face</figcaption></figure>
-            <figure><img src="img/heat_t2i.png" alt="Text-to-image fake with attention heatmap"><figcaption><b>Text-to-image</b><span class="p">P(fake) 0.91</span>rejected: airbrushed skin, attention on eyes and smile</figcaption></figure>
+            <figure><img src="img/heat_real.png?v=2" alt="Real photo with attention heatmap"><figcaption><b>Real photo</b><span class="p">P(fake) 0.11</span>passes</figcaption></figure>
+            <figure><img src="img/heat_swap.png?v=2" alt="Face-swap fake with attention heatmap"><figcaption><b>Face swap</b><span class="p">P(fake) 0.99</span>rejected: blurry, blended face</figcaption></figure>
+            <figure><img src="img/heat_t2i.png?v=2" alt="Text-to-image fake with attention heatmap"><figcaption><b>Text-to-image</b><span class="p">P(fake) 0.91</span>rejected: airbrushed skin, attention on eyes and smile</figcaption></figure>
         </div>
         <p class="strip">Red = where the fine-tuned ViT's attention goes (attention rollout), on held-out test images. &nbsp;<b>AUC 0.55 → 0.95</b> on 469 held-out faces · at 0.90 it catches <b>52%</b> of fakes and flags <b>4.8%</b> of real photos · swap head: <b>AUC 0.975</b> at 1% false positives.</p>
         <span class="page">6</span>
