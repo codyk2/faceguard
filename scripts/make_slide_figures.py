@@ -29,9 +29,10 @@ OUT = C.ROOT / "report" / "slides" / "img"
 LFW = C.LFW_DIR
 FAKES = C.FAKES_DIR
 MATCH = [("George_W_Bush", 1), ("George_W_Bush", 2), ("Tony_Blair", 1)]
-SWAP_FAKE = "insight_36_3176236_1955-11-27_2007.jpg"
-T2I_FAKE = "text2img_78_37791678_1961-01-08_1988.jpg"
-N_REAL_CANDIDATES = 40
+# Held-out examples picked for clear, friendly faces that the detector gets right.
+REAL_PHOTO = "wiki_65_5368665_1941-11-09_2006.jpg"
+SWAP_FAKE = "insight_42_24165342_1989-09-26_2013.jpg"
+T2I_FAKE = "text2img_30_27093930_1987-07-17_2010.jpg"
 
 
 def lfw(name: str, i: int) -> np.ndarray:
@@ -66,7 +67,7 @@ def overlay(crop: Image.Image, m: np.ndarray) -> Image.Image:
     heat = np.clip((heat - lo) / (heat.max() - lo + 1e-8), 0, 1)
     color = np.zeros_like(base)
     color[...] = (255, 40, 0)
-    alpha = (0.7 * heat)[..., None]
+    alpha = (0.5 * heat)[..., None]
     out = base * (1 - alpha) + color.astype(np.float32) * alpha
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
 
@@ -123,14 +124,8 @@ def main() -> int:
         p_vit, _label, p_swap = pipe.score_crops([d.fake_crop])[0]
         return d.fake_crop, float(pipe.combine(p_vit, p_swap))
 
-    reals = []
-    for path in sorted((FAKES / "real").glob("*.jpg"))[:N_REAL_CANDIDATES]:
-        try:
-            reals.append((score(path), path.name))
-        except Exception:
-            continue
-    (real_crop, real_p), real_name = min(reals, key=lambda r: r[0][1])
-    picks = [("heat_real.png", real_crop, real_p, real_name, "real")]
+    real_crop, real_p = score(FAKES / "real" / REAL_PHOTO)
+    picks = [("heat_real.png", real_crop, real_p, REAL_PHOTO, "real")]
     for fname, out in ((SWAP_FAKE, "heat_swap.png"), (T2I_FAKE, "heat_t2i.png")):
         c, p = score(FAKES / "fake" / fname)
         picks.append((out, c, p, fname, "fake"))

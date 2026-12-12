@@ -419,13 +419,13 @@ aside.notes { display: none; }
     <section class="slide">
         <h2>What the detector looks at.</h2>
         <div class="heat">
-            <figure><img src="img/heat_real.png" alt="Real photo with attention heatmap"><figcaption><b>Real photo</b><span class="p">P(fake) 0.06</span>passes</figcaption></figure>
-            <figure><img src="img/heat_swap.png" alt="Face-swap fake with attention heatmap"><figcaption><b>Face swap</b><span class="p">P(fake) 0.98</span>rejected: blurry, blended face</figcaption></figure>
-            <figure><img src="img/heat_t2i.png" alt="Text-to-image fake with attention heatmap"><figcaption><b>Text-to-image</b><span class="p">P(fake) 0.95</span>rejected: attention on the mouth and teeth</figcaption></figure>
+            <figure><img src="img/heat_real.png" alt="Real photo with attention heatmap"><figcaption><b>Real photo</b><span class="p">P(fake) 0.11</span>passes</figcaption></figure>
+            <figure><img src="img/heat_swap.png" alt="Face-swap fake with attention heatmap"><figcaption><b>Face swap</b><span class="p">P(fake) 0.99</span>rejected: blurry, blended face</figcaption></figure>
+            <figure><img src="img/heat_t2i.png" alt="Text-to-image fake with attention heatmap"><figcaption><b>Text-to-image</b><span class="p">P(fake) 0.91</span>rejected: airbrushed skin, attention on eyes and smile</figcaption></figure>
         </div>
         <p class="strip">Red = where the fine-tuned ViT's attention goes (attention rollout), on held-out test images. &nbsp;<b>AUC 0.55 → 0.95</b> on 469 held-out faces · at 0.90 it catches <b>52%</b> of fakes and flags <b>4.8%</b> of real photos · swap head: <b>AUC 0.975</b> at 1% false positives.</p>
         <span class="page">6</span>
-        <aside class="notes">Speaker: Cody. Here is the detector on three held-out images. The red shows where its attention goes. On the real photo it passes at 0.06. The face swap is rejected at 0.98, and the text-to-image fake at 0.95, with attention on the mouth and teeth. Overall fine-tuning took AUC from 0.55, chance, to 0.95, and at our 0.90 threshold it catches about half the fakes while flagging about 5% of real photos.</aside>
+        <aside class="notes">Speaker: Cody. Here is the detector on three held-out images. The red shows where its attention goes. On the real photo it passes at 0.11. The face swap is rejected at 0.99, where the pasted face is blurry and blended, and the text-to-image fake at 0.91: its skin is too smooth, and attention goes to the eyes and smile. Overall fine-tuning took AUC from 0.55, chance, to 0.95, and at our 0.90 threshold it catches about half the fakes while flagging about 5% of real photos.</aside>
     </section>
 
     <!-- === 7. LIVENESS === -->

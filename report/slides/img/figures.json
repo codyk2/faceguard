@@ -10,18 +10,18 @@
     -0.052
   ],
   "heat_real.png": {
-    "source": "wiki_06_37835506_1944-08-19_2008.jpg",
+    "source": "wiki_65_5368665_1941-11-09_2006.jpg",
     "truth": "real",
-    "p_fake": 0.063
+    "p_fake": 0.109
   },
   "heat_swap.png": {
-    "source": "insight_36_3176236_1955-11-27_2007.jpg",
+    "source": "insight_42_24165342_1989-09-26_2013.jpg",
     "truth": "fake",
-    "p_fake": 0.978
+    "p_fake": 0.985
   },
   "heat_t2i.png": {
-    "source": "text2img_78_37791678_1961-01-08_1988.jpg",
+    "source": "text2img_30_27093930_1987-07-17_2010.jpg",
     "truth": "fake",
-    "p_fake": 0.948
+    "p_fake": 0.909
   }
 }
