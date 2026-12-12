@@ -29,6 +29,15 @@ function explain(res: LoginResponse): { title: string; detail: string; tone: Ton
         tone: "bad",
       };
     case "REJECT_FAKE":
+      // The fake check runs first, so a real stranger the detector also flags lands here.
+      // If the face match failed too, say so: "not this person" is the clearer reason.
+      if (res.similarity_min !== null && res.similarity_min < t_sim) {
+        return {
+          title: `Rejected: not ${res.name}, and flagged as fake`,
+          detail: `The face does not match the enrolled template (worst similarity ${fmt3(res.similarity_min)} < ${t_sim.toFixed(2)}), and the deepfake screen also flagged a frame (P(fake) ${fmtPct(res.fake_probability)} ≥ ${formatPercent(t_fake, 0)}).`,
+          tone: "bad",
+        };
+      }
       return {
         title: "Rejected: suspected deepfake",
         detail: `The deepfake screen flagged a frontal frame (P(fake) ${fmtPct(res.fake_probability)} ≥ ${formatPercent(t_fake, 0)}).`,
