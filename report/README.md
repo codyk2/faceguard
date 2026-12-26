@@ -2,10 +2,6 @@
 
 Every number here was produced by a script in `scripts/` (the generating command is noted at the top of each file).
 
-## Slides
-
-[slides/index.html](slides/index.html): project presentation. Open it in a browser and use the arrow keys (`F` for fullscreen, `N` for speaker notes).
-
 ## Evaluation results
 
 | File | Command | What it measures |

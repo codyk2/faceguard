@@ -8,7 +8,7 @@ Built by [Cody Kandarian](https://github.com/codyk2).
 
 <p align="center">
   <img src="report/screenshots/card_accept.png" width="48%" alt="Verification result card: accepted, with similarity and fake-probability bars">
-  <img src="report/slides/img/heat_swap.png" width="48%" alt="ViT attention heatmap on a face-swap image flagged as fake">
+  <img src="report/figures/heat_swap.png" width="48%" alt="ViT attention heatmap on a face-swap image flagged as fake">
 </p>
 
 ## Highlights
@@ -87,12 +87,11 @@ backend/app/        FastAPI app: api/ (routes), ml/ (pipeline, liveness, detecto
 backend/tests/      pytest suites (fast + real-model)
 frontend/src/       React UI: pages/ (Log in, Enroll, Verify, Identities), components/, lib/
 scripts/            data download, training, evaluation and attack simulations
-report/             reports, evaluation results, figures and slides (see report/README.md)
+report/             evaluation results and figures (see report/README.md)
 ```
 
 ## Write-ups
 
-- [Slides](report/slides/index.html): a 10-slide walkthrough (open in a browser and use the arrow keys)
 - [Results index](report/README.md): every evaluation and attack result, with the command that produced it
 - [DESIGN.md](DESIGN.md): design and API contract
 

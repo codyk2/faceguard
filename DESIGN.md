@@ -66,7 +66,7 @@ faceguard/
     seed_enroll.py       enrolls N celebrities from LFW
     evaluate.py          FAR/FRR, ROC, threshold sweep
   data/                  gitignored
-  report/                results, figures, screenshots and slides
+  report/                results, figures and screenshots
 ```
 
 ## 4. API contract
