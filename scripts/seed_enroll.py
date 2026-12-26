@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime, timezone
 
@@ -54,7 +55,11 @@ def main() -> int:
     existing: dict[str, int] = {}
     client = None
     if not args.dry_run:
-        client = httpx.Client(timeout=120.0)
+        token = os.getenv("FACEGUARD_ADMIN_TOKEN", "").strip()
+        token_file = C.DATA_DIR / "admin_token"
+        if not token and token_file.exists():
+            token = token_file.read_text().strip()
+        client = httpx.Client(timeout=120.0, headers={"X-Admin-Token": token})
         try:
             r = client.get(f"{base}/identities")
             r.raise_for_status()

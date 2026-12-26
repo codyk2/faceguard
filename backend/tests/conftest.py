@@ -13,6 +13,11 @@ def img(*markers: str) -> bytes:
     return b"\x89PNG\r\n\x1a\n" + b"".join(m.encode() for m in markers)
 
 
+def as_admin(client: TestClient) -> TestClient:
+    client.headers["X-Admin-Token"] = client.app.state.admin_token
+    return client
+
+
 @pytest.fixture
 def db_path(tmp_path):
     return tmp_path / "sub" / "faceguard.db"
@@ -27,4 +32,4 @@ def store(db_path) -> Store:
 def client(db_path):
     app = create_app(db_path=db_path, pipeline=FakePipeline())
     with TestClient(app) as c:  # context manager runs the lifespan
-        yield c
+        yield as_admin(c)

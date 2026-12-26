@@ -1,5 +1,7 @@
 // Typed client. FROZEN: mirrors backend/app/schemas.py exactly.
 
+import { readAdminToken } from "./lib/adminToken";
+
 export type Decision = "ACCEPT" | "REJECT_FAKE" | "REJECT_MISMATCH" | "NO_FACE" | "REJECT_LIVENESS";
 
 export interface FaceBox { x1: number; y1: number; x2: number; y2: number; score: number }
@@ -38,6 +40,8 @@ export interface LoginResponse {
   liveness: LivenessResult; thresholds: Thresholds; frames_received: number; frames_with_face: number;
   best_frame_index: number | null; face_box: FaceBox | null; session_token: string | null;
   warnings: string[]; timings_ms: Record<string, number>;
+  /** When each frame reached the server, in ms after the first. */
+  timestamps_ms: number[];
 }
 export interface SessionInfo { identity_id: number; name: string; logged_in_at: string; attempt_id: number; similarity: number | null; fake_probability: number | null }
 export interface AttemptRecord {
@@ -47,6 +51,8 @@ export interface AttemptRecord {
 }
 
 const BASE = "/api";
+
+const adminHeaders = (): HeadersInit => ({ "X-Admin-Token": readAdminToken() });
 
 /** Shown whenever the backend cannot be reached at all. */
 export const UNREACHABLE_MESSAGE = "Can't reach the FaceGuard server (is the backend running on :8000?)";
@@ -130,12 +136,12 @@ function request(url: string, init?: RequestInit): Promise<Response> {
 export const api = {
   health: () => request(`${BASE}/health`).then(handle<HealthResponse>),
   identities: () => request(`${BASE}/identities`).then(handle<Identity[]>),
-  deleteIdentity: (id: number) => request(`${BASE}/identities/${id}`, { method: "DELETE" }).then(handle<void>),
+  deleteIdentity: (id: number) => request(`${BASE}/identities/${id}`, { method: "DELETE", headers: adminHeaders() }).then(handle<void>),
   enroll: (name: string, files: Blob[]) => {
     const fd = new FormData();
     fd.append("name", name);
     files.forEach((f, i) => fd.append("files", f, (f as File).name ?? `img${i}.jpg`));
-    return request(`${BASE}/enroll`, { method: "POST", body: fd }).then(handle<EnrollResponse>);
+    return request(`${BASE}/enroll`, { method: "POST", body: fd, headers: adminHeaders() }).then(handle<EnrollResponse>);
   },
   verify: (identityId: number, file: Blob) => {
     const fd = new FormData();
@@ -153,16 +159,21 @@ export const api = {
     fd.append("identity_id", String(identityId));
     return request(`${BASE}/login/challenge`, { method: "POST", body: fd }).then(handle<ChallengeResponse>);
   },
-  login: (challengeId: string, identityId: number, frames: Blob[], timestampsMs: number[], attackLabel: AttackLabel = "unlabeled") => {
+  /** Send one frame as soon as it is captured: the server times it by when it arrives. */
+  loginFrame: (challengeId: string, frame: Blob, index: number) => {
+    const fd = new FormData();
+    fd.append("challenge_id", challengeId);
+    fd.append("file", frame, `frame${String(index).padStart(2, "0")}.jpg`);
+    return request(`${BASE}/login/frame`, { method: "POST", body: fd }).then(handle<void>);
+  },
+  login: (challengeId: string, identityId: number, attackLabel: AttackLabel = "unlabeled") => {
     const fd = new FormData();
     fd.append("challenge_id", challengeId);
     fd.append("identity_id", String(identityId));
-    frames.forEach((f, i) => fd.append("frames", f, `frame${String(i).padStart(2, "0")}.jpg`));
-    fd.append("timestamps_ms", JSON.stringify(timestampsMs));
     fd.append("attack_label", attackLabel);
     return request(`${BASE}/login`, { method: "POST", body: fd }).then(handle<LoginResponse>);
   },
   me: (token: string) => request(`${BASE}/me`, { headers: { Authorization: `Bearer ${token}` } }).then(handle<SessionInfo>),
   logout: (token: string) => request(`${BASE}/logout`, { method: "POST", headers: { Authorization: `Bearer ${token}` } }).then(handle<void>),
-  attempts: (limit = 50) => request(`${BASE}/attempts?limit=${limit}`).then(handle<AttemptRecord[]>),
+  attempts: (limit = 50) => request(`${BASE}/attempts?limit=${limit}`, { headers: adminHeaders() }).then(handle<AttemptRecord[]>),
 };

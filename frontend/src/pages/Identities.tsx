@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { client } from "../client";
+import AdminTokenField from "../components/AdminTokenField";
 import type { IdentitiesState } from "../lib/useIdentities";
 
 interface Props {
@@ -40,13 +41,15 @@ export default function Identities({ identities, onGoEnroll }: Props) {
         <div>
           <h2>Enrolled identities</h2>
           <p className="muted">
-            {items.length} {items.length === 1 ? "identity" : "identities"} stored. Deleting removes the face template.
+            {items.length} {items.length === 1 ? "identity" : "identities"} stored. Deleting removes the face template and the images saved from login attempts.
           </p>
         </div>
         <button type="button" className="btn btn-secondary" onClick={() => void reload()} disabled={loading}>
           {loading ? "Refreshing…" : "Refresh"}
         </button>
       </div>
+
+      <AdminTokenField />
 
       {error && (
         <div className="alert alert-error" role="alert">

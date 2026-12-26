@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import io
-import json
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,8 +10,8 @@ from PIL import Image
 from app.api.deps import FakePipeline
 from app.config import settings
 from app.main import create_app
-from tests.conftest import img
-from tests.test_login_api import _challenge, _enroll, _frames, _login
+from tests.conftest import as_admin, img
+from tests.test_login_api import _challenge, _enroll, _frames, _login, _send_frames
 
 
 def png(w: int, h: int) -> bytes:
@@ -60,7 +59,7 @@ def test_oversized_file_413_all_endpoints(client, small_cap):
     frames = _frames(ch["steps"])
     frames[4] = big
     r = _login(client, ch, frames)
-    assert r.status_code == 413 and "frame 4" in r.json()["detail"]
+    assert r.status_code == 413 and "frame04.jpg" in r.json()["detail"]
 
 
 def test_file_at_cap_is_accepted(client, small_cap):
@@ -90,11 +89,10 @@ def test_wrong_type_415_enroll_and_login(client):
     r = _enroll_blobs(client, "bob", [img("FG:PERSON=bob;")], ctype="image/gif")
     assert r.status_code == 415
     ch = _challenge(client, iid)
-    data = {"challenge_id": ch["challenge_id"], "identity_id": str(iid)}
-    files = [("frames", (f"f{i}.txt", b, "text/plain"))
-             for i, b in enumerate(_frames(ch["steps"]))]
-    r = client.post("/api/login", data=data, files=files)
-    assert r.status_code == 415 and "frame 0" in r.json()["detail"]
+    r = _send_frames(client, ch, _frames(ch["steps"]), ctype="text/plain")
+    assert r.status_code == 415 and "frame00.jpg" in r.json()["detail"]
+    r = _send_frames(client, ch, _frames(ch["steps"]))  # used up by the bad frame
+    assert r.status_code == 400 and "already used" in r.json()["detail"]
 
 
 @pytest.mark.parametrize("ctype", ["application/octet-stream", ""])
@@ -131,7 +129,7 @@ def test_oversized_dimensions_enroll_and_login(client):
     frames = _frames(ch["steps"])
     frames[0] = big
     r = _login(client, ch, frames)
-    assert r.status_code == 400 and "frame 0" in r.json()["detail"]
+    assert r.status_code == 400 and "frame00.jpg" in r.json()["detail"]
 
 
 def test_undecodable_still_invalid_image(client):
@@ -170,48 +168,6 @@ def test_name_control_chars(client, name):
 def test_name_unicode_ok(client):
     r = _enroll_name(client, "José Núñez-O'Brien")
     assert r.status_code == 200 and r.json()["name"] == "José Núñez-O'Brien"
-
-
-# ---- timestamps -> 400 -------------------------------------------------------------------
-
-@pytest.mark.parametrize("raw,needle", [
-    ("not json", "could not parse"),
-    ('{"a": 1}', "got a JSON dict"),
-    ("42", "got a JSON int"),
-    ("NaN", "got a JSON float"),
-])
-def test_malformed_timestamps_400(client, raw, needle):
-    iid = _enroll(client)
-    ch = _challenge(client, iid)
-    frames = _frames(ch["steps"])
-    r = client.post("/api/login", data={
-        "challenge_id": ch["challenge_id"], "identity_id": str(iid), "timestamps_ms": raw},
-        files=[("frames", (f"f{i}.jpg", b, "image/jpeg")) for i, b in enumerate(frames)])
-    assert r.status_code == 400
-    assert "timestamps_ms must be a JSON list" in r.json()["detail"] and needle in r.json()["detail"]
-
-
-@pytest.mark.parametrize("bad", ['"10"', "NaN", "Infinity", "true", "null", "[1]"])
-def test_bad_timestamp_entry_400(client, bad):
-    iid = _enroll(client)
-    ch = _challenge(client, iid)
-    frames = _frames(ch["steps"])
-    good = [i * 300 for i in range(len(frames))]
-    raw = json.dumps(good[:3])[:-1] + f", {bad}, " + json.dumps(good[4:])[1:]
-    r = client.post("/api/login", data={
-        "challenge_id": ch["challenge_id"], "identity_id": str(iid), "timestamps_ms": raw},
-        files=[("frames", (f"f{i}.jpg", b, "image/jpeg")) for i, b in enumerate(frames)])
-    assert r.status_code == 400 and "entry 3" in r.json()["detail"], r.text
-
-
-def test_timestamp_count_mismatch_400(client):
-    iid = _enroll(client)
-    ch = _challenge(client, iid)
-    frames = _frames(ch["steps"])
-    r = client.post("/api/login", data={
-        "challenge_id": ch["challenge_id"], "identity_id": str(iid), "timestamps_ms": "[1, 2]"},
-        files=[("frames", (f"f{i}.jpg", b, "image/jpeg")) for i, b in enumerate(frames)])
-    assert r.status_code == 400 and f"2 entries for {len(frames)} frames" in r.json()["detail"]
 
 
 # ---- challenge lifecycle -----------------------------------------------------------------
@@ -256,7 +212,7 @@ class ExplodingPipeline(FakePipeline):
 def exploding_client(db_path):
     app = create_app(db_path=db_path, pipeline=ExplodingPipeline())
     with TestClient(app, raise_server_exceptions=False) as c:
-        yield c
+        yield as_admin(c)
 
 
 def test_unexpected_pipeline_exception_500(exploding_client, caplog):

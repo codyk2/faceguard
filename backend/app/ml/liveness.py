@@ -11,7 +11,7 @@ Rules, checked in this order (the first failure becomes `reason`):
   1. at least one frame with a face;
   2. anti-static: frame_motion (mean abs grey-level change between consecutive aligned
      face crops) must be >= min_motion, else "frames are static (photo?)";
-  3. timestamps (if given) must be non-decreasing;
+  3. timestamps (if given; the login API always passes its own) must be non-decreasing;
   4. must start frontal: a frame among the first `frontal_frames` with |yaw| < frontal_deg;
   5. each step reached IN ORDER, each at a frame index strictly after the previous step's
      (the first step after the frontal frame): turn_left yaw >= +T_yaw, turn_right
@@ -24,7 +24,7 @@ Rules, checked in this order (the first failure becomes `reason`):
      first frame. A replayed recording has its own fixed timing, so it must match both the
      random order AND the moment each prompt is shown.
 
-Challenge design (random_steps): `challenge_steps` distinct steps (default 3), at least one
+Challenge design (random_steps): `challenge_steps` distinct steps (default 2), at least one
 of them a yaw turn (yaw is the most reliable pose angle from a webcam), in random order.
 With 4 possible steps that is 10 orderings for 2 steps and 24 for 3 or 4 steps
 (n_challenges). A replayed recording that contains a fixed sequence of moves can only
@@ -151,6 +151,8 @@ def evaluate_liveness(
     if len(yaw) != len(pitch):
         raise ValueError("yaw and pitch must have one entry per frame")
     n = len(yaw)
+    if timestamps_ms is not None and len(timestamps_ms) != n:
+        raise ValueError("timestamps_ms must have one entry per frame")
     yaw_l = [None if v is None else float(v) for v in yaw]
     pitch_l = [None if v is None else float(v) for v in pitch]
 
@@ -164,7 +166,7 @@ def evaluate_liveness(
 
     ts_s = (
         [float(t) / 1000.0 for t in timestamps_ms]
-        if timestamps_ms is not None and len(timestamps_ms) == n else None
+        if timestamps_ms is not None else None
     )
 
     def in_window(i: int, k: int) -> bool:

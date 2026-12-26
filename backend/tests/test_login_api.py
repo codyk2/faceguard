@@ -1,8 +1,6 @@
 """Login + liveness API with the FakePipeline (see app/api/deps.py for FG: markers)."""
 from __future__ import annotations
 
-import json
-
 import pytest
 
 from app.config import settings
@@ -52,18 +50,33 @@ def _frames(steps, person="alice", extra=(), n_frontal=None, n_per_step=None):
     return [img(f"FG:PERSON={person};", p, *extra, f"#{i}") for i, p in enumerate(poses)]
 
 
-def _login(client, ch, frames, identity_id=None, label="unlabeled", ts=True):
+def _send_frames(client, ch, frames, times_s=None, ctype="image/jpeg"):
+    """Post frames one by one, moving the server clock to each time (seconds after now;
+    default: the capture interval). Returns the first error response, or None."""
+    state = client.app.state.login
+    t0 = state.clock()
+    if times_s is None:
+        times_s = [i * settings.challenge_capture_interval_ms / 1000 for i in range(len(frames))]
+    for i, (blob, t) in enumerate(zip(frames, times_s, strict=True)):
+        state.clock = lambda now=t0 + t: now
+        r = client.post("/api/login/frame", data={"challenge_id": ch["challenge_id"]},
+                        files={"file": (f"frame{i:02d}.jpg", blob, ctype)})
+        if r.status_code != 204:
+            return r
+    return None
+
+
+def _login(client, ch, frames, identity_id=None, label="unlabeled", times_s=None, extra=None):
+    error = _send_frames(client, ch, frames, times_s)
+    if error is not None:
+        return error
     data = {
         "challenge_id": ch["challenge_id"],
         "identity_id": str(identity_id if identity_id is not None else ch["identity_id"]),
         "attack_label": label,
+        **(extra or {}),
     }
-    if ts:
-        from app.config import settings as cfg
-        iv = cfg.challenge_capture_interval_ms
-        data["timestamps_ms"] = json.dumps([i * iv for i in range(len(frames))])
-    files = [("frames", (f"frame{i:02d}.jpg", b, "image/jpeg")) for i, b in enumerate(frames)]
-    return client.post("/api/login", data=data, files=files)
+    return client.post("/api/login", data=data)
 
 
 @pytest.fixture
@@ -248,21 +261,49 @@ def test_frame_count_limits(client, iid):
     assert r.status_code == 400 and "frames" in r.json()["detail"]
 
 
-def test_bad_timestamps_and_label(client, iid):
+def test_bad_label(client, iid):
+    ch = _challenge(client, iid)
+    assert _login(client, ch, _frames(ch["steps"]), label="bogus").status_code == 400
+
+
+def test_rushed_moves_rejected_whatever_the_client_claims(client, iid):
+    """The right moves in the right order, sent faster than the prompts were shown."""
     ch = _challenge(client, iid)
     frames = _frames(ch["steps"])
-    r = client.post("/api/login", data={
-        "challenge_id": ch["challenge_id"], "identity_id": str(iid),
-        "timestamps_ms": "[1, 2]"},
-        files=[("frames", (f"f{i}.jpg", b, "image/jpeg")) for i, b in enumerate(frames)])
-    assert r.status_code == 400
-    ch = _challenge(client, iid)
-    assert _login(client, ch, frames, label="bogus").status_code == 400
+    fair = [i * settings.challenge_capture_interval_ms for i in range(len(frames))]
+    for extra in (None, {"timestamps_ms": str(fair)}):
+        ch = _challenge(client, iid)
+        frames = _frames(ch["steps"])
+        rushed = [i * 0.01 for i in range(len(frames))]
+        body = _login(client, ch, frames, times_s=rushed, extra=extra).json()
+        assert body["decision"] == "REJECT_LIVENESS" and body["session_token"] is None
+        assert "not done while its prompt was shown" in body["liveness"]["reason"]
+        assert body["timestamps_ms"][-1] < 1000
 
 
-def test_timestamps_optional(client, iid):
+def test_late_moves_rejected(client, iid):
     ch = _challenge(client, iid)
-    assert _login(client, ch, _frames(ch["steps"]), ts=False).json()["decision"] == "ACCEPT"
+    frames = _frames(ch["steps"])
+    late = [0.0] + [15 + i * 0.3 for i in range(len(frames) - 1)]
+    body = _login(client, ch, frames, times_s=late).json()
+    assert body["decision"] == "REJECT_LIVENESS" and body["session_token"] is None
+
+
+def test_frames_in_one_request_not_accepted(client, iid):
+    # the old API: every frame in the final request, with no evidence of when it was filmed
+    ch = _challenge(client, iid)
+    r = client.post(
+        "/api/login", data={"challenge_id": ch["challenge_id"], "identity_id": str(iid)},
+        files=[("frames", (f"f{i}.jpg", b, "image/jpeg")) for i, b in enumerate(_frames(ch["steps"]))])
+    assert r.status_code == 400 and "got 0" in r.json()["detail"]
+
+
+def test_frame_buffer_limit(client, iid, monkeypatch):
+    monkeypatch.setattr(settings, "login_buffer_bytes", 200)
+    ch = _challenge(client, iid)
+    r = _send_frames(client, ch, _frames(ch["steps"]))
+    assert r is not None and r.status_code == 503
+    assert ch["challenge_id"] not in client.app.state.login.challenges
 
 
 def test_invalid_frame(client, iid):

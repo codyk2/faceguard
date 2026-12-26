@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { EnrollResponse } from "../api";
 import { client } from "../client";
+import AdminTokenField from "../components/AdminTokenField";
 import ErrorAlert from "../components/ErrorAlert";
 import ImageInput from "../components/ImageInput";
 import { releaseImageItems, type ImageItem } from "../lib/images";
@@ -73,6 +74,8 @@ export default function Enroll({ onEnrolled }: Props) {
             required
           />
         </label>
+
+        <AdminTokenField />
 
         <div className="field">
           <span className="field-label">

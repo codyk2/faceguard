@@ -85,6 +85,8 @@ class Settings(BaseModel):
     # The client films hold + steps * step_seconds at capture_interval_ms: 1.5 + 3 x 3 s =
     # 10.5 s -> 35 frames at 300 ms (set MAX_FRAMES=36 for 3 steps). Default 2 steps: 7.5 s -> 25 frames.
     challenge_max_frames: int = int(os.getenv("FACEGUARD_CHALLENGE_MAX_FRAMES", 28))
+    # Frames held in memory across all logins in progress.
+    login_buffer_bytes: int = int(os.getenv("FACEGUARD_LOGIN_BUFFER_BYTES", 256 * 1024 * 1024))
     session_ttl_s: float = float(os.getenv("FACEGUARD_SESSION_TTL_S", 8 * 3600))
 
     # ---- Input validation (app/api/uploads.py). Nothing past these limits reaches the models.

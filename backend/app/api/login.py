@@ -1,11 +1,15 @@
 """Face login with an active head-pose liveness challenge.
 
   POST /login/challenge   Form identity_id -> ChallengeResponse (single use, expires)
-  POST /login             multipart challenge_id, identity_id, frames[], timestamps_ms,
-                          attack_label -> LoginResponse (session_token on ACCEPT)
+  POST /login/frame       multipart challenge_id, file -> 204; sent as each frame is captured
+  POST /login             Form challenge_id, identity_id, attack_label
+                          -> LoginResponse (session_token on ACCEPT)
   GET  /me                Authorization: Bearer <token> -> SessionInfo
   POST /logout            Authorization: Bearer <token> -> 204
-  GET  /attempts?limit=N  -> list[AttemptRecord], newest first
+  GET  /attempts?limit=N  X-Admin-Token -> list[AttemptRecord], newest first
+
+Frame times are the server's own arrival times, never values sent by the client: a client that
+could choose them could claim that any movement happened while its prompt was shown.
 
 Challenges and sessions live in memory (LoginState on app.state): a restart logs
 everyone out, which is fine for the prototype. Every login attempt that reaches the
@@ -14,18 +18,17 @@ The decision itself is app.ml.login.evaluate_login (shared with scripts/attack_s
 """
 from __future__ import annotations
 
-import json
-import math
 import secrets
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Callable, get_args
 
 from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 
+from app.api.admin import require_admin
 from app.api.deps import get_pipeline, get_store
 from app.api.uploads import read_image_upload
 from app.config import settings
@@ -52,6 +55,12 @@ class Challenge:
     identity_id: int
     steps: list[str]
     expires_at: float
+    frames: list[bytes] = field(default_factory=list)
+    arrived_at: list[float] = field(default_factory=list)  # LoginState.clock(), one per frame
+
+    def timestamps_ms(self) -> list[float]:
+        """Arrival times relative to the first frame."""
+        return [round((t - self.arrived_at[0]) * 1000.0, 1) for t in self.arrived_at]
 
 
 @dataclass
@@ -80,6 +89,31 @@ class LoginState:
             self.challenges[c.challenge_id] = c
         return c
 
+    def add_frame(self, challenge_id: str, data: bytes) -> None:
+        """Store a frame with its arrival time. Any error uses up the challenge."""
+        with self._lock:
+            now = self.clock()
+            c = self.challenges.get(challenge_id)
+            if c is None:
+                raise HTTPException(400, "unknown or already used challenge")
+            error: HTTPException | None = None
+            buffered = sum(len(f) for ch in self.challenges.values() for f in ch.frames)
+            if now >= c.expires_at:
+                error = HTTPException(410, "challenge expired; request a new one")
+            elif len(c.frames) >= settings.challenge_max_frames:
+                error = HTTPException(400, f"expected at most {settings.challenge_max_frames} frames")
+            elif buffered + len(data) > settings.login_buffer_bytes:
+                error = HTTPException(503, "too many logins in progress; try again shortly")
+            if error is not None:
+                del self.challenges[challenge_id]
+                raise error
+            c.frames.append(data)
+            c.arrived_at.append(now)
+
+    def drop_challenge(self, challenge_id: str) -> None:
+        with self._lock:
+            self.challenges.pop(challenge_id, None)
+
     def take_challenge(self, challenge_id: str) -> tuple[Challenge | None, bool]:
         """Pop (consume) a challenge. Returns (challenge, expired)."""
         with self._lock:
@@ -104,6 +138,11 @@ class LoginState:
                 return None
             return s.info
 
+    def end_sessions_for(self, identity_id: int) -> None:
+        with self._lock:
+            for k in [k for k, s in self.sessions.items() if s.info.identity_id == identity_id]:
+                del self.sessions[k]
+
     def end_session(self, token: str) -> bool:
         with self._lock:
             return self.sessions.pop(token, None) is not None
@@ -123,26 +162,6 @@ def _bearer(authorization: str | None) -> str:
     if not token:
         raise HTTPException(401, "missing bearer token", headers={"WWW-Authenticate": "Bearer"})
     return token
-
-
-def _parse_timestamps(raw: str | None, n: int) -> list[float] | None:
-    if raw is None or raw.strip() == "":
-        return None
-    msg = "timestamps_ms must be a JSON list of numbers (milliseconds), one per frame"
-    try:
-        ts = json.loads(raw)
-    except ValueError:
-        raise HTTPException(400, f"{msg}; could not parse it as JSON")
-    if not isinstance(ts, list):
-        raise HTTPException(400, f"{msg}; got a JSON {type(ts).__name__}")
-    for i, t in enumerate(ts):
-        # bool is an int subclass; NaN/Infinity are accepted by json.loads but not numbers here
-        if isinstance(t, bool) or not isinstance(t, (int, float)) or not math.isfinite(t):
-            raise HTTPException(400, f"{msg}; entry {i} is {json.dumps(t)[:40]}")
-    ts = [float(t) for t in ts]
-    if len(ts) != n:
-        raise HTTPException(400, f"timestamps_ms has {len(ts)} entries for {n} frames")
-    return ts
 
 
 @router.post("/login/challenge", response_model=ChallengeResponse)
@@ -168,12 +187,25 @@ async def login_challenge(
     )
 
 
+@router.post("/login/frame", status_code=204)
+async def login_frame(
+    challenge_id: str = Form(...),
+    file: UploadFile = File(...),
+    state: LoginState = Depends(get_login_state),
+) -> Response:
+    try:
+        data = await read_image_upload(file, "frame")
+    except HTTPException:
+        state.drop_challenge(challenge_id)
+        raise
+    state.add_frame(challenge_id, data)
+    return Response(status_code=204)
+
+
 @router.post("/login", response_model=LoginResponse)
 async def login(
     challenge_id: str = Form(...),
     identity_id: int = Form(...),
-    frames: list[UploadFile] | None = File(None),
-    timestamps_ms: str | None = Form(None),
     attack_label: str = Form("unlabeled"),
     pipeline: Pipeline = Depends(get_pipeline),
     store: Store = Depends(get_store),
@@ -190,18 +222,16 @@ async def login(
     if attack_label not in ATTACK_LABELS:
         raise HTTPException(400, f"attack_label must be one of {sorted(ATTACK_LABELS)}")
 
-    frames = frames or []
+    data, ts = c.frames, c.timestamps_ms()
     lo, hi = settings.login_min_frames, settings.challenge_max_frames
-    if not lo <= len(frames) <= hi:
-        raise HTTPException(400, f"expected {lo}-{hi} frames, got {len(frames)}")
-    ts = _parse_timestamps(timestamps_ms, len(frames))
+    if len(data) < lo:
+        raise HTTPException(400, f"expected {lo}-{hi} frames, got {len(data)}")
 
     ident = await run_in_threadpool(store.get_identity, identity_id)
     template = await run_in_threadpool(store.get_template, identity_id)
     if ident is None or template is None:
         raise HTTPException(404, "identity not found")
 
-    data = [await read_image_upload(f, f"frame {i}") for i, f in enumerate(frames)]
     t0 = time.perf_counter()
     try:
         seq = await run_in_threadpool(pipeline.analyze_sequence, data, settings.login_fake_frames)
@@ -222,6 +252,11 @@ async def login(
             liveness=ev.liveness.model_dump(), timestamps_ms=ts, frames=data,
         )
     )
+
+    # Deleted while the models were running: keep neither the images nor the login.
+    if await run_in_threadpool(store.get_identity, identity_id) is None:
+        await run_in_threadpool(store.delete_attempt_frames, identity_id)
+        raise HTTPException(404, "identity not found")
 
     token = None
     if ev.decision.value == "ACCEPT":
@@ -248,6 +283,7 @@ async def login(
         session_token=token,
         warnings=ev.warnings,
         timings_ms=timings,
+        timestamps_ms=ts,
     )
 
 
@@ -272,7 +308,7 @@ def logout(
     return Response(status_code=204)
 
 
-@router.get("/attempts", response_model=list[AttemptRecord])
+@router.get("/attempts", response_model=list[AttemptRecord], dependencies=[Depends(require_admin)])
 async def list_attempts(
     limit: int = Query(50, ge=1, le=1000),
     store: Store = Depends(get_store),

@@ -1,4 +1,4 @@
-.PHONY: deepfake-attack train-swap-detector eval-swap-detector setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight volunteer-fake demo demo-stop
+.PHONY: deepfake-attack train-swap-detector eval-swap-detector setup backend frontend dev test test-models inference-test data seed evaluate train-detector attack-sim attack-report preflight volunteer-fake demo demo-stop admin-token
 
 setup:
 	cd backend && uv sync
@@ -6,6 +6,10 @@ setup:
 
 backend:
 	cd backend && uv run uvicorn app.main:app --reload --port 8000
+
+# Needed in the UI to enroll, delete and read the attempt log (created on first backend start)
+admin-token:
+	@if [ -n "$$FACEGUARD_ADMIN_TOKEN" ]; then echo "$$FACEGUARD_ADMIN_TOKEN"; else cat data/admin_token; fi
 
 frontend:
 	cd frontend && npm run dev

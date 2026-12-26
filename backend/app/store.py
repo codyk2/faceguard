@@ -9,6 +9,7 @@ interfaces.make_template (cheap: a handful of 512-d vectors per identity).
 from __future__ import annotations
 
 import json
+import shutil
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -130,7 +131,24 @@ class Store:
             "created_at": datetime.fromisoformat(now),
         }
 
+    def delete_attempt_frames(self, identity_id: int) -> None:
+        """Delete the images saved from login attempts for an identity. The log rows stay."""
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT id FROM attempts WHERE identity_id = ?", (identity_id,)
+            ).fetchall()
+        for r in rows:
+            d = self.attempts_dir / str(r["id"])
+            if d.exists():
+                shutil.rmtree(d)
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE attempts SET frames_dir = NULL WHERE identity_id = ?", (identity_id,)
+            )
+
     def delete_identity(self, identity_id: int) -> bool:
+        # Images first: if removing them fails, the identity is still there to retry.
+        self.delete_attempt_frames(identity_id)
         with self._connect() as conn:
             cur = conn.execute("DELETE FROM identities WHERE id = ?", (identity_id,))
             return cur.rowcount > 0

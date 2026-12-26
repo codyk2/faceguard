@@ -11,7 +11,7 @@
 //   l1_print / l1_screen -> REJECT_LIVENESS (static face, no head movement)
 //   l2_replay           -> REJECT_LIVENESS (movements performed in the wrong order)
 //   other               -> alternates REJECT_FAKE / REJECT_MISMATCH
-// No frames -> NO_FACE. yaw/pitch traces are synthesised from the submitted timestamps so they
+// No frames -> NO_FACE. yaw/pitch traces are synthesised from the frame arrival times so they
 // line up with the challenge steps. Challenges are single use and expire like the real API.
 //
 // Any decision or error state can also be forced with ?mock=<scenario> or the corner picker
@@ -127,6 +127,8 @@ const ALL_STEPS: ChallengeStep[] = ["turn_left", "turn_right", "look_up", "look_
 interface PendingChallenge {
   res: ChallengeResponse;
   expiresAt: number;
+  frames: Blob[];
+  arrivedAt: number[];
 }
 const challenges = new Map<string, PendingChallenge>();
 // Sessions survive a page reload (sessionStorage) so session restore via /me can be exercised.
@@ -279,7 +281,7 @@ function sessionFor(token: string): SessionInfo {
   return s;
 }
 
-const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" | "attempts"> = {
+const mockLogin: Pick<typeof api, "loginChallenge" | "loginFrame" | "login" | "me" | "logout" | "attempts"> = {
   async loginChallenge(identityId: number): Promise<ChallengeResponse> {
     await sleep(250);
     scenarioError("challenge");
@@ -297,11 +299,18 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
       max_frames: 48,
       expires_in: 60,
     };
-    challenges.set(res.challenge_id, { res, expiresAt: Date.now() + res.expires_in * 1000 });
+    challenges.set(res.challenge_id, { res, expiresAt: Date.now() + res.expires_in * 1000, frames: [], arrivedAt: [] });
     return res;
   },
 
-  async login(challengeId, identityId, frames, timestampsMs, attackLabel = "unlabeled"): Promise<LoginResponse> {
+  async loginFrame(challengeId, frame): Promise<void> {
+    const pending = challenges.get(challengeId);
+    if (!pending) fail("unknown or already used challenge");
+    pending.frames.push(frame);
+    pending.arrivedAt.push(Date.now());
+  },
+
+  async login(challengeId, identityId, attackLabel = "unlabeled"): Promise<LoginResponse> {
     await sleep(900);
     scenarioError("login");
     const pending = challenges.get(challengeId);
@@ -310,7 +319,8 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
     if (Date.now() > pending.expiresAt) fail("challenge expired; request a new one", 410);
     const ch = pending.res;
     if (ch.identity_id !== identityId) fail("Challenge was issued for a different identity");
-    if (frames.length !== timestampsMs.length) fail("timestamps_ms must have one entry per frame");
+    const { frames } = pending;
+    const ts = pending.arrivedAt.map((t) => t - pending.arrivedAt[0]);
 
     const thresholds = { t_sim: T_SIM, t_fake: T_FAKE };
     const attempt_id = nextAttempt++;
@@ -319,11 +329,12 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
       identity_id: ch.identity_id,
       name: ch.name,
       thresholds,
-      frames_received: frames.length,
+      frames_received: ts.length,
+      timestamps_ms: ts,
     };
 
     const forced = getMockScenario();
-    if (frames.length === 0 || forced === "no_face") {
+    if (ts.length === 0 || forced === "no_face") {
       const res: LoginResponse = {
         ...base,
         decision: "NO_FACE",
@@ -345,7 +356,7 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
         best_frame_index: null,
         face_box: null,
         session_token: null,
-        warnings: frames.length === 0 ? ["no frames received"] : [`no face in ${frames.length} of ${frames.length} frames`],
+        warnings: ts.length === 0 ? ["no frames received"] : [`no face in ${ts.length} of ${ts.length} frames`],
         timings_ms: { decode: 0, total: 1.2 },
       };
       recordAttempt(res, attackLabel);
@@ -395,7 +406,6 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
           : { performed: [...ch.steps], peak: 29, motion: 9.1, sim: 0.17, simMin: 0.09, pFake: 0.05 };
     }
 
-    const ts = timestampsMs;
     const { yaw, pitch } = synthTrace(ts, ch, plan.performed, plan.peak);
     const steps = evaluateSteps(ch.steps, yaw, pitch, ts, ch);
     const frontalFrames = ts.filter((t) => t < ch.hold_frontal_s * 1000).length;
@@ -435,7 +445,7 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
     else decision = "ACCEPT";
 
     const warnings: string[] = [];
-    if (frames.length >= ch.max_frames) warnings.push(`frame cap reached (${ch.max_frames})`);
+    if (ts.length >= ch.max_frames) warnings.push(`frame cap reached (${ch.max_frames})`);
     if (decision === "REJECT_FAKE") warnings.push("fake probability above threshold on a frontal frame");
 
     const session_token = decision === "ACCEPT" ? randomId() : null;
@@ -446,18 +456,18 @@ const mockLogin: Pick<typeof api, "loginChallenge" | "login" | "me" | "logout" |
       similarity_min: simMin,
       fake_probability: pFake,
       liveness,
-      frames_with_face: frames.length,
+      frames_with_face: ts.length,
       best_frame_index: best,
       face_box: await centeredBox(frames[best]),
       session_token,
       warnings,
       timings_ms: {
-        decode: round1(frames.length * 1.9),
-        detect: round1(frames.length * 31.5),
-        pose: round1(frames.length * 4.2),
-        embed: round1(frames.length * 18.7),
+        decode: round1(ts.length * 1.9),
+        detect: round1(ts.length * 31.5),
+        pose: round1(ts.length * 4.2),
+        embed: round1(ts.length * 18.7),
         fake: 192.4,
-        total: round1(frames.length * 56.3 + 192.4),
+        total: round1(ts.length * 56.3 + 192.4),
       },
     };
     if (session_token) {

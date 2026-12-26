@@ -76,11 +76,19 @@ All under `/api`. Images are `multipart/form-data`.
 | Method | Path | Input | Output |
 |---|---|---|---|
 | GET | `/health` | | `{status, models_loaded, device}` |
-| POST | `/enroll` | `name`, `files[]` (3–5) | `{identity_id, name, images_used, rejected: [{index, reason}]}` |
+| POST | `/enroll` (admin) | `name`, `files[]` (3–5) | `{identity_id, name, images_used, rejected: [{index, reason}]}` |
 | GET | `/identities` | | `[{identity_id, name, images_used, created_at}]` |
-| DELETE | `/identities/{id}` | | `204` |
+| DELETE | `/identities/{id}` (admin) | | `204` |
 | POST | `/verify` | `identity_id`, `file` | `{decision, similarity, fake_probability, thresholds, face_box, warnings, timings_ms}` |
 | POST | `/detect` | `file` | `{fake_probability, label, face_box}` |
+| POST | `/login/challenge` | `identity_id` | `{challenge_id, steps, hold_frontal_s, step_seconds, capture_interval_ms, max_frames, expires_in, ...}` |
+| POST | `/login/frame` | `challenge_id`, `file` | `204`; one call per frame, as it is captured |
+| POST | `/login` | `challenge_id`, `identity_id`, `attack_label` | decision, liveness detail, server frame times, `session_token` on ACCEPT |
+| GET | `/me` | bearer session token | the signed-in person |
+| POST | `/logout` | bearer session token | `204` |
+| GET | `/attempts` (admin) | `limit` | login attempts, newest first |
+
+Endpoints marked admin need the `X-Admin-Token` header (`backend/app/api/admin.py`).
 
 `decision` is one of `ACCEPT`, `REJECT_FAKE`, `REJECT_MISMATCH`, `NO_FACE`. Models load once at startup (FastAPI lifespan), not per request.
 

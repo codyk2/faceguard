@@ -4,7 +4,9 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 
+from app.api.admin import require_admin
 from app.api.deps import get_pipeline, get_store
+from app.api.login import LoginState, get_login_state
 from app.api.uploads import clean_name, read_image_upload
 from app.config import settings
 from app.ml.interfaces import NoFaceError, Pipeline
@@ -53,7 +55,7 @@ def health(request: Request) -> HealthStatus:
     )
 
 
-@router.post("/enroll", response_model=EnrollResponse)
+@router.post("/enroll", response_model=EnrollResponse, dependencies=[Depends(require_admin)])
 async def enroll(
     name: str = Form(...),
     files: list[UploadFile] | None = File(None),
@@ -115,10 +117,16 @@ async def list_identities(store: Store = Depends(get_store)) -> list[Identity]:
     return [Identity(**r) for r in rows]
 
 
-@router.delete("/identities/{identity_id}", status_code=204)
-async def delete_identity(identity_id: int, store: Store = Depends(get_store)) -> Response:
+@router.delete("/identities/{identity_id}", status_code=204, dependencies=[Depends(require_admin)])
+async def delete_identity(
+    identity_id: int,
+    store: Store = Depends(get_store),
+    state: LoginState = Depends(get_login_state),
+) -> Response:
+    """Remove the face template, the images saved from login attempts, and any open sessions."""
     if not await run_in_threadpool(store.delete_identity, identity_id):
         raise HTTPException(404, "identity not found")
+    state.end_sessions_for(identity_id)
     return Response(status_code=204)
 
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AttackLabel, AttemptRecord, ChallengeResponse, LoginResponse } from "../api";
 import { client } from "../client";
+import AdminTokenField from "../components/AdminTokenField";
 import ErrorAlert from "../components/ErrorAlert";
 import LoginResult from "../components/LoginResult";
 
@@ -31,7 +32,6 @@ interface LoginError {
 interface Outcome {
   res: LoginResponse;
   challenge: ChallengeResponse;
-  timestampsMs: number[];
   bestFrameUrl: string | null;
   label: AttackLabel;
 }
@@ -159,44 +159,45 @@ export default function Login({ identities, session, onGoEnroll }: Props) {
     const total = hold + challenge.steps.length * challenge.step_seconds * 1000;
     const interval = Math.max(challenge.capture_interval_ms, Math.ceil(total / Math.max(1, challenge.max_frames)));
     const frames: Blob[] = [];
-    const ts: number[] = [];
+    // Frames go up one at a time, in order, while filming continues.
+    let uploads: Promise<void> = Promise.resolve();
+    let uploadFailed = false;
     const t0 = performance.now();
     setPhase({ kind: "capturing", challenge, startedAt: t0, interval });
 
-    let firstAt: number | null = null;
     let k = 0;
-    while (alive() && frames.length < challenge.max_frames) {
+    while (alive() && !uploadFailed && frames.length < challenge.max_frames) {
       const target = t0 + k * interval;
       if (target - t0 >= total) break;
       const wait = target - performance.now();
       if (wait > 0) await sleep(wait);
       if (!alive()) return;
-      const drawnAt = performance.now();
       const blob = await captureFrame({ quality: FRAME_QUALITY, maxWidth: FRAME_MAX_WIDTH });
       if (blob) {
-        if (firstAt === null) firstAt = drawnAt;
-        frames.push(blob);
-        ts.push(Math.round(drawnAt - firstAt));
+        const index = frames.push(blob) - 1;
+        uploads = uploads.then(() => client.loginFrame(challenge.challenge_id, blob, index));
+        uploads.catch(() => {
+          uploadFailed = true;
+        });
       }
       // If capture fell behind, skip missed slots rather than bursting.
       k = Math.max(k + 1, Math.ceil((performance.now() - t0) / interval));
     }
     const remaining = total - (performance.now() - t0);
-    if (remaining > 0) await sleep(remaining);
+    if (remaining > 0 && !uploadFailed) await sleep(remaining);
     if (!alive()) return;
     stopCamera();
 
     // 3. Verify.
     setPhase({ kind: "verifying", frames: frames.length });
     try {
-      const res = await client.login(challenge.challenge_id, current.identity_id, frames, ts, label);
+      const res = await uploads.then(() => client.login(challenge.challenge_id, current.identity_id, label));
       if (!alive()) return;
       const best = res.best_frame_index;
       const bestBlob = best !== null && best >= 0 && best < frames.length ? frames[best] : null;
       setOutcome({
         res,
         challenge,
-        timestampsMs: ts,
         bestFrameUrl: bestBlob ? URL.createObjectURL(bestBlob) : null,
         label,
       });
@@ -333,7 +334,7 @@ export default function Login({ identities, session, onGoEnroll }: Props) {
             <LoginResult
               result={outcome.res}
               bestFrameUrl={outcome.bestFrameUrl}
-              timestampsMs={outcome.timestampsMs}
+              timestampsMs={outcome.res.timestamps_ms}
               challenge={outcome.challenge}
             />
           ) : (
@@ -535,6 +536,7 @@ function AttemptsTable({
         <div>
           <h2>Recent attempts</h2>
           <p className="muted">Last 20 login attempts with their test labels, newest first.</p>
+          <AdminTokenField />
         </div>
         <button type="button" className="btn btn-secondary" onClick={onRefresh} disabled={state.loading}>
           {state.loading ? "Refreshing…" : "Refresh"}

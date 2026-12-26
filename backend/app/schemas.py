@@ -134,6 +134,7 @@ class LoginResponse(BaseModel):
     session_token: str | None           # set only on ACCEPT
     warnings: list[str]
     timings_ms: dict[str, float]
+    timestamps_ms: list[float]          # server arrival time of each frame, from the first
 
 
 class SessionInfo(BaseModel):

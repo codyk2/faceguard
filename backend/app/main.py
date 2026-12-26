@@ -19,6 +19,7 @@ from fastapi.exceptions import RequestValidationError  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
 
+from app.api.admin import load_admin_token  # noqa: E402
 from app.api.login import LoginState  # noqa: E402
 from app.api.login import router as login_router  # noqa: E402
 from app.api.routes import router  # noqa: E402
@@ -102,6 +103,7 @@ def create_app(db_path: Path | str | None = None, pipeline: Pipeline | None = No
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.store = Store(db_path)
+        app.state.admin_token = load_admin_token(app.state.store.db_path.parent)
         app.state.login = LoginState()  # in-memory challenges + sessions
         if pipeline is not None:
             app.state.pipeline = pipeline
