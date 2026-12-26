@@ -1,10 +1,12 @@
 # FaceGuard
 
+[![tests](https://github.com/codyk2/faceguard/actions/workflows/tests.yml/badge.svg)](https://github.com/codyk2/faceguard/actions/workflows/tests.yml)
+
 **Face login that checks three things before letting you in: it's you, the image is real, and you're live.**
 
 A user claims an enrolled identity and follows random on-screen head movements in front of the webcam. FaceGuard signs them in only if every frame **matches** the enrolled face (ArcFace), the face is judged **real** rather than a deepfake (a fine-tuned ViT), and the head movements follow the random challenge (**liveness** from 3D head pose).
 
-Built by [Cody Kandarian](https://github.com/codyk2).
+Built by [Cody Kandarian](https://github.com/codyk2) and Raleigh Tognela ([who did what](#team)).
 
 <p align="center">
   <img src="report/screenshots/card_accept.png" width="48%" alt="Verification result card: accepted, with similarity and fake-probability bars">
@@ -19,7 +21,7 @@ Built by [Cody Kandarian](https://github.com/codyk2).
 | Deepfake detector (held-out DeepFakeFace) | ROC AUC **0.55 → 0.95** after fine-tuning the ViT; off-the-shelf detectors scored at chance |
 | Photo attacks (Level 1) | **0 / 60** simulated photo attacks passed liveness |
 | Replayed-video attacks (Level 2) | Real head-turn video replayed against every challenge: **10.7% → 3.2%** accepted after hardening |
-| Tests | 160 fast tests + 8 real-model tests (`make test`, `make test-models`) |
+| Tests | 162 fast tests + 8 real-model tests (`make test`, `make test-models`) |
 
 The weak spot is documented as well: face-swap deepfakes of an enrolled person (see [Limitations](#limitations)).
 
@@ -44,7 +46,7 @@ NO_FACE → REJECT_FAKE (P(fake) ≥ 0.90) → REJECT_MISMATCH (worst frame < 0.
 | Backend | FastAPI, SQLite |
 | Frontend | React, TypeScript, Vite |
 
-**Login flow.** `POST /api/login/challenge` returns two random steps (at least one left/right turn; 10 possible orders) and a single-use challenge that expires after 30 s. The page shows the prompts over the live camera, then `POST /api/login` scores every frame. Liveness requires starting face-on (|yaw| < 12°), then reaching each step in order (yaw ±20°, pitch ±15°) while its prompt is shown. Near-identical frames are rejected as a static photo. On ACCEPT the server issues a session token (`GET /api/me`, `POST /api/logout`).
+**Login flow.** `POST /api/login/challenge` returns two random steps (at least one left/right turn; 10 possible orders) and a single-use challenge that expires after 30 s. The page shows the prompts over the live camera, and sends each frame to `POST /api/login/frame` as it is captured. `POST /api/login` then scores them. The server times each frame by when it arrives and ignores any time the client claims. Liveness requires starting face-on (|yaw| < 12°), then reaching each step in order (yaw ±20°, pitch ±15°) while its prompt is shown. Near-identical frames are rejected as a static photo. On ACCEPT the server issues a session token (`GET /api/me`, `POST /api/logout`).
 
 **Fine-tuned detector.** The training set is 1,500 DeepFakeFace source photos, each giving a real image and one fake. No evaluation photo is used for training, and the split is by source photo. DeepFakeFace's fakes are stretched to 512×512, so crop shape alone gives AUC 0.68. To stop the model learning that shortcut, training applies random stretch, downscaling and JPEG re-compression to **both** classes. `T_FAKE = 0.90` is calibrated on LFW to about 5% false positives on real photos.
 
@@ -58,6 +60,7 @@ Requires macOS on Apple Silicon (primary) or Linux x86_64 (CPU only), plus [uv](
 make setup            # uv sync (Python 3.11) + npm install
 make data             # LFW + a DeepFakeFace sample (300 real / 300 fake)
 make dev              # backend on :8000, frontend on http://localhost:5173
+make admin-token      # needed in the UI to enroll, delete and read the attempt log
 make seed             # (with the backend running) enroll 10 LFW celebrities
 ```
 
@@ -74,8 +77,14 @@ To work on the UI without the backend, run `cd frontend && npm run dev:mock`. To
 
 Model weights and data are downloaded on first use and are not in git. InsightFace weights are for non-commercial research use.
 
+## Access control
+
+Enrolling, deleting a person and reading the attempt log need an admin token, sent as `X-Admin-Token`. Set `FACEGUARD_ADMIN_TOKEN`, or let the backend generate one in `data/admin_token` on first start. Deleting a person also deletes the images saved from their login attempts and ends their sessions; the log rows stay.
+
 ## Limitations
 
+- **A scripted client can still send its own frames.** Server timing means the movements must arrive while each prompt is shown, but nothing proves the frames came from a real camera. Someone with footage of an enrolled person doing each movement could send the right clip at the right moment.
+- **This is a prototype, not a deployable login service.** The list of enrolled names and the verify and detect endpoints are open, there is no rate limiting, and images from login attempts are kept until the person is deleted.
 - **Deepfakes of an enrolled person are the main weakness** ([report/deepfake_attack.md](report/deepfake_attack.md)). An enrolled user's face (with consent) was swapped onto 50 other people's photos using `inswapper_128`, and every swap still matched them. The base detector caught only 7 of 50. The face-swap head cuts accepted swaps from 43/50 to 23/50, but genuine webcam logins score 0.83–0.89 against its 0.90 threshold, so real users are occasionally rejected.
 - **Video replay** still passes about 3% of challenges. Three-step challenges reduce this to 0% in simulation, at the cost of a longer login ([report/liveness_hardening.md](report/liveness_hardening.md)).
 - The detector results are in-domain, meaning the same generators were used for training and evaluation. The full webcam UI was tested only on macOS.
@@ -94,6 +103,15 @@ report/             evaluation results and figures (see report/README.md)
 
 - [Results index](report/README.md): every evaluation and attack result, with the command that produced it
 - [DESIGN.md](DESIGN.md): design and API contract
+
+## Team
+
+Work was split 50/50, and the model choices and end-to-end testing were joint.
+
+| Member | Focus |
+|---|---|
+| Cody Kandarian | ArcFace verification, face detection and alignment, FastAPI backend and storage, environment, LFW evaluation |
+| Raleigh Tognela | Deepfake detector selection, fine-tuning and calibration, detection evaluation, React interface |
 
 ## Notes
 
