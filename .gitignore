@@ -10,3 +10,7 @@ frontend/dist/
 *.db
 report/*.pdf
 .gstack/
+
+# Local tooling and notes
+.claude/
+report/FaceGuard_slides.pdf

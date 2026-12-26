@@ -87,10 +87,14 @@ def main() -> int:
         w.writerows(summary)
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        db_shown = Path(args.db).resolve().relative_to(C.ROOT)
+    except ValueError:
+        db_shown = Path(args.db).name  # keep local absolute paths out of committed reports
     md = [
         "# Login attempts by attack label",
         "",
-        f"Generated {now} by `make attack-report` from `{args.db}` ({len(rows)} attempts).",
+        f"Generated {now} by `make attack-report` from `{db_shown}` ({len(rows)} attempts).",
         "",
     ]
     if not rows:

@@ -1,6 +1,6 @@
 # Login attempts by attack label
 
-Generated 2026-12-06T19:05:50+00:00 by `make attack-report` from `/Users/codykandarian/Developer/faceguard/data/faceguard.db` (6 attempts).
+Generated 2026-12-06T19:05:50+00:00 by `make attack-report` from `data/faceguard.db` (6 attempts).
 
 | label | attempts | ACCEPT | REJECT_FAKE | REJECT_MISMATCH | NO_FACE | REJECT_LIVENESS | accept rate | liveness pass | mean sim | mean sim_min | mean P(fake) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
