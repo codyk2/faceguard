@@ -1,4 +1,4 @@
-"""Phase 2: face login with an active head-pose liveness challenge.
+"""Face login with an active head-pose liveness challenge.
 
   POST /login/challenge   Form identity_id -> ChallengeResponse (single use, expires)
   POST /login             multipart challenge_id, identity_id, frames[], timestamps_ms,

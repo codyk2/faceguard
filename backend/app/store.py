@@ -181,7 +181,7 @@ class Store:
             return None
         return make_template(embs)
 
-    # ---- login attempts ---------------------------------------
+    # ---- login attempts ---------------------------------------------------
     def create_attempt(
         self,
         *,

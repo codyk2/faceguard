@@ -38,11 +38,11 @@ train-detector:
 	cd backend && uv run python ../scripts/train_detector.py train --epochs 4 --degrade strong --out detector-dff-ft-lowres
 	cd backend && uv run python ../scripts/train_detector.py eval
 
-# Phase 2: simulated presentation attacks on the login liveness challenge (no server)
+# Simulated presentation attacks on the login liveness challenge (no server)
 attack-sim:
 	cd backend && uv run python ../scripts/attack_sim.py
 
-# Phase 2: summarise logged login attempts (data/faceguard.db `attempts`) by attack_label
+# Summarise logged login attempts (data/faceguard.db `attempts`) by attack_label
 attack-report:
 	cd backend && uv run python ../scripts/attack_report.py
 

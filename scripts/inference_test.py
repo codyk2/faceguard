@@ -1,4 +1,4 @@
-"""Phase 1 inference test: load both models and print a screenshot-friendly table.
+"""Inference test: load both models and print a screenshot-friendly table.
 
 Usage (from backend/):
     uv run python ../scripts/inference_test.py [--detector <hf model id>]

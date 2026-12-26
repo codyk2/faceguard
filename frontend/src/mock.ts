@@ -117,7 +117,7 @@ function scenarioError(op: Op): void {
   if (s === "http500") throw new ApiError("internal error", { kind: "http", status: 500, requestId: "7f3a9c2e41b8" });
 }
 
-// ---------------------------------------------------------------- Phase 2: login + liveness
+// ---------------------------------------------------------------- Login + liveness
 
 const YAW_T = 20;
 const PITCH_T = 15;

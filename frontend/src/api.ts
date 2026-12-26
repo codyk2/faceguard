@@ -19,7 +19,7 @@ export interface VerifyResponse {
 }
 export interface DetectResponse { fake_probability: number | null; label: string | null; face_box: FaceBox | null; warnings: string[] }
 
-// ---- Phase 2: login + liveness (see schemas.py for field docs)
+// ---- Login + liveness (see schemas.py for field docs)
 export type ChallengeStep = "turn_left" | "turn_right" | "look_up" | "look_down";
 export type AttackLabel = "unlabeled" | "genuine" | "l1_print" | "l1_screen" | "l2_replay" | "other";
 export interface ChallengeResponse {

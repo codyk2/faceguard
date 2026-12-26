@@ -76,7 +76,7 @@ def test_fallback_detector_label_mapping():
     assert "fake" in det.id2label[det.fake_index].lower()
 
 
-# ---------------------------------------------------------------- Phase 2: head pose
+# ---------------------------------------------------------------- Head pose
 @pytest.fixture(scope="module")
 def t1_crops(pipeline):
     """Single-face crops (2x upscaled) around each face of the insightface 't1' group photo."""

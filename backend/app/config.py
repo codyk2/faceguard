@@ -45,7 +45,7 @@ class Settings(BaseModel):
     enroll_min_images: int = 1  # API accepts 1+, UI asks for 3-5
     enroll_max_images: int = 10
 
-    # ---- Phase 2: login + liveness (app/ml/liveness.py, app/ml/login.py, app/api/login.py)
+    # ---- Login + liveness (app/ml/liveness.py, app/ml/login.py, app/api/login.py)
     # Head-pose thresholds, degrees. yaw + = user's left, pitch + = looking up.
     liveness_yaw_deg: float = float(os.getenv("FACEGUARD_LIVENESS_YAW_DEG", 20.0))
     liveness_pitch_deg: float = float(os.getenv("FACEGUARD_LIVENESS_PITCH_DEG", 15.0))

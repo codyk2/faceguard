@@ -2,7 +2,6 @@
 
 Face verification with deepfake screening. A person claims an enrolled identity and submits a face image; the system accepts only if the image is judged real **and** it matches the enrolled identity.
 
-
 ## 1. Decisions
 
 | Area | Choice | Notes |
@@ -67,7 +66,7 @@ faceguard/
     seed_enroll.py       enrolls N celebrities from LFW
     evaluate.py          FAR/FRR, ROC, threshold sweep
   data/                  gitignored
-  report/                phase PDF source + screenshots
+  report/                results, figures, screenshots and slides
 ```
 
 ## 4. API contract
@@ -105,10 +104,10 @@ Vite dev server proxies `/api` to `localhost:8000`.
 ## 7. Testing
 
 - **Unit**: preprocess (face found / none / multiple / too small), cosine and template maths, decision table for all four outcomes with mocked scores, label mapping read from config.
-- **Model smoke** (`inference_test.py`): same-person LFW pair scores above different-person pair; real sample scores lower P(fake) than a fake sample. Prints a small table; this is the screenshot for the phase.
+- **Model smoke** (`inference_test.py`): same-person LFW pair scores above different-person pair; real sample scores lower P(fake) than a fake sample. Prints a small table.
 - **API**: `httpx` tests for enroll → verify → delete, bad file, unknown identity, no-face image.
 - **End to end**: seed enroll, then in the browser verify a genuine photo, an impostor photo and a fake; expect ACCEPT, REJECT_MISMATCH, REJECT_FAKE.
-- **Evaluation** (later phase): FAR/FRR and ROC on LFW pairs, detector accuracy on the fake set, threshold sweep.
+- **Evaluation**: FAR/FRR and ROC on LFW pairs, detector accuracy on the fake set, threshold sweep.
 
 ## 8. Build plan for the agent swarm
 
@@ -123,14 +122,9 @@ Phase 0 runs alone and commits; phase 1 packages touch disjoint files and run in
 | 1 | D. Data + eval | `scripts/download_data.py`, `seed_enroll.py`, `evaluate.py` | data downloads reproducibly; 10 celebrities enrolled |
 | 2 | Integration + QA | tests, fixes across packages | section 7 end-to-end passes with real models |
 
+## 9. How the detector works
 
-| Requirement | Points | Source |
-|---|---|---|
-| Modality choice | | Face |
-| Models with citations + 1–2 paragraphs on how the detector works | 5 | Draft below |
-| Inference test screenshots, both models | 5 | `make inference-test` output + one UI screenshot |
-
-**How the detector works (draft).** The detector is a Vision Transformer (ViT-Base/16) pretrained on ImageNet-21k and fine-tuned as a binary real-versus-fake face classifier. The face crop is resized to 224×224 and cut into 196 non-overlapping 16×16 patches. Each patch is linearly projected to a 768-dimensional token, a position embedding is added, and a learned classification token is prepended. Twelve transformer encoder layers then apply multi-head self-attention, which lets every patch attend to every other patch.
+The detector is a Vision Transformer (ViT-Base/16) pretrained on ImageNet-21k and fine-tuned as a binary real-versus-fake face classifier. The face crop is resized to 224×224 and cut into 196 non-overlapping 16×16 patches. Each patch is linearly projected to a 768-dimensional token, a position embedding is added, and a learned classification token is prepended. Twelve transformer encoder layers then apply multi-head self-attention, which lets every patch attend to every other patch.
 
 That global attention is what suits the task: generated and face-swapped images tend to carry inconsistencies that span regions, such as blending seams at the face boundary, mismatched texture or lighting between the face and its surroundings, and unnatural high-frequency detail. The final state of the classification token goes through a linear head and softmax to give P(fake), which we threshold. A known limitation is that such classifiers generalize poorly to generation methods absent from their fine-tuning data, so we report accuracy on our own fake samples rather than relying on the model card.
 

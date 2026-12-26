@@ -73,7 +73,7 @@ class DetectResponse(BaseModel):
     warnings: list[str]
 
 
-# ---------------------------------------------------------------- Phase 2: login + liveness
+# ---------------------------------------------------------------- Login + liveness
 # Login = POST /api/login/challenge (Form identity_id) -> ChallengeResponse, then the client
 # films the user following `steps` and sends POST /api/login (multipart: challenge_id,
 # identity_id, frames[] JPEGs in capture order, timestamps_ms = JSON list of capture times

@@ -523,7 +523,7 @@ def render_md(o: dict) -> str:
 # ================================================================ liveness design comparison
 VIDEO = C.DATA_DIR / "user_photos" / "cody_headturns.mov"
 VIDEO_IDENTITY = 11          # "Cody Kandarian" in data/faceguard.db
-VIDEO_STEP_MS = 300          # same sampling as the Phase 2 replay test (53 frames)
+VIDEO_STEP_MS = 300          # same sampling as the original replay test (53 frames)
 VIDEO_MAX_WIDTH = 960        # the login page sends frames at most 960 px wide
 # Moves in the video (frame ranges at 300 ms, start and end near frontal): a right turn to
 # yaw -84, a left turn to +80, and a look up to pitch +45. At |yaw| > 75 the pose estimate
@@ -543,7 +543,7 @@ DESIGNS = [
 
 def n_capture_frames(cfg) -> int:
     """Frames over hold + steps * step_s at the capture interval (both ends included, as in
-    the Phase 2 replay test: 26 frames for 2 steps, 36 for 3)."""
+    the original replay test: 26 frames for 2 steps, 36 for 3)."""
     total = (cfg.challenge_hold_frontal_s + cfg.challenge_steps * cfg.challenge_step_seconds) * 1000
     return int(total // cfg.challenge_capture_interval_ms) + 1
 

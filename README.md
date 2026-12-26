@@ -76,7 +76,7 @@ Model weights and data are downloaded on first use and are not in git. InsightFa
 
 ## Limitations
 
-- **Deepfakes of an enrolled person are the main weakness** ([report/deepfake_attack.md](report/deepfake_attack.md)). An enrolled user's face (with consent) was swapped onto 50 other people's photos using `inswapper_128`, and every swap matched him. The base detector caught only 7 of 50. The face-swap head cuts accepted swaps from 43/50 to 23/50, but genuine webcam logins score 0.83–0.89 against its 0.90 threshold, so real users are occasionally rejected.
+- **Deepfakes of an enrolled person are the main weakness** ([report/deepfake_attack.md](report/deepfake_attack.md)). An enrolled user's face (with consent) was swapped onto 50 other people's photos using `inswapper_128`, and every swap still matched them. The base detector caught only 7 of 50. The face-swap head cuts accepted swaps from 43/50 to 23/50, but genuine webcam logins score 0.83–0.89 against its 0.90 threshold, so real users are occasionally rejected.
 - **Video replay** still passes about 3% of challenges. Three-step challenges reduce this to 0% in simulation, at the cost of a longer login ([report/liveness_hardening.md](report/liveness_hardening.md)).
 - The detector results are in-domain, meaning the same generators were used for training and evaluation. The full webcam UI was tested only on macOS.
 
@@ -90,31 +90,27 @@ scripts/            data download, training, evaluation and attack simulations
 report/             reports, evaluation results, figures and slides (see report/README.md)
 ```
 
-## Project write-ups
+## Write-ups
 
-- [Final slides](report/slides/index.html) (open in a browser and use the arrow keys)
-- [Evaluation and attack results](report/README.md): index of every results file
+- [Slides](report/slides/index.html): a 10-slide walkthrough (open in a browser and use the arrow keys)
+- [Results index](report/README.md): every evaluation and attack result, with the command that produced it
+- [DESIGN.md](DESIGN.md): design and API contract
 
-## Team
+## Notes
 
-Work was split 50/50, and the model choices and end-to-end testing were joint.
+**Data and privacy.** Verification and detector evaluation use only public datasets (LFW and DeepFakeFace). Webcam login testing used consenting people's faces. Those images, the attempt logs and the database stay in `data/`, which is gitignored. No personal biometric data is in this repository.
 
-| Member | Focus |
-|---|---|
-| Cody Kandarian | ArcFace verification, face detection and alignment, FastAPI backend and storage, environment, LFW evaluation |
-
-
-**Data and privacy.** Phase 1 used only public datasets (LFW and DeepFakeFace). Webcam login testing used consenting people's faces. Those images, the attempt logs and the database stay in `data/`, which is gitignored. No personal biometric data is in this repository.
+**AI assistance.** Built with Claude (Anthropic) as a coding assistant. Every reported number comes from a script or test in this repository that can be re-run.
 
 <details>
-<summary><b>Setup notes</b> (problems we hit and how we fixed them)</summary>
+<summary><b>Setup notes</b> (problems hit and how they were fixed)</summary>
 
 1. **iCloud-synced Desktop breaks virtualenvs.** Keep the project outside `~/Desktop`.
-2. **InsightFace build.** `insightface==0.7.3` is an sdist with a Cython extension and needs a compiler. We used Python 3.11 for arm64 wheel coverage of `onnxruntime` and `torch`.
-3. **NumPy 2.** InsightFace is incompatible with it, so we pinned `numpy<2.0`.
-4. **SSL errors with uv's standalone Python.** We set `NO_ALBUMENTATIONS_UPDATE=1` and use a `certifi` SSL context for downloads.
+2. **InsightFace build.** `insightface==0.7.3` is an sdist with a Cython extension and needs a compiler. Python 3.11 is used for arm64 wheel coverage of `onnxruntime` and `torch`.
+3. **NumPy 2.** InsightFace is incompatible with it, so `numpy<2.0` is pinned.
+4. **SSL errors with uv's standalone Python.** Set `NO_ALBUMENTATIONS_UPDATE=1` and use a `certifi` SSL context for downloads.
 5. **InsightFace model location.** `buffalo_l` (282 MB) unpacks to `data/models/models/buffalo_l/`.
-6. **CoreML provider.** We skip it for InsightFace (CPU) for stability. The ViT runs on MPS.
+6. **CoreML provider.** Skipped for InsightFace (CPU) for stability. The ViT runs on MPS.
 7. **Label order differs between detectors** (`Realism/Deepfake` vs `Real/Fake`). The P(fake) index is read from `model.config.id2label`.
 8. **Face selection.** Raw SCRFD boxes for faces cut off at the image edge extend past it and beat the centred subject on LFW crops. Faces are now ranked by image-clipped area, weighted toward the centre.
 
@@ -137,3 +133,7 @@ References:
 6. Song, Huang, Dong, Tu. Robustness and Generalizability of Deepfake Detection: A Study with Diffusion Models. arXiv:2309.02218, 2023.
 7. Rothe, Timofte, Van Gool. Deep Expectation of Real and Apparent Age from a Single Image Without Facial Landmarks (IMDB-WIKI). IJCV 2018.
 8. Rombach et al. High-Resolution Image Synthesis with Latent Diffusion Models. CVPR 2022.
+
+## License
+
+Code: [MIT](LICENSE). The InsightFace model weights the app downloads are for non-commercial research use only.
